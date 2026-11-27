@@ -1835,9 +1835,17 @@ html:not(.rm) .case-page .pst-s{ animation:step-in linear both; animation-timeli
 /* A 1512 la pantalla ocupa 784 de los 1400 de la banda: los 616 de la derecha
    quedaban vacíos. El pie pasa a esa columna, abajo, a la altura del final de
    la pantalla: el hueco se convierte en el sitio del pie y no en un vacío. */
+/* [27-nov, Jon] lo que salió arranca en la columna de texto, no en el borde
+   de los títulos: margen = borde de página + 16rem de .side + su hueco. */
 @media (min-width:64rem){
   .case-page .fx-3 > .fx-out{
-    grid-template-columns:min(784px, 62%) minmax(0,1fr);   /* 784 = 909 × 0,863 */
+    --edge:calc((100% - min(var(--page), 100vw - var(--gutter) * 2)) / 2);
+    margin-inline:calc(var(--edge) + 16rem + var(--space-l)) var(--edge);
+  }
+}
+@media (min-width:80rem){
+  .case-page .fx-3 > .fx-out{
+    grid-template-columns:minmax(0,784px) minmax(11rem,1fr);   /* 784 = 909 × 0,863 */
     column-gap:var(--space-l);
   }
   .case-page .fx-3 > .fx-out > .fx-ik{ grid-column:1 / -1 }
