@@ -1,0 +1,266 @@
+:where(.case-page:has(.cs-fundae)) .demo{display:grid;gap:var(--space-xs);margin-block:var(--space-s)}
+:where(.case-page:has(.cs-fundae)) .demo>input{position:absolute;inline-size:1px;block-size:1px;opacity:0;pointer-events:none}
+:where(.case-page:has(.cs-fundae)) .pmeta{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;font-size:12.5px;color:var(--p-muted)}
+:where(.case-page:has(.cs-fundae)) .canvas{position:relative;margin-inline:calc(50% - 50vw);overflow:clip;display:grid;align-content:center;gap:var(--space-xl);padding-block:var(--space-l) var(--space-2xl)}
+:where(.case-page:has(.cs-fundae)) .canvas .ctitle{margin:0;font-size:var(--step-5)}
+@media (min-width:90rem){:where(.case-page:has(.cs-fundae)) .canvas .ctitle{font-size:var(--step-6)}}
+:where(.case-page:has(.cs-fundae)) .canvas>.canvas-foot{inline-size:min(var(--page),100% - var(--gutter)*2)}
+:where(.case-page:has(.cs-fundae)) .canvas-foot .sidebar>.main{container-type:inline-size}
+@media (min-width:64rem){:where(.case-page:has(.cs-fundae)) .canvas{min-block-size:92svh;padding-block:var(--space-xl) var(--space-2xl)}}
+:where(.case-page:has(.cs-fundae)) .fig.full{inline-size:100%}
+:where(.case-page:has(.cs-fundae)) .fig.wide{inline-size:min(100%,54rem)}
+:where(.case-page:has(.cs-fundae)) .fig.narrow{inline-size:min(100%,30rem)}
+:where(.case-page:has(.cs-fundae)) .fig.small{inline-size:min(100%,22rem)}
+:where(.case-page:has(.cs-fundae)) .fig.right{margin-inline-start:auto}
+:where(.case-page:has(.cs-fundae)) .fig.left{margin-inline-end:auto}
+:where(.case-page:has(.cs-fundae)) .say{font-size:var(--step-4); max-inline-size:14ch; margin-block:var(--space-m)}
+:where(.case-page:has(.cs-fundae)) .say span{color:var(--accent)}
+:where(.case-page:has(.cs-fundae)) .fig .cap,:where(.case-page:has(.cs-fundae)) .fig .where{text-wrap:pretty}
+@supports (animation-timeline: view()){@media (prefers-reduced-motion: no-preference){html:not(.rm) :where(.case-page:has(.cs-fundae)) .csec .steps .plate{animation:open-up linear both; animation-timeline:view(); animation-range:entry 0% entry 100%; transform-origin:center bottom}}}
+:where(.case-page:has(.cs-fundae)) .zoombox:not(.pan) .zoomscroll{max-inline-size:100vw; max-block-size:100dvh; overflow:auto; overscroll-behavior:contain; padding:4.5rem var(--space-s) var(--space-s); display:grid; justify-items:center; align-content:safe center}
+:where(.case-page:has(.cs-fundae)) .zoombox:not(.pan) img{max-block-size:none}
+:where(.case-page:has(.cs-fundae)) .top nav a[aria-current]{background:var(--fg); color:var(--bg)}
+:where(.case-page:has(.cs-fundae)) figure:has(a.zoom) > figcaption::after{content:none}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .csec{display:grid; grid-template-columns:16rem minmax(0,1fr); column-gap:var(--space-l); row-gap:var(--s,var(--space-l)); align-items:start}
+.case-page:where(:has(.cs-fundae)) .csec > *{grid-column:2}
+.case-page:where(:has(.cs-fundae)) .csec > .sidebar{display:contents}
+.case-page:where(:has(.cs-fundae)) .csec > .sidebar > .side{grid-column:1}
+.case-page:where(:has(.cs-fundae)) .csec > .sidebar > .main{grid-column:2}}
+.case-page:where(:has(.cs-fundae)) .sub{margin:0; font-size:var(--step-1); font-weight:600; letter-spacing:-.01em; line-height:1.15; color:var(--fg); text-wrap:pretty}
+.case-page:where(:has(.cs-fundae)) .sub em{display:block; font-style:normal; font-family:var(--mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-block-end:var(--space-2xs)}
+.case-page:where(:has(.cs-fundae)) .dec{border-block-start:0; padding-block:0}
+.case-page:where(:has(.cs-fundae)) .say{font-size:var(--step-4)}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .side.stack > .chap{line-height:.84}}
+@keyframes rule-fill-y{from{ transform:scaleY(0) } to{ transform:none }}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .plate{animation:open-up linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; transform-origin:center bottom}
+.case-page:where(:has(.cs-fundae)) .hero-art .heroshot{display:block; inline-size:100%; border-radius:10px; overflow:hidden; box-shadow:0 18px 50px -24px rgba(0,0,0,.45)}
+.case-page:where(:has(.cs-fundae)) .hero-art .heroshot picture{display:block}
+.case-page:where(:has(.cs-fundae)) .hero-art .heroshot img{display:block; inline-size:100%; height:auto}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .hero-art .heroshot{animation:settle linear both; animation-timeline:view(); animation-range:exit 0% exit 60%; transform-origin:center top}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .sub em{animation:step-in linear both; animation-timeline:view(); animation-range:entry 0% entry 50%}
+.case-page:where(:has(.cs-fundae)) .canvas-foot{margin-block-start:var(--space-xl)}
+.case-page:where(:has(.cs-fundae)) .canvas-foot::before{content:""; display:block; block-size:1px; background:var(--line); margin-block-end:var(--space-l); transform-origin:left center}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .canvas-foot::before{animation:rule-fill linear both; animation-timeline:view(); animation-range:entry 0% entry 80%; transform:scaleX(0)}
+.case-page:where(:has(.cs-fundae)) .canvas-foot .overview .facts{border-block-start:0; padding-block-start:0}
+.case-page:where(:has(.cs-fundae)) .split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:var(--space-xl); margin-block-start:var(--space-m); inline-size:100%}
+.case-page:where(:has(.cs-fundae)) .split .sp{position:relative; min-inline-size:0}
+.case-page:where(:has(.cs-fundae)) .split .sp + .sp{padding-inline-start:var(--space-xl)}
+.case-page:where(:has(.cs-fundae)) .split .sp + .sp::before{content:""; position:absolute; inset-block:0; inset-inline-start:0; inline-size:1px; background:var(--line); transform-origin:center top}
+.case-page:where(:has(.cs-fundae)) .split ul{list-style:none; margin:0; padding:0; display:grid; gap:var(--space-m)}
+.case-page:where(:has(.cs-fundae)) .split li{display:grid; gap:var(--space-3xs)}
+.case-page:where(:has(.cs-fundae)) .split b{font-size:var(--step-0); font-weight:600}
+.case-page:where(:has(.cs-fundae)) .split span{font-size:var(--step--1); color:var(--muted); line-height:1.45}
+.case-page:where(:has(.cs-fundae)) .split .written{justify-self:start; margin-block-start:var(--space-2xs); font-family:var(--mono); font-style:normal; font-size:.75rem; letter-spacing:.04em; color:var(--fg); padding-block-end:.25rem; border-block-end:2px solid var(--accent)}
+@media (max-width:48rem){.case-page:where(:has(.cs-fundae)) .split{grid-template-columns:minmax(0,1fr); row-gap:var(--space-l)}
+.case-page:where(:has(.cs-fundae)) .split .sp + .sp{padding-inline-start:0; padding-block-start:var(--space-l)}
+.case-page:where(:has(.cs-fundae)) .split .sp + .sp::before{inset:0 0 auto 0; inline-size:auto; block-size:1px}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .split .sp + .sp::before{animation-name:rule-fill; transform:scaleX(0); transform-origin:left center}}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .split .sp + .sp::before{animation:rule-fill-y linear both; animation-timeline:view(); animation-range:entry 5% entry 65%; transform:scaleY(0)}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .split li{animation:step-in linear both; animation-timeline:view(); animation-range:entry 10% entry 80%}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .chead + .csec::before{grid-column:1 / -1}
+.case-page:where(:has(.cs-fundae)) .hero-art{display:block}
+.case-page:where(:has(.cs-fundae)) .hero-art figcaption{max-inline-size:58ch; padding-block-start:var(--space-2xs)}}
+.case-page:where(:has(.cs-fundae)) .where{margin:0 0 var(--space-2xs); font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .where b{color:var(--fg); font-weight:400}
+.case-page:where(:has(.cs-fundae)) .where.on b{color:var(--accent)}
+.case-page:where(:has(.cs-fundae)) img{max-inline-size:100%; block-size:auto}
+.case-page:where(:has(.cs-fundae)) .csec{min-inline-size:0}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .csec .main{min-inline-size:0}}
+@keyframes sweep{from{ clip-path:inset(0 100% 0 0) } to{ clip-path:inset(0 0 0 0) }}
+@keyframes draw{to{ stroke-dashoffset:0 }}
+.case-page:where(:has(.cs-fundae)) .dgm-plate,.case-page:where(:has(.cs-fundae)) .chain-plate{display:block; place-items:stretch}
+.case-page:where(:has(.cs-fundae)) .dgm{display:block; inline-size:100%; block-size:auto; overflow:visible}
+.case-page:where(:has(.cs-fundae)) .dgm .n{fill:none; stroke:var(--line); stroke-width:1}
+.case-page:where(:has(.cs-fundae)) .dgm .n.on{stroke:var(--accent)}
+.case-page:where(:has(.cs-fundae)) .dgm .t{fill:var(--fg); font-size:15px; font-weight:500; letter-spacing:-.005em}
+.case-page:where(:has(.cs-fundae)) .dgm .t.ta{fill:var(--accent)}
+.case-page:where(:has(.cs-fundae)) .dgm .t.off{fill:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .dgm .t.big{font-size:19px; font-weight:600}
+.case-page:where(:has(.cs-fundae)) .dgm .t.s{font-size:12.5px; font-weight:500}
+.case-page:where(:has(.cs-fundae)) .dgm .k{fill:var(--muted); font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase}
+.case-page:where(:has(.cs-fundae)) .dgm .k.ka{fill:var(--accent)}
+.case-page:where(:has(.cs-fundae)) .dgm .c{stroke:color-mix(in srgb, var(--fg) 40%, transparent); stroke-width:1}
+.case-page:where(:has(.cs-fundae)) .dgm marker path{fill:color-mix(in srgb, var(--fg) 40%, transparent)}
+.case-page:where(:has(.cs-fundae)) .dgm marker path.afill{fill:var(--accent)}
+.case-page:where(:has(.cs-fundae)) .dgm .x{fill:none; stroke:var(--accent); stroke-width:1.5}
+.case-page:where(:has(.cs-fundae)) .dgm .div{stroke:color-mix(in srgb, var(--fg) 26%, transparent); stroke-width:1; stroke-dasharray:3 5}
+.case-page:where(:has(.cs-fundae)) .dgm .mask{fill:var(--plate)}
+.case-page:where(:has(.cs-fundae)) .dgm .box{fill:none; stroke:color-mix(in srgb, var(--fg) 30%, transparent); stroke-width:1; stroke-dasharray:2 4}
+.case-page:where(:has(.cs-fundae)) .dgm .st{stroke:var(--accent); stroke-width:1.5}
+.case-page:where(:has(.cs-fundae)) .dgm .rail{stroke:color-mix(in srgb, var(--fg) 30%, transparent); stroke-width:1}
+.case-page:where(:has(.cs-fundae)) .dgm .dot{fill:var(--plate); stroke:color-mix(in srgb, var(--fg) 45%, transparent); stroke-width:1}
+.case-page:where(:has(.cs-fundae)) .dgm .dot.on{fill:var(--accent); stroke:var(--accent)}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .dgm .x{stroke-dasharray:150; stroke-dashoffset:150; animation:draw linear both; animation-timeline:view(); animation-range:entry 25% cover 22%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .dgm .st{stroke-dasharray:300; stroke-dashoffset:300; animation:draw linear both; animation-timeline:view(); animation-range:entry 30% cover 24%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .dgm .rail{stroke-dasharray:880; stroke-dashoffset:880; animation:draw linear both; animation-timeline:view(); animation-range:entry 10% cover 28%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .chain .x{stroke-dasharray:90; stroke-dashoffset:90}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .dgm .dot{animation:step-in linear both; animation-timeline:view()}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .dgm .dot:nth-of-type(1){animation-range:entry 14% cover 10%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .dgm .dot:nth-of-type(2){animation-range:entry 18% cover 14%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .dgm .dot:nth-of-type(3){animation-range:entry 22% cover 18%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .dgm .dot:nth-of-type(4){animation-range:entry 26% cover 22%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .dgm .dot:nth-of-type(5){animation-range:entry 30% cover 26%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .dgm .dot:nth-of-type(6){animation-range:entry 34% cover 30%}
+@media (max-width:56rem){.case-page:where(:has(.cs-fundae)) .dgm-plate,.case-page:where(:has(.cs-fundae)) .chain-plate{overflow-x:auto; overscroll-behavior-inline:contain; padding:var(--space-m)}
+.case-page:where(:has(.cs-fundae)) .dgm{min-inline-size:720px}}
+.case-page:where(:has(.cs-fundae)) .planp{inline-size:100%; border:1px solid var(--line); border-radius:8px; background:color-mix(in oklab, var(--fg) 4%, var(--plate)); padding:var(--space-m); display:grid; gap:var(--space-s) var(--space-l); grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); grid-template-areas:"hd hd" "plan checks"; font-size:.8125rem; line-height:1.45}
+.case-page:where(:has(.cs-fundae)) .planp .pk{grid-area:hd; margin:0; font-family:var(--mono); font-size:.6875rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .planp .pk span{color:var(--accent)}
+.case-page:where(:has(.cs-fundae)) .planp .plan-sec{grid-area:plan; columns:2; column-gap:var(--space-l)}
+.case-page:where(:has(.cs-fundae)) .planp .plan-sec li{break-inside:avoid; margin-block-end:.2rem; color:var(--fg)}
+.case-page:where(:has(.cs-fundae)) .planp .checks{grid-area:checks; border-block-start:0; border-inline-start:1px solid var(--line); padding:0 0 0 var(--space-m); gap:var(--space-2xs)}
+.case-page:where(:has(.cs-fundae)) .planp .checks li{color:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .planp .checks i{color:var(--accent)}
+@media (max-width:62rem){.case-page:where(:has(.cs-fundae)) .planp{grid-template-columns:minmax(0,1fr); grid-template-areas:"hd" "plan" "checks"}
+.case-page:where(:has(.cs-fundae)) .planp .checks{border-inline-start:0; border-block-start:1px solid var(--line); padding:var(--space-s) 0 0}}
+@media (max-width:40rem){.case-page:where(:has(.cs-fundae)) .planp .plan-sec{columns:1}}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .planp{animation:step-in linear both; animation-timeline:view(); animation-range:entry 20% cover 18%}
+@media (max-width:63.999rem){.case-page:where(:has(.cs-fundae)) .dgm-plate,.case-page:where(:has(.cs-fundae)) .chain-plate{overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:thin; position:relative}
+.case-page:where(:has(.cs-fundae)) .dgm-plate .dgm,.case-page:where(:has(.cs-fundae)) .chain-plate .dgm{inline-size:680px; max-inline-size:none}
+.case-page:where(:has(.cs-fundae)) .chain-plate{display:grid; gap:var(--space-m)}
+.case-page:where(:has(.cs-fundae)) .dgm-fig > .plate::after,.case-page:where(:has(.cs-fundae)) .chain-fig > .plate::after{content:var(--t-scroll,"scroll \2192"); position:sticky; inset-inline-start:0; display:block; inline-size:max-content; margin-block-start:.6rem; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}}
+.case-page:where(:has(.cs-fundae)) .fn{display:block; font-weight:850; letter-spacing:-.04em; line-height:.78; font-variant-numeric:lining-nums tabular-nums; color:var(--fg)}
+.case-page:where(:has(.cs-fundae)) .catch{display:grid; gap:var(--space-s)}
+.case-page:where(:has(.cs-fundae)) .catch .cstep{display:grid; gap:var(--space-2xs); min-inline-size:0}
+.case-page:where(:has(.cs-fundae)) .catch .ck{margin:0; font-family:var(--mono); font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .catch .carrow{justify-self:center; line-height:0}
+.case-page:where(:has(.cs-fundae)) .catch .carrow svg{display:block; inline-size:13px; block-size:26px}
+.case-page:where(:has(.cs-fundae)) .catch .afill2{fill:var(--accent)}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .catch .carrow svg{animation:step-in linear both; animation-timeline:view(); animation-range:entry 24% entry 64%}
+@keyframes st-off{to{ stroke:var(--line) }}
+@keyframes st-on{to{ stroke:var(--accent) }}
+@keyframes tx-off{to{ fill:var(--muted) }}
+@keyframes tx-on{to{ fill:var(--accent) }}
+@keyframes dot-off{to{ fill:color-mix(in srgb, var(--fg) 0%, transparent); stroke:color-mix(in srgb, var(--fg) 45%, transparent) }}
+@keyframes dot-on{to{ fill:var(--accent); stroke:var(--accent) }}
+.case-page:where(:has(.cs-fundae)) .sch{display:block; inline-size:100%; block-size:auto; min-inline-size:0; --sc-off:color-mix(in oklab, var(--muted) 78%, transparent)}
+.case-page:where(:has(.cs-fundae)) .sch text{font-family:inherit; fill:var(--fg)}
+.case-page:where(:has(.cs-fundae)) .sch .s-num{font-family:var(--mono); font-size:30px; font-weight:600; letter-spacing:-.04em; fill:var(--accent)}
+.case-page:where(:has(.cs-fundae)) .sch .s-h{font-size:22px; font-weight:650; letter-spacing:-.015em}
+.case-page:where(:has(.cs-fundae)) .sch .s-scope{font-family:var(--mono); font-size:11px; letter-spacing:.14em; fill:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .sch .s-body{font-size:16px; fill:var(--fg)}
+.case-page:where(:has(.cs-fundae)) .sch .s-hair{stroke:var(--line); stroke-width:1}
+.case-page:where(:has(.cs-fundae)) .sch .s-chip-b{fill:none; stroke:var(--line); stroke-width:1}
+.case-page:where(:has(.cs-fundae)) .sch .s-chip-t{font-family:var(--mono); font-size:12.5px; fill:var(--fg)}
+.case-page:where(:has(.cs-fundae)) .sch .s-pill-on-b{fill:none; stroke:var(--accent); stroke-width:1.5}
+.case-page:where(:has(.cs-fundae)) .sch .s-pill-on-d{fill:var(--accent)}
+.case-page:where(:has(.cs-fundae)) .sch .s-pill-on-t{font-family:var(--mono); font-size:12.5px; fill:var(--fg)}
+.case-page:where(:has(.cs-fundae)) .sch .s-pill-off-b{fill:none; stroke:var(--line); stroke-width:1; stroke-dasharray:3 3}
+.case-page:where(:has(.cs-fundae)) .sch .s-pill-off-d{fill:none; stroke:var(--sc-off); stroke-width:1}
+.case-page:where(:has(.cs-fundae)) .sch .s-pill-off-t{font-family:var(--mono); font-size:12.5px; fill:var(--sc-off)}
+.case-page:where(:has(.cs-fundae)) .sch .s-wire{fill:none; stroke:var(--accent); stroke-width:1.5}
+.case-page:where(:has(.cs-fundae)) .sch .s-wire-cap{fill:var(--accent)}
+.case-page:where(:has(.cs-fundae)) .sch .s-wirelab{font-family:var(--mono); font-size:11px; letter-spacing:.08em; fill:var(--accent)}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .sch .s-wire{stroke-dasharray:420; stroke-dashoffset:420; animation:draw linear both; animation-timeline:view(); animation-range:entry 24% entry 72%}
+@media (max-width:63.999rem){.case-page:where(:has(.cs-fundae)) .sch-plate .sch{inline-size:780px; max-inline-size:none}
+.case-page:where(:has(.cs-fundae)) .sch-fig > .plate::after{content:var(--t-scroll,"scroll \2192"); position:sticky; inset-inline-start:0; display:block; inline-size:max-content; margin-block-start:.6rem; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .csec > .next{grid-column:1 / -1}}
+.case-page:where(:has(.cs-fundae)) .nfig{margin:var(--space-l) 0; inline-size:100%; display:grid; gap:var(--space-s)}
+.case-page:where(:has(.cs-fundae)) .nfig-k{margin:0; font-family:var(--mono); font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .nfig-g{display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-m)}
+.case-page:where(:has(.cs-fundae)) .nfig-c{display:grid; gap:var(--space-2xs); align-content:start; padding-block-start:var(--space-s); border-block-start:1px solid var(--line)}
+.case-page:where(:has(.cs-fundae)) .nfig .nfig-n{font-size:var(--step-4)}
+.case-page:where(:has(.cs-fundae)) .nfig.two .nfig-n{font-size:var(--step-5)}
+.case-page:where(:has(.cs-fundae)) .nfig-c.q .nfig-n,.case-page:where(:has(.cs-fundae)) .nfig-n.q{color:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .nfig-c.on .nfig-n{color:var(--accent)}
+.case-page:where(:has(.cs-fundae)) .nfig-t{margin:0; color:var(--muted); font-size:var(--step-0); line-height:1.45; max-inline-size:28ch ;text-wrap:pretty}
+.case-page:where(:has(.cs-fundae)) .nfig-e{margin:0; color:var(--muted); font-size:var(--step--1); line-height:1.5; max-inline-size:62ch}
+@media (min-width:46rem){.case-page:where(:has(.cs-fundae)) .nfig-g{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border-block-start:1px solid var(--line)}
+.case-page:where(:has(.cs-fundae)) .nfig.three .nfig-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+.case-page:where(:has(.cs-fundae)) .nfig-c{border-block-start:0; padding-inline-end:var(--space-l)}
+.case-page:where(:has(.cs-fundae)) .nfig-c + .nfig-c{border-inline-start:1px solid var(--line); padding-inline-start:var(--space-l)}}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .nfig .nfig-n{animation:num-in linear both; animation-timeline:view(); animation-range:entry 0% entry 80%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .nfig-t{animation:step-in linear both; animation-timeline:view(); animation-range:entry 5% entry 85%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .nfig-c:nth-child(2) .nfig-n{animation-range:entry 8% entry 88%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .nfig-c:nth-child(3) .nfig-n{animation-range:entry 16% entry 96%}
+.case-page:where(:has(.cs-fundae)) .vres{background:var(--plate); border:1px solid var(--line); border-radius:var(--win-r); padding:var(--space-m); display:grid; gap:var(--space-s); min-inline-size:0}
+.case-page:where(:has(.cs-fundae)) .vres .vrk{margin:0; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .vres ul{list-style:none; margin:0; padding:0; display:grid; gap:var(--space-s)}
+.case-page:where(:has(.cs-fundae)) .vres li{display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:var(--space-m); row-gap:var(--space-3xs); align-items:baseline; padding-block-start:var(--space-s); border-block-start:1px solid var(--line)}
+.case-page:where(:has(.cs-fundae)) .vres b{font-size:var(--step-0); font-weight:600; color:var(--fg)}
+.case-page:where(:has(.cs-fundae)) .vres i{font-style:normal; justify-self:end; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .vres li.no i{color:var(--accent)}
+.case-page:where(:has(.cs-fundae)) .vres span{grid-column:1 / -1; color:var(--muted); font-size:var(--step--1); line-height:1.5; max-inline-size:66ch; text-wrap:pretty}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .vres li{animation:step-in linear both; animation-timeline:view(); animation-range:entry 6% entry 58%}
+html:not(.rm) .case-page:where(:has(.cs-fundae)) .vres li:nth-child(2){animation-range:entry 12% entry 64%}
+.case-page:where(:has(.cs-fundae)) .split .sp > p:not(.spl){margin:0 0 var(--space-s); font-size:var(--step-0); line-height:1.55; max-inline-size:44ch; text-wrap:pretty; color:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .split .sp > p:not(.spl):last-child{margin-block-end:0}
+.case-page:where(:has(.cs-fundae)) .split .sp.say > p:first-child{font-size:var(--step-1); line-height:1.3; color:var(--fg); max-inline-size:20ch}
+.case-page:where(:has(.cs-fundae)) .split .sp.say > p:first-child b{font-weight:600}
+@media (max-width:63.999rem){.case-page:where(:has(.cs-fundae)) .split .sp.say,.case-page:where(:has(.cs-fundae)) .split .sp.say > p:first-child{max-inline-size:none}}
+.case-page:where(:has(.cs-fundae)) .field{inline-size:calc(100vw - 16px); margin-inline:calc(50% - 50vw + 8px); max-inline-size:none; background:var(--plate); padding-block:var(--space-xl); display:grid; justify-items:center}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .csec > .field{grid-column:1 / -1}}
+.case-page:where(:has(.cs-fundae)) .field-in{inline-size:min(var(--fw,82.875rem), 100% - 3rem); min-inline-size:0; display:grid; row-gap:var(--space-l)}
+.case-page:where(:has(.cs-fundae)) .fld-k{font-family:var(--mono); font-size:var(--step--1); letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin:0}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .ofield .nfig{margin:0}
+.case-page:where(:has(.cs-fundae)) .ofield .nfig-g{gap:var(--space-l)}
+.case-page:where(:has(.cs-fundae)) .ofield .nfig .nfig-n{font-size:var(--step-6)}
+.case-page:where(:has(.cs-fundae)) .ofield .nfig-t{max-inline-size:30ch}}
+.case-page:where(:has(.cs-fundae)) .field{position:relative; z-index:2}
+@container (min-width:36rem){.case-page:where(:has(.cs-fundae)) .overview .facts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:63.999rem){.case-page:where(:has(.cs-fundae)) .sch-plate{overflow-x:visible; overscroll-behavior-x:auto}
+.case-page:where(:has(.cs-fundae)) .sch-plate .sch:not(.sch-nar){display:none}
+.case-page:where(:has(.cs-fundae)) .sch-plate .sch-nar{display:block; inline-size:100%; min-inline-size:0; max-inline-size:none; block-size:auto}
+.case-page:where(:has(.cs-fundae)) .sch-fig > .plate::after{content:none}}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .sch-nar{display:none}}
+@media (max-width:63.999rem){.case-page:where(:has(.cs-fundae)) .dgm-fig > .plate,.case-page:where(:has(.cs-fundae)) .chain-fig > .plate{-webkit-mask-image:linear-gradient(to right, #000 calc(100% - 48px), rgb(0 0 0 / .3) 100%); mask-image:linear-gradient(to right, #000 calc(100% - 48px), rgb(0 0 0 / .3) 100%)}
+.case-page:where(:has(.cs-fundae)) .dgm-fig > .plate::after,.case-page:where(:has(.cs-fundae)) .chain-fig > .plate::after{content:var(--t-more,"\2192  the drawing continues"); inline-size:100%; max-inline-size:100%; text-align:end; padding-inline-end:3rem; color:var(--accent)}}
+.case-page:where(:has(.cs-fundae)) .catch .doc{padding-inline:var(--space-m)}
+@media (max-width:48rem){.case-page:where(:has(.cs-fundae)) a.zoom.tap::after{content:var(--t-tap,"\2197  tap to read it"); display:block; inline-size:100%; text-align:end; margin-block-start:.45rem; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}}
+.case-page:where(:has(.cs-fundae)) .fld-k,.case-page:where(:has(.cs-fundae)) .sub em{color:var(--fg)}
+.case-page:where(:has(.cs-fundae)) .ofield .nfig-n.q{color:var(--fg)}
+.case-page:where(:has(.cs-fundae)) .nfig.pairs .nfig-n{display:flex; align-items:baseline; gap:.12em; white-space:nowrap}
+.case-page:where(:has(.cs-fundae)) .nfig.pairs .was{text-decoration:none; font-size:.42em; color:var(--muted); font-weight:inherit}
+.case-page:where(:has(.cs-fundae)) .nfig.pairs .nfig-n .ar{font-size:.32em; color:var(--muted); margin-inline:.15em .25em; font-family:var(--mono)}
+.case-page:where(:has(.cs-fundae)) .nfig.pairs .fld-k .ar{color:var(--muted); margin-inline:.4em}
+.case-page:where(:has(.cs-fundae)) .lang .sep{color:var(--muted)}
+:root[data-theme="light"] :where(.case-page:has(.cs-fundae)){--accent:#b3237f}
+:root[data-theme="light"] .case-page:where(:has(.cs-fundae)) .sch{--sc-off:var(--muted)}
+:root[data-theme="light"] .case-page:where(:has(.cs-fundae)) .field{--muted:#454545}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .ofield .field-in{padding-inline-start:calc(16rem + var(--space-l))}}
+.case-page:where(:has(.cs-fundae)) .fx{display:grid; gap:var(--space-xs); margin:0}
+.case-page:where(:has(.cs-fundae)) .fx .fx-s a.zoom{display:block; border-radius:10px}
+.case-page:where(:has(.cs-fundae)) .fx .fx-s img{display:block; inline-size:100%; block-size:auto; border-radius:10px; box-shadow:0 0 0 1px rgb(255 255 255/.10), 0 2px 4px rgb(0 0 0/.35), 0 36px 64px -32px rgb(0 0 0/.9)}
+:root[data-theme=light] .case-page:where(:has(.cs-fundae)) .fx .fx-s img{box-shadow:0 0 0 1px rgb(0 0 0/.10), 0 2px 4px rgb(0 0 0/.06), 0 36px 64px -32px rgb(0 0 0/.35)}
+.case-page:where(:has(.cs-fundae)) .fx-1 .fx-s{inline-size:min(100%, calc(var(--w) * .863px))}
+.case-page:where(:has(.cs-fundae)) .fx-m .fx-st{position:relative; inline-size:min(100%, calc(var(--pw) * .863px + var(--dw) * .863px * .42)); aspect-ratio:calc(var(--pw) + var(--dw) * .42) / calc(var(--ph) + var(--dh) * .62)}
+.case-page:where(:has(.cs-fundae)) .fx-m .fx-pg{position:absolute; inset-block-start:0; inset-inline-start:0; inline-size:calc(var(--pw) / (var(--pw) + var(--dw) * .42) * 100%)}
+.case-page:where(:has(.cs-fundae)) .fx-m .fx-pg::after{content:""; position:absolute; inset:0; border-radius:10px; pointer-events:none; background:rgb(10 10 10/.38)}
+.case-page:where(:has(.cs-fundae)) .fx-m .fx-pg{isolation:isolate}
+.case-page:where(:has(.cs-fundae)) .fx-m .fx-dl{position:absolute; inset-block-end:0; inset-inline-end:0; inline-size:calc(var(--dw) / (var(--pw) + var(--dw) * .42) * 100%)}
+.case-page:where(:has(.cs-fundae)) .fx-m .fx-dl img{box-shadow:0 0 0 1px rgb(255 255 255/.12), 0 24px 60px -12px rgb(0 0 0/.85)}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .csec > .fx-3{grid-column:1 / -1}}
+.case-page:where(:has(.cs-fundae)) .fx-3 .fx-g{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-l) var(--space-m); align-items:start}
+.case-page:where(:has(.cs-fundae)) .fx-i{display:grid; gap:var(--space-xs); margin:0; align-content:start}
+.case-page:where(:has(.cs-fundae)) .fx-i figcaption{margin:0}
+@media (max-width:48rem){.case-page:where(:has(.cs-fundae)) .fx-3 .fx-g{grid-template-columns:minmax(0,1fr)}}
+.case-page:where(:has(.cs-fundae)) .fx-k,.case-page:where(:has(.cs-fundae)) .fx-ik,.case-page:where(:has(.cs-fundae)) .fld-k,.case-page:where(:has(.cs-fundae)) .nfig-k,.case-page:where(:has(.cs-fundae)) .sub em,.case-page:where(:has(.cs-fundae)) .chead > .label{font-family:var(--mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; line-height:1.4; color:var(--fg); margin:0}
+.case-page:where(:has(.cs-fundae)) .fx-i.on .fx-ik{color:var(--accent)}
+.case-page:where(:has(.cs-fundae)) .fx figcaption,.case-page:where(:has(.cs-fundae)) .fig figcaption,.case-page:where(:has(.cs-fundae)) .nfig-t,.case-page:where(:has(.cs-fundae)) .nfig-e,.case-page:where(:has(.cs-fundae)) .nda{font-size:1rem; line-height:1.5; color:var(--muted); max-inline-size:60ch; text-wrap:pretty}
+.case-page:where(:has(.cs-fundae)) .nfig-t{color:var(--fg)}
+.case-page:where(:has(.cs-fundae)) .nfig .nfig-n{font-size:var(--step-6)}
+.case-page:where(:has(.cs-fundae)) .say{font-size:var(--step-2); line-height:1.2; letter-spacing:-.01em; text-transform:none; font-weight:400; font-stretch:100%; max-inline-size:28ch; margin-block:0}
+.case-page:where(:has(.cs-fundae)) .say span{color:var(--fg); font-weight:700}
+.case-page:where(:has(.cs-fundae)) .blist{margin:0; padding-inline-start:1.1em; display:grid; gap:var(--space-2xs)}
+.case-page:where(:has(.cs-fundae)) .blist li{padding-inline-start:.2em}
+.case-page:where(:has(.cs-fundae)) .blist li::marker{color:var(--muted)}
+@media (max-width:48rem){.case-page:where(:has(.cs-fundae)) .fx-m .fx-st{inline-size:100%; aspect-ratio:auto; display:grid}
+.case-page:where(:has(.cs-fundae)) .fx-m .fx-pg,.case-page:where(:has(.cs-fundae)) .fx-m .fx-dl{position:relative; inset:auto; inline-size:100%}
+.case-page:where(:has(.cs-fundae)) .fx-m .fx-dl{inline-size:88%; justify-self:end; margin-block-start:-2rem}}
+.case-page:where(:has(.cs-fundae)) .csec > .fx-3{inline-size:calc(100vw - 16px); margin-inline:calc(50% - 50vw + 8px); max-inline-size:none; margin-block:var(--space-m); padding-block:var(--space-xl); padding-inline:max(.5625rem, calc(50vw - 8px - 43.75rem)); background:linear-gradient(180deg, var(--plate) 0%, color-mix(in srgb, var(--accent) 9%, var(--plate)) 50%, var(--plate) 100%); gap:var(--space-m); position:relative; z-index:2}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .csec > .fx-3{grid-column:1 / -1}}
+.case-page:where(:has(.cs-fundae)) .csec > .fx-3 .fx-g{column-gap:var(--space-s)}
+.case-page:where(:has(.cs-fundae)) .csec > .fx:not(.fx-3){margin-block:var(--space-xl)}
+:root[data-theme="light"] .case-page:where(:has(.cs-fundae)) .csec > .fx-3{--muted:#454545}
+.case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out{margin-block-start:var(--space-m); padding-block-start:var(--space-l); border-block-start:1px solid var(--line)}
+.case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out .fx-s{inline-size:min(100%, calc(var(--w) * .863px))}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out{--edge:calc((100% - min(var(--page), 100vw - var(--gutter) * 2)) / 2); margin-inline:calc(var(--edge) + 16rem + var(--space-l)) var(--edge)}}
+@media (min-width:80rem){.case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out{grid-template-columns:minmax(0,784px) minmax(11rem,1fr); column-gap:var(--space-l)}
+.case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out > .fx-ik{grid-column:1 / -1}
+.case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out > figcaption{align-self:end; max-inline-size:32ch}}
+html[lang="es"] :where(.case-page:has(.cs-fundae)){--t-scroll:"desliza \2192";--t-more:"\2192  el dibujo sigue";--t-tap:"\2197  toca para leerlo"}
+@media (min-width:64rem){html[lang="es"] .case-page:where(:has(.cs-fundae)) .side.stack > .chap{font-size:2.7rem}}
+@media (max-width:40rem){html[lang="es"] .case-page:where(:has(.cs-fundae)) .ctitle{font-size:calc((100vw - 3rem) / 5.9)}}
+.case-page:where(:has(.cs-fundae)) .nfig.pairs .nfig-c{container-type:inline-size}
+.case-page:where(:has(.cs-fundae)) .nfig.pairs .nfig-n{font-size:min(var(--step-6), 31cqi)}
+.case-page:where(:has(.cs-fundae)) .ticket dt,.case-page:where(:has(.cs-fundae)) .ticket dd{font-size:inherit; font-weight:inherit; line-height:inherit}

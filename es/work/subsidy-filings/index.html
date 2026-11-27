@@ -24,8 +24,8 @@
 <script>try{if(sessionStorage.getItem('arriveB')==='1')document.documentElement.dataset.arrived='blocks'}catch(e){}</script>
 <link rel="preload" href="../../../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../css/case-base.css?v=202611271200">
-<link rel="stylesheet" href="../../../css/case-craft.css?v=202611271300">
+<link rel="stylesheet" href="../../../css/site.css?v=202611191223">
+<link rel="stylesheet" href="../../../css/case.css?v=202611271342">
 <style>
 :root[data-theme="dark"]{--bg:#141414;--plate:#1c1c1c}
 html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
@@ -34,7 +34,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
 </head>
 <body>
 <div class="page inv case-page">
-
 <header class="top">
   <div class="center bar">
     <a class="brand strong" href="../../#top">Jon Ander<span class="dot" aria-hidden="true">.</span></a>
@@ -48,15 +47,11 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
     <button class="menu-btn ib" id="menuBtn" type="button" aria-expanded="false" aria-controls="sitemenu" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div>
   </div>
 </header>
-
 <main id="top">
-
-  <!-- ============ OPENING ============ -->
-  <header class="chead center stack" style="--s:var(--space-m)">
+  <header class="chead cs-fundae center stack" style="--s:var(--space-m)">
     <span class="label">Caso · Factorial</span>
     <h1 class="display ctitle"><span class="gl gx" data-text="Bonificaciones FUNDAE." data-land>Bonificaciones FUNDAE<span class="dot" aria-hidden="true">.</span></span></h1>
     <p class="statement cstory">Factorial llevaba el curso. <b>Las comunicaciones que recuperan su coste pasaban fuera.</b> Diseñé la página donde se hacen, para quien tiene que acertar en todas, cada una con su propio plazo corriendo.</p>
-
     <figure class="fig hero-art">
       <a class="zoom heroshot tap" href="../../../img/fundae/cf-hero-2392.webp" data-zoom="../../../img/fundae/cf-hero-1196.webp 1x, ../../../img/fundae/cf-hero-2392.webp 2x" data-w="1196" aria-label="Abrir la pantalla entera a tamaño completo">
         <picture>
@@ -66,7 +61,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       </a>
       <figcaption>La página tal como salió: un curso, cuatro grupos, cada uno con su comunicación. Dos ya enviadas, dos pendientes.</figcaption>
     </figure>
-
     <div class="canvas-foot">
       <div class="sidebar overview" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
         <p class="side label strong">Resumen</p>
@@ -83,8 +77,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       </div>
     </div>
   </header>
-
-  <!-- ============ THE PROBLEM ============ -->
   <section class="csec center stack" style="--s:var(--space-xl)" aria-labelledby="h-context">
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <h2 id="h-context" class="side display chap">El problema</h2>
@@ -94,7 +86,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </div>
       </div>
     </div>
-
     <div class="field ofield" role="group" aria-label="Antes de este proyecto: 212 empresas tenían FUNDAE configurado en Factorial y ninguna había comunicado nunca desde ahí">
       <div class="field-in">
         <figure class="nfig two">
@@ -112,15 +103,12 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </figure>
       </div>
     </div>
-
-
     <div class="ccol stack" style="--s:var(--space-m)">
       <div class="ctext">
         <p><b>Si se pasa la fecha, el dinero se pierde.</b> Un grupo hay que comunicarlo como tarde dos días antes de que empiece; si no se hace, para FUNDAE esa formación no se ha dado y la empresa no puede bonificarla. El fin del grupo tiene su propio plazo, y cuando se cierra, las cifras quedan fijadas. Cada grupo lleva su reloj, y el crédito que siga sin reclamar el 31 de diciembre se pierde para ese año.</p>
         <p><b>Las tres no son el mismo formulario enviado tres veces, y cada diferencia es una manera de perder el archivo.</b> Una modalidad que deja de coincidir, un campo fuera de orden, el esquema equivocado de los tres: FUNDAE no lo admite, y nadie se entera hasta que vuelve rechazado.</p>
       </div>
     </div>
-
     <figure class="fig full sch-fig" aria-label="Lo que exige cada una de las tres comunicaciones, según los esquemas publicados">
       <div class="plate dgm-plate sch-plate">
         <svg class="sch" viewBox="0 0 952 462" role="img" aria-labelledby="scht">
@@ -166,14 +154,12 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </svg>
     <svg class="sch sch-nar" viewBox="0 0 390 800" role="img" aria-labelledby="schtn">
       <title id="schtn">Un curso, tres comunicaciones a FUNDAE. La del curso se envía una sola vez y elige una modalidad de las tres. La de inicio de grupo se repite por cada grupo y lleva esa misma modalidad, ya decidida. La de finalización se repite después de cada grupo y mantiene el mismo cuerpo bajo cualquiera de los tres perfiles de empresa.</title>
-
       <text class="s-num" x="0" y="30">01</text>
       <text class="s-h" x="48" y="22">El curso en sí</text>
       <text class="s-scope" x="48" y="46">UNA VEZ, POR CURSO</text>
       <text class="s-body" x="48" y="78">Cinco campos obligatorios, y la</text>
       <text class="s-body" x="48" y="102">única decisión de la que depende el curso</text>
       <text class="s-body" x="48" y="126">entero: su modalidad, elegida una vez.</text>
-
       <rect class="s-pill-on-b" x="48" y="148" width="328" height="26" rx="13"/>
       <circle class="s-pill-on-d" cx="66" cy="161" r="3.5"/>
       <text class="s-pill-on-t" x="82" y="165.5">modalidadPresencial</text>
@@ -183,35 +169,27 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <rect class="s-pill-off-b" x="48" y="216" width="328" height="26" rx="13"/>
       <circle class="s-pill-off-d" cx="66" cy="229" r="3.5"/>
       <text class="s-pill-off-t" x="82" y="233.5">modalidadMixta</text>
-
       <line class="s-hair" x1="0" y1="262" x2="390" y2="262"/>
-
       <text class="s-wirelab" x="48" y="296">LA MODALIDAD BAJA</text>
       <text class="s-wirelab" x="48" y="314">YA DECIDIDA</text>
-
       <text class="s-num" x="0" y="372">02</text>
       <text class="s-h" x="48" y="364">El inicio de cada grupo</text>
       <text class="s-scope" x="48" y="388">POR GRUPO, ANTES DE QUE EMPIECE</text>
       <text class="s-body" x="48" y="420">Ocho campos obligatorios, en el</text>
       <text class="s-body" x="48" y="444">orden que fija el esquema. Se repite</text>
       <text class="s-body" x="48" y="468">por cada grupo que tenga el curso.</text>
-
       <rect class="s-pill-on-b" x="48" y="490" width="328" height="26" rx="13"/>
       <circle class="s-pill-on-d" cx="66" cy="503" r="3.5"/>
       <text class="s-pill-on-t" x="82" y="507.5">modalidadPresencial</text>
-
       <path class="s-wire" d="M 376 161 H 384 V 503 H 376"/>
       <path class="s-wire-cap" d="M 376 503 l 9 -5 v 10 z"/>
-
       <line class="s-hair" x1="0" y1="536" x2="390" y2="536"/>
-
       <text class="s-num" x="0" y="582">03</text>
       <text class="s-h" x="48" y="574">El fin de cada grupo</text>
       <text class="s-scope" x="48" y="598">POR GRUPO, DESPUÉS DE QUE TERMINE</text>
       <text class="s-body" x="48" y="630">El mismo cuerpo para todas las empresas.</text>
       <text class="s-body" x="48" y="654">El perfil bajo el que se comunica cambia</text>
       <text class="s-body" x="48" y="678">qué campos son obligatorios.</text>
-
       <rect class="s-chip-b" x="48" y="700" width="328" height="26" rx="4"/>
       <text class="s-chip-t" x="66" y="717.5">Bonificada</text>
       <rect class="s-chip-b" x="48" y="734" width="328" height="26" rx="4"/>
@@ -222,7 +200,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       </div>
       <figcaption>Un curso, tres comunicaciones, cada una contra su propio esquema. Las dos últimas se repiten por cada grupo, con meses de diferencia: un curso con cuatro grupos son nueve comunicaciones.</figcaption>
     </figure>
-
     <div class="ccol stack" style="--s:var(--space-m)">
       <div class="ctext">
         <p><b>Los campos estaban en el producto. El archivo no.</b> Factorial ya guardaba todos los valores que piden estas comunicaciones. Las empresas que lo tenían activado seguían escribiendo esos mismos valores por segunda vez en un formulario de la web de la Administración.</p>
@@ -233,11 +210,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </ul>
       </div>
     </div>
-
-
   </section>
-
-  <!-- ============ WHAT IT COST ============ -->
   <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-cost">
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <h2 id="h-cost" class="side display chap">Dónde se para el producto</h2>
@@ -248,9 +221,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </div>
       </div>
     </div>
-
-    
-
     <figure class="fig full dgm-fig" aria-label="El archivo se genera dentro de Factorial; se comunica fuera, y solo la persona que lo hizo puede decirle a Factorial que está hecho">
       <div class="plate dgm-plate" role="group" tabindex="0" aria-label="Diagrama, se desplaza en horizontal en pantallas estrechas">
         <svg class="dgm" viewBox="0 0 952 812" role="img" aria-labelledby="dgm1t" preserveAspectRatio="xMidYMid meet">
@@ -259,11 +229,9 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
             <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker>
             <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="afill" d="M0 0 L10 5 L0 10 z"/></marker>
           </defs>
-
           <line class="div" x1="472" y1="40" x2="472" y2="700"/>
           <text class="k" x="36" y="26">Dentro de Factorial</text>
           <text class="k" x="508" y="26">En el portal de FUNDAE</text>
-
           <rect class="n" x="36" y="64" width="400" height="62" rx="8"/>
           <text class="t" x="60" y="101">Todo lo que pide la comunicación está guardado</text>
           <rect class="n" x="36" y="158" width="400" height="62" rx="8"/>
@@ -272,39 +240,29 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
           <text class="t" x="60" y="289">Valida contra el esquema de FUNDAE</text>
           <rect class="n on" x="36" y="346" width="400" height="62" rx="8"/>
           <text class="t ta" x="60" y="383">El archivo existe</text>
-
           <line class="c" x1="100" y1="126" x2="100" y2="152" marker-end="url(#ar)"/>
           <line class="c" x1="100" y1="220" x2="100" y2="246" marker-end="url(#ar)"/>
           <line class="c" x1="100" y1="314" x2="100" y2="340" marker-end="url(#ar)"/>
-
           <path class="x" d="M436 377 C 474 377, 470 471, 502 471" marker-end="url(#aa)"/>
           <rect class="mask" x="356" y="404" width="232" height="22" rx="4"/>
           <text class="k ka" x="472" y="420" text-anchor="middle">el archivo sale del producto</text>
-
           <rect class="n" x="508" y="440" width="408" height="62" rx="8"/>
           <text class="t" x="532" y="477">Una persona lo sube al portal</text>
           <rect class="n" x="508" y="534" width="408" height="62" rx="8"/>
           <text class="t" x="532" y="571">FUNDAE acepta la comunicación</text>
           <line class="c" x1="572" y1="502" x2="572" y2="528" marker-end="url(#ar)"/>
-
           <path class="x" d="M508 565 C 470 565, 474 659, 442 659" marker-end="url(#aa)"/>
           <rect class="mask" x="346" y="592" width="252" height="22" rx="4"/>
           <text class="k ka" x="472" y="608" text-anchor="middle">solo esa persona sabe que salió</text>
-
           <rect class="n on" x="36" y="628" width="400" height="62" rx="8"/>
           <text class="t ta" x="60" y="665">Esa persona registra aquí la fecha</text>
-
           <rect class="box" x="36" y="724" width="880" height="66" rx="8"/>
           <text class="t big" x="60" y="764">El producto puede demostrar que el archivo está bien. No puede demostrar que se haya enviado.</text>
         </svg>
       </div>
       <figcaption>Cuatro pasos que el producto puede dar solo, dos que no puede dar de ninguna manera, y uno del que solo se entera si se lo cuentan.</figcaption>
     </figure>
-
-
   </section>
-
-  <!-- ============ THE CLOCK ============ -->
   <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-clock">
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <div class="side stack" style="--s:var(--space-m)">
@@ -319,8 +277,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </div>
       </div>
     </div>
-
-
     <figure class="fig full fx fx-3" aria-label="Tres intentos de meter FUNDAE bajo las pestañas del curso, cada uno entero">
       <p class="fx-k">Tres intentos, un prototipo</p>
       <div class="fx-g">
@@ -341,12 +297,10 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </figure>
       </div>
     </figure>
-
     <figure class="fig full fx fx-1">
       <div class="fx-s" style="--w:1196"><a class="zoom tap" href="../../../img/fundae/cf-shell-page-2392.webp" data-zoom="../../../img/fundae/cf-shell-page-1196.webp 1x, ../../../img/fundae/cf-shell-page-2392.webp 2x" data-w="1196"><picture><source media="(max-width:48rem)" srcset="../../../img/fundae/cf-shell-page-nar-816.webp 816w, ../../../img/fundae/cf-shell-page-nar-1632.webp 1632w" sizes="calc(100vw - 4rem)"><img src="../../../img/fundae/cf-shell-page-1196.webp" srcset="../../../img/fundae/cf-shell-page-1196.webp 1196w, ../../../img/fundae/cf-shell-page-2392.webp 2392w" sizes="(min-width:64rem) 1326px, calc(100vw - 4rem)" width="1196" height="374" alt="El mismo curso sin fila de pestañas: la miga de pan termina en Gestión de FUNDAE, la cabecera cuenta inicios 4 de 4 y finalizaciones 2 de 4, y las tres comunicaciones bajan por la izquierda como pasos." loading="lazy"></picture></a></div>
       <figcaption>Tal como salió: antes de abrir un grupo, la página ya ha contado lo que queda por comunicar.</figcaption>
     </figure>
-
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <h3 class="side sub"><em>Decisión 02</em>Todos los grupos en una lista, encabezados por el tiempo que les queda.</h3>
       <div class="main stack" style="--s:var(--space-m)">
@@ -356,13 +310,11 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </div>
       </div>
     </div>
-
     <figure class="fig full dgm-fig" aria-label="El orden de la página, invertido: primero el paso y después cada grupo del curso como una fila">
       <div class="plate dgm-plate" role="group" tabindex="0" aria-label="Diagrama, se desplaza en horizontal en pantallas estrechas">
         <svg class="dgm" viewBox="0 0 952 268" role="img" aria-labelledby="invt" preserveAspectRatio="xMidYMid meet">
           <title id="invt">Primero el grupo, descartado: eliges un grupo y dentro ves las tres comunicaciones, así que la del curso aparece en todos los grupos y nada te dice qué grupos siguen pendientes. Primero el paso, publicado: eliges una de las tres comunicaciones y debajo se listan como filas todos los grupos del curso, encabezados por el tiempo que le queda a cada uno.</title>
           <defs><marker id="arrInv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="afill" d="M0 0 L10 5 L0 10 z"/></marker></defs>
-
           <text class="k" x="36" y="22">Primero el grupo · descartado</text>
           <text class="t s off" x="36" y="69">Grupo 1</text>
           <rect class="box" x="120" y="47" width="96" height="30" rx="6"/><text class="t s off" x="168" y="67" text-anchor="middle">Curso</text>
@@ -378,9 +330,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
           <rect class="box" x="336" y="155" width="96" height="30" rx="6"/><text class="t s off" x="384" y="175" text-anchor="middle">Fin</text>
           <text class="t s off" x="36" y="226">El curso se comunica una vez y aun así aparece</text>
           <text class="t s off" x="36" y="246">en todos los grupos, y nada dice quién va tarde.</text>
-
           <line class="div" x1="466" y1="10" x2="466" y2="258"/>
-
           <text class="k ka" x="500" y="22">Primero el paso · publicado</text>
           <rect class="n" x="500" y="42" width="130" height="36" rx="6"/><text class="t s" x="565" y="65" text-anchor="middle">Curso</text>
           <rect class="n on" x="643" y="42" width="130" height="36" rx="6"/><text class="t s ta" x="708" y="65" text-anchor="middle">Inicio</text>
@@ -397,14 +347,11 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       </div>
       <figcaption>Primero el grupo, como lo tenían los tres intentos. Primero el paso, como salió.</figcaption>
     </figure>
-
     <figure class="fig full fx fx-1">
       <div class="fx-s" style="--w:1440"><a class="zoom tap" href="../../../img/fundae/proto-fin-2880.webp" data-zoom="../../../img/fundae/proto-fin-1440.webp 1x, ../../../img/fundae/proto-fin-2880.webp 2x" data-w="1440"><img src="../../../img/fundae/proto-fin-1440.webp" srcset="../../../img/fundae/proto-fin-1440.webp 1440w, ../../../img/fundae/proto-fin-2880.webp 2880w" sizes="(min-width:64rem) 1032px, calc(100vw - 2rem)" width="1440" height="430" alt="El prototipo de la página de gestión de FUNDAE, en el paso de Finalización: dos grupos del curso, cada fila con su cuenta atrás, quedan 51 y 41 días, y su estado, todavía sin comunicar." loading="lazy"></a></div>
       <figcaption>En el prototipo: cada grupo con su propia cuenta atrás y su propio estado.</figcaption>
     </figure>
   </section>
-
-  <!-- ============ THE CORRECTNESS ============ -->
   <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-corr">
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <div class="side stack" style="--s:var(--space-m)">
@@ -417,8 +364,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </article>
       </div>
     </div>
-
-
     <figure class="fig full fx fx-m" style="--pw:879;--ph:270;--dw:470;--dh:253">
       <div class="fx-st">
         <div class="fx-s fx-pg"><a class="zoom tap" href="../../../img/fundae/cf-blocked-1758.webp" data-zoom="../../../img/fundae/cf-blocked-879.webp 1x, ../../../img/fundae/cf-blocked-1758.webp 2x" data-w="879"><img src="../../../img/fundae/cf-blocked-879.webp" srcset="../../../img/fundae/cf-blocked-879.webp 879w, ../../../img/fundae/cf-blocked-1758.webp 1758w" sizes="(min-width:64rem) 1032px, calc(100vw - 2rem)" width="879" height="270" alt="La página de un grupo, Edición - abril 2026, sin comunicar: Descargar está desactivado y un aviso dice que el grupo no se puede comunicar todavía porque hay participantes con datos incompletos." loading="lazy"></a></div>
@@ -428,7 +373,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       </div>
       <figcaption>Con sus propias palabras: registra la comunicación y no envía nada. Detrás, Descargar sigue desactivado hasta que todos los participantes están completos.</figcaption>
     </figure>
-
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <h3 class="side sub"><em>Decisión 04</em>El formulario enseña las reglas de FUNDAE antes de que el archivo pueda fallar.</h3>
       <div class="main stack" style="--s:var(--space-m)">
@@ -437,12 +381,10 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </div>
       </div>
     </div>
-
     <figure class="fig full fx fx-1">
       <div class="fx-s" style="--w:750"><a class="zoom tap" href="../../../img/fundae/cf-action-top-2392.webp" data-zoom="../../../img/fundae/cf-action-top-1196.webp 1x, ../../../img/fundae/cf-action-top-2392.webp 2x" data-w="1196" aria-label="Abrir el formulario entero"><img src="../../../img/fundae/cf-action-id-750.webp" srcset="../../../img/fundae/cf-action-id-750.webp 750w, ../../../img/fundae/cf-action-id-1500.webp 1500w" sizes="(min-width:64rem) 648px, calc(100vw - 2rem)" width="750" height="482" alt="El bloque de Identificación de la comunicación del curso: bajo Código FUNDAE, «Hasta 5 dígitos»; bajo Grupo de acción, «Obligatorio. Busca en el catálogo de FUNDAE por código o palabras clave»." loading="lazy"></a></div>
       <figcaption>Bajo cada campo, la regla contra la que lo va a comprobar FUNDAE.</figcaption>
     </figure>
-
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <h3 class="side sub"><em>Decisión 05</em>Los costes repartidos por sociedad, sin manera de saltárselo.</h3>
       <div class="main stack" style="--s:var(--space-s)">
@@ -453,8 +395,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </article>
       </div>
     </div>
-
-
     <figure class="fig full fx fx-3" aria-label="Tres de las once versiones del bloque de costes, y lo que salió">
       <p class="fx-k">Tres de las once. Ninguna es la que salió</p>
       <div class="fx-g">
@@ -480,7 +420,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         <figcaption>Cada empresa con sus tres costes obligatorios, y sin interruptor que lo apague. Los tres totales no llegaron.</figcaption>
       </figure>
     </figure>
-
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <h3 class="side sub"><em>Trabajar con IA</em>El agente pasa las comprobaciones. Qué cuenta como bug lo decido yo.</h3>
       <div class="main stack" style="--s:var(--space-m)">
@@ -490,13 +429,11 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </div>
       </div>
     </div>
-
     <figure class="fig full chain-fig" aria-label="Cómo se construyó y se comprobó el trabajo, de los esquemas oficiales de FUNDAE a los tickets">
       <div class="plate chain-plate" role="group" tabindex="0" aria-label="Diagrama, se desplaza en horizontal en pantallas estrechas">
         <svg class="dgm chain" viewBox="0 0 952 150" role="img" aria-labelledby="chaint" preserveAspectRatio="xMidYMid meet">
           <title id="chaint">La cadena: los esquemas oficiales de FUNDAE, construido en el design system real, ejecutado sobre el producto real con una empresa de prueba, mi agente de QA, cada archivo validado contra los esquemas, trece bugs confirmados abiertos como tickets.</title>
           <text class="k" x="36" y="22">Cómo se construyó y se comprobó</text>
-
           <text class="t s" x="36" y="48">Los esquemas</text>
           <text class="t s" x="36" y="66">oficiales de FUNDAE</text>
           <text class="t s" x="214" y="48" text-anchor="middle">Construido en el</text>
@@ -509,7 +446,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
           <text class="t s" x="736" y="66" text-anchor="middle">contra los esquemas</text>
           <text class="t s" x="916" y="48" text-anchor="end">Trece bugs</text>
           <text class="t s" x="916" y="66" text-anchor="end">confirmados</text>
-
           <line class="rail" x1="40" y1="110" x2="912" y2="110"/>
           <circle class="dot" cx="40" cy="110" r="6"/>
           <circle class="dot" cx="214" cy="110" r="6"/>
@@ -517,12 +453,10 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
           <circle class="dot on" cx="562" cy="110" r="7"/>
           <circle class="dot" cx="736" cy="110" r="6"/>
           <circle class="dot" cx="912" cy="110" r="6"/>
-
         </svg>
       </div>
       <figcaption>Cada parada es real. De la cuarta en adelante, las pasadas son de mi agente de QA.</figcaption>
     </figure>
-
     <figure class="fig full plan-fig" aria-label="El plan de pruebas que el agente escribió antes de tocar el producto">
       <div class="plate">
         <div class="planp">
@@ -552,7 +486,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       </div>
       <figcaption>Escrito antes de abrir nada en el navegador, sobre cuatro modelos de testing publicados. Cuatro de sus comprobaciones, tal y como las escribió el agente.</figcaption>
     </figure>
-
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <h3 class="side sub"><em>La regla que tenía mal</em>Un agente solo encuentra lo que le dejas llamar bug.</h3>
       <div class="main stack" style="--s:var(--space-m)">
@@ -568,7 +501,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         <p class="ctext">Todo lo demás —de qué no te avisa, qué podría hacer mejor— se fue a una lista aparte de asuntos de diseño, que me toca juzgar a mí y no al agente. Esa sola reescritura sacó una clase entera de hallazgos de la lista de bugs.</p>
       </div>
     </div>
-
     <figure class="nfig three" aria-label="Lo que confirmó el agente de QA: trece bugs, cuatro de ellos escriben un valor equivocado en el archivo">
       <p class="nfig-k">Lo que confirmó el agente</p>
       <div class="nfig-g">
@@ -578,7 +510,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       </div>
       <p class="nfig-e">Los cuatro que escriben un valor equivocado: céntimos que se caen al exportar, siete horas y media guardadas como setenta y cinco, un identificador que no se guarda sin avisar, y todo documento no español declarado como NIE.</p>
     </figure>
-
     <figure class="fig full catch-fig" aria-label="La validación contra el esquema que cazó el bug bloqueante, y el ticket que salió de ella">
       <div class="catch">
         <div class="cstep">
@@ -611,8 +542,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <figcaption>La comprobación y el ticket que salió de ella. Recreados a partir del registro de QA del agente y del ticket que abrió, sin nombres ni claves de ticket.</figcaption>
     </figure>
   </section>
-
-  <!-- ============ RESULT ============ -->
   <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-result">
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <h2 id="h-result" class="side display chap">Resultado</h2>
@@ -620,7 +549,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         <p class="ctext">El equipo de formación retiró la exportación anterior en octubre, y desde entonces ha añadido una calculadora de costes salariales a los costes de finalización.</p>
       </div>
     </div>
-
     <figure class="nfig three pairs rnfig" aria-label="Antes de este proyecto y once semanas después del lanzamiento, en cifras">
           <p class="fld-k">Antes de este proyecto <span class="ar" aria-hidden="true">→</span><span class="sr"> a </span> Once semanas después del lanzamiento</p>
           <div class="nfig-g">
@@ -631,7 +559,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
           <p class="nfig-e">Factorial solo sabe lo que una persona marca. Que FUNDAE acepte cada comunicación se decide fuera.</p>
     </figure>
   </section>
-
   <section class="csec center stack" style="--s:var(--space-s)" aria-label="Siguiente proyecto">
     <a class="next stack" href="../../work/workforce-culture/" data-nav style="--s:var(--space-2xs)">
       <span class="label">Siguiente proyecto</span>
@@ -640,7 +567,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
     </a>
   </section>
 </main>
-
 <footer class="contact center stack" id="contact" style="--s:var(--space-m)">
   <p class="label strong">Contacto</p>
   <div class="cluster" style="--c:var(--space-xs) var(--space-xl)">
