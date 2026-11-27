@@ -24,7 +24,12 @@
 <script>try{if(sessionStorage.getItem('arriveB')==='1')document.documentElement.dataset.arrived='blocks'}catch(e){}</script>
 <link rel="preload" href="../../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/site.css?v=202611191223">
+<link rel="stylesheet" href="../../css/case-base.css?v=202611271200">
+<link rel="stylesheet" href="../../css/case-craft.css?v=202611271200">
+<style>
+:root[data-theme="dark"]{--bg:#141414;--plate:#1c1c1c}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Subsidy Filings (FUNDAE)", "description": "Case study: designing FUNDAE subsidy filings inside Factorial, the HR software. From paperwork prepared by hand to a flow in the product: 158 filings from 22 companies in the first 11 weeks. QA with an AI agent before launch.", "inLanguage": "en", "url": "https://jonanderdesign.github.io/work/subsidy-filings/", "mainEntityOfPage": "https://jonanderdesign.github.io/work/subsidy-filings/", "image": "https://jonanderdesign.github.io/img/fundae/hero-1246.webp", "author": {"@type": "Person", "name": "Jon Ander", "jobTitle": "Product designer", "url": "https://jonanderdesign.github.io/", "sameAs": ["https://www.linkedin.com/in/jon-ander-saenz/"], "address": {"@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES"}, "worksFor": {"@type": "Organization", "name": "Factorial"}, "knowsAbout": ["Product design", "B2B software", "HR software", "AI products", "Agentic workflows", "Prototyping in code", "Design systems"]}, "publisher": {"@type": "Person", "name": "Jon Ander", "jobTitle": "Product designer", "url": "https://jonanderdesign.github.io/", "sameAs": ["https://www.linkedin.com/in/jon-ander-saenz/"], "address": {"@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES"}, "worksFor": {"@type": "Organization", "name": "Factorial"}, "knowsAbout": ["Product design", "B2B software", "HR software", "AI products", "Agentic workflows", "Prototyping in code", "Design systems"]}}</script>
 </head>
 <body>
@@ -44,187 +49,595 @@
   </div>
 </header>
 
-<main>
+<main id="top">
+
+  <!-- ============ OPENING ============ -->
   <header class="chead center stack" style="--s:var(--space-m)">
-    <a class="label back" href="../../#work" data-nav><i aria-hidden="true">←</i> All work</a>
+    <span class="label">Case · Factorial</span>
     <h1 class="display ctitle"><span class="gl gx" data-text="Subsidy Filings." data-land>Subsidy Filings<span class="dot" aria-hidden="true">.</span></span></h1>
-    <div class="sidebar hero hero-wide" style="--side:20rem;--min:100%;--g:var(--space-m) var(--space-l)">
-      <p class="side statement cstory">How companies in Spain claim back part of their training costs: <b>from paperwork prepared by hand to a flow inside Factorial</b>.</p>
-      <figure class="main fig"><div class="plate"><a class="zoom" href="../../img/fundae/hero-2784.webp" data-zoom="../../img/fundae/hero-1392.webp 1x, ../../img/fundae/hero-2784.webp 2x" data-w="1392"><img src="../../img/fundae/hero-1246.webp" srcset="../../img/fundae/hero-1246.webp 1246w, ../../img/fundae/hero-2492.webp 2492w" sizes="(min-width: 90rem) 1246px, calc(100vw - 6rem)" width="1246" height="381" alt="A group’s end filing in Factorial: status Not communicated, the button Mark as communicated, and Download greyed out."></a></div><figcaption>A group’s end filing, run locally with test data. <i>Download</i> only becomes available once the data FUNDAE needs is complete. <i>Mark as communicated</i> only records what HR has already done in FUNDAE’s own portal.</figcaption></figure>
-    </div>
-    <div class="sidebar overview" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <p class="side label strong">Overview</p>
-      <div class="main stack" style="--s:var(--space-s)">
-        <dl class="facts">
-      <div><dt>Company</dt><dd>Factorial, HR software</dd></div>
-      <div><dt>Team</dt><dd>The engineering manager and the training team’s engineers</dd></div>
-      <div><dt>When</dt><dd>June to August 2026, <b>live on 27&nbsp;August</b></dd></div>
-      <div class="wide"><dt>Result</dt><dd><b>158 filings from 22 companies</b> in its first 11 weeks, not counting the beta companies</dd></div>
-    </dl>
-        <p class="nda">Screens use invented data.</p>
+    <p class="statement cstory">Factorial ran the course. <b>The filings that recover its cost happened outside it.</b> I designed the page where they are made — for the person who has to get every one right, each on a clock of its own.</p>
+
+    <figure class="fig hero-art">
+      <a class="zoom heroshot tap" href="../../img/fundae/cf-hero-2392.webp" data-zoom="../../img/fundae/cf-hero-1196.webp 1x, ../../img/fundae/cf-hero-2392.webp 2x" data-w="1196" aria-label="Open the whole screen at full size">
+        <picture>
+          <source media="(max-width:46rem)" srcset="../../img/fundae/cf-coverm4-700.webp 700w, ../../img/fundae/cf-coverm4-1400.webp 1400w" sizes="100vw" width="700" height="280">
+          <img src="../../img/fundae/cf-hero4-1326.webp" srcset="../../img/fundae/cf-hero4-1326.webp 1326w, ../../img/fundae/cf-hero4-2652.webp 2652w" sizes="(min-width:64rem) 1326px, 100vw" width="1326" height="506" alt="FUNDAE management, the page as it shipped: the header counts starts communicated 4 of 4 and completions 2 of 4, the three filings run down the left as steps, and the Completion step lists four training groups, two filed to FUNDAE with their date and two still not communicated." fetchpriority="high">
+        </picture>
+      </a>
+      <figcaption>The page as it shipped: one course, four groups, each with its own filing — two already sent, two still owed.</figcaption>
+    </figure>
+
+    <div class="canvas-foot">
+      <div class="sidebar overview" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
+        <p class="side label strong">Overview</p>
+        <div class="main stack" style="--s:var(--space-s)">
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Product designer</dd></div>
+            <div><dt>What I did</dt><dd>The structure of the page, prototypes built as running code on the production design system, and a QA agent of my own that checked every generated file against FUNDAE’s official schemas.</dd></div>
+            <div><dt>Company</dt><dd>Factorial, HR software</dd></div>
+            <div><dt>Team</dt><dd>The product manager, the engineering manager and the training team’s engineers</dd></div>
+            <div><dt>When</dt><dd>June to August 2026, <b>live on 27&nbsp;August</b></dd></div>
+          </dl>
+          <p class="nda">Screens on this page use invented data; the prototype ones are in Spanish.</p>
+        </div>
       </div>
     </div>
   </header>
 
-  <section class="csec center sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)" aria-labelledby="h-context">
-    <h2 id="h-context" class="side display chap">The problem</h2>
-    <div class="main stack" style="--s:var(--space-s)">
+  <!-- ============ THE PROBLEM ============ -->
+  <section class="csec center stack" style="--s:var(--space-xl)" aria-labelledby="h-context">
+    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
+      <h2 id="h-context" class="side display chap">The problem</h2>
+      <div class="main stack" style="--s:var(--space-m)">
+        <div class="ctext">
+          <p>FUNDAE credit is money a Spanish company has already paid in, and it expires every year. Getting it back means filing for it — three filings for every course, each an XML file checked against FUNDAE’s own schemas — and a company that hands this to an agency pays it around a tenth of what it recovers. Factorial already held the data those filings are made of.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="field ofield" role="group" aria-label="Before this project: 212 companies had FUNDAE set up in Factorial and none of them had ever filed from it">
+      <div class="field-in">
+        <figure class="nfig two">
+          <p class="fld-k">Before this project</p>
+          <div class="nfig-g">
+            <div class="nfig-c">
+              <b class="fn nfig-n q">212</b>
+              <p class="nfig-t">companies had set FUNDAE up in Factorial</p>
+            </div>
+            <div class="nfig-c on">
+              <b class="fn nfig-n">0</b>
+              <p class="nfig-t">of them had ever filed from it</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </div>
+
+
+    <div class="ccol stack" style="--s:var(--space-m)">
       <div class="ctext">
-      <p>Companies in Spain can recover part of what they invest in training through FUNDAE, the public foundation that manages these subsidies. To do so, they have to file three things for every course: the course itself, the start of each group and the end of each group. Each filing is an XML file that FUNDAE validates against its own schemas, and the three are spread over months.</p>
-      <p>212 companies had FUNDAE set up in Factorial and had never exported a single filing. That gap is what this project set out to close.</p>
-      <p class="ctext"><b>Paperwork outside the product.</b> Factorial already stored all the data these files require. However, the existing export only generated the last of the three, so HR teams prepared the other two by hand, outside the product, with the risk of FUNDAE rejecting them.</p>
-      <p class="ctext"><b>No visibility of the process.</b> Since the start and the end are filed again for every group, a single course can involve many filings over time. Nothing in the product showed which of them had been done and which were still pending.</p>
+        <p><b>Miss the date and the money is gone.</b> A group has to be communicated at the latest two days before it starts; if it is not, FUNDAE treats the training as never held and the company cannot claim it. The end of the group has its own window, and once that closes the figures are fixed. Every group runs its own clock, and whatever credit is left unclaimed on 31 December is gone for the year.</p>
+        <p><b>The three are not one form filed three times, and each difference is a way to lose the file.</b> A modality that stops matching, a field out of order, the wrong schema of the three: FUNDAE does not take it, and nobody finds out until it comes back.</p>
+      </div>
     </div>
-    <ol class="flow viz" aria-label="The three filings of a subsidised course" style="margin-block-start:var(--space-s)">
-      <li><b>The course</b><span>Filed once, when the course is set up</span></li>
-      <li class="arr" aria-hidden="true">→</li>
-      <li><b>Each group starts</b><span>Filed again for every group</span></li>
-      <li class="arr" aria-hidden="true">→</li>
-      <li><b>Each group ends</b><span>When the group finishes, with costs and participants. The only one the old export produced</span></li>
-    </ol></div>
+
+    <figure class="fig full sch-fig" aria-label="What each of the three filings demands, taken from the published schemas">
+      <div class="plate dgm-plate sch-plate">
+        <svg class="sch" viewBox="0 0 952 462" role="img" aria-labelledby="scht">
+          <title id="scht">One course, three FUNDAE filings. The course filing goes in once and picks one modality of three. The group start filing repeats for every group and carries that same modality, already decided. The completion filing repeats after every group and keeps the same body whichever of the three company profiles it is filed under.</title>
+          <text class="s-num" x="0" y="32">01</text>
+          <text class="s-h" x="76" y="22">The course itself</text>
+          <text class="s-scope" x="76" y="46">ONCE, PER COURSE</text>
+          <text class="s-body" x="76" y="78">Five required fields — and the one choice the whole course</text>
+          <text class="s-body" x="76" y="102">hangs on: its modality, picked once.</text>
+          <line class="s-hair" x1="0" y1="126" x2="952" y2="126"/>
+          <rect class="s-pill-on-b" x="600" y="4" width="352" height="26" rx="13"/>
+          <circle class="s-pill-on-d" cx="618" cy="17" r="3.5"/>
+          <text class="s-pill-on-t" x="634" y="21.5">modalidadPresencial</text>
+          <rect class="s-pill-off-b" x="600" y="38" width="352" height="26" rx="13"/>
+          <circle class="s-pill-off-d" cx="618" cy="51" r="3.5"/>
+          <text class="s-pill-off-t" x="634" y="55.5">modalidadTeleformacion</text>
+          <rect class="s-pill-off-b" x="600" y="72" width="352" height="26" rx="13"/>
+          <circle class="s-pill-off-d" cx="618" cy="85" r="3.5"/>
+          <text class="s-pill-off-t" x="634" y="89.5">modalidadMixta</text>
+          <text class="s-num" x="0" y="220">02</text>
+          <text class="s-h" x="76" y="210">The start of each group</text>
+          <text class="s-scope" x="76" y="234">PER GROUP, BEFORE IT STARTS</text>
+          <text class="s-body" x="76" y="266">Eight required fields, in the order the schema sets.</text>
+          <text class="s-body" x="76" y="290">Repeated for every group the course runs.</text>
+          <line class="s-hair" x1="0" y1="314" x2="952" y2="314"/>
+          <rect class="s-pill-on-b" x="600" y="192" width="352" height="26" rx="13"/>
+          <circle class="s-pill-on-d" cx="618" cy="205" r="3.5"/>
+          <text class="s-pill-on-t" x="634" y="209.5">modalidadPresencial</text>
+          <text class="s-num" x="0" y="368">03</text>
+          <text class="s-h" x="76" y="358">The end of each group</text>
+          <text class="s-scope" x="76" y="382">PER GROUP, AFTER IT ENDS</text>
+          <text class="s-body" x="76" y="414">The same body for every company. The profile it files</text>
+          <text class="s-body" x="76" y="438">under changes which fields are required.</text>
+          <rect class="s-chip-b" x="600" y="340" width="352" height="26" rx="4"/>
+          <text class="s-chip-t" x="618" y="357.5">Bonificada</text>
+          <rect class="s-chip-b" x="600" y="374" width="352" height="26" rx="4"/>
+          <text class="s-chip-t" x="618" y="391.5">Grupo de empresas</text>
+          <rect class="s-chip-b" x="600" y="408" width="352" height="26" rx="4"/>
+          <text class="s-chip-t" x="618" y="425.5">Organizadora</text>
+          <text class="s-wirelab" x="76" y="162">THE MODALITY TRAVELS DOWN, ALREADY DECIDED</text>
+          <path class="s-wire" d="M 600 17 H 568 V 205 H 592"/>
+          <path class="s-wire-cap" d="M 600 205 l -9 -5 v 10 z"/>
+        </svg>
+    <svg class="sch sch-nar" viewBox="0 0 390 800" role="img" aria-labelledby="schtn">
+      <title id="schtn">One course, three FUNDAE filings. The course filing goes in once and picks one modality of three. The group start filing repeats for every group and carries that same modality, already decided. The completion filing repeats after every group and keeps the same body whichever of the three company profiles it is filed under.</title>
+
+      <text class="s-num" x="0" y="30">01</text>
+      <text class="s-h" x="48" y="22">The course itself</text>
+      <text class="s-scope" x="48" y="46">ONCE, PER COURSE</text>
+      <text class="s-body" x="48" y="78">Five required fields — and the one</text>
+      <text class="s-body" x="48" y="102">choice the whole course hangs on:</text>
+      <text class="s-body" x="48" y="126">its modality, picked once.</text>
+
+      <rect class="s-pill-on-b" x="48" y="148" width="328" height="26" rx="13"/>
+      <circle class="s-pill-on-d" cx="66" cy="161" r="3.5"/>
+      <text class="s-pill-on-t" x="82" y="165.5">modalidadPresencial</text>
+      <rect class="s-pill-off-b" x="48" y="182" width="328" height="26" rx="13"/>
+      <circle class="s-pill-off-d" cx="66" cy="195" r="3.5"/>
+      <text class="s-pill-off-t" x="82" y="199.5">modalidadTeleformacion</text>
+      <rect class="s-pill-off-b" x="48" y="216" width="328" height="26" rx="13"/>
+      <circle class="s-pill-off-d" cx="66" cy="229" r="3.5"/>
+      <text class="s-pill-off-t" x="82" y="233.5">modalidadMixta</text>
+
+      <line class="s-hair" x1="0" y1="262" x2="390" y2="262"/>
+
+      <text class="s-wirelab" x="48" y="296">THE MODALITY TRAVELS DOWN,</text>
+      <text class="s-wirelab" x="48" y="314">ALREADY DECIDED</text>
+
+      <text class="s-num" x="0" y="372">02</text>
+      <text class="s-h" x="48" y="364">The start of each group</text>
+      <text class="s-scope" x="48" y="388">PER GROUP, BEFORE IT STARTS</text>
+      <text class="s-body" x="48" y="420">Eight required fields, in the order</text>
+      <text class="s-body" x="48" y="444">the schema sets. Repeated for every</text>
+      <text class="s-body" x="48" y="468">group the course runs.</text>
+
+      <rect class="s-pill-on-b" x="48" y="490" width="328" height="26" rx="13"/>
+      <circle class="s-pill-on-d" cx="66" cy="503" r="3.5"/>
+      <text class="s-pill-on-t" x="82" y="507.5">modalidadPresencial</text>
+
+      <path class="s-wire" d="M 376 161 H 384 V 503 H 376"/>
+      <path class="s-wire-cap" d="M 376 503 l 9 -5 v 10 z"/>
+
+      <line class="s-hair" x1="0" y1="536" x2="390" y2="536"/>
+
+      <text class="s-num" x="0" y="582">03</text>
+      <text class="s-h" x="48" y="574">The end of each group</text>
+      <text class="s-scope" x="48" y="598">PER GROUP, AFTER IT ENDS</text>
+      <text class="s-body" x="48" y="630">The same body for every company.</text>
+      <text class="s-body" x="48" y="654">The profile it files under changes</text>
+      <text class="s-body" x="48" y="678">which fields are required.</text>
+
+      <rect class="s-chip-b" x="48" y="700" width="328" height="26" rx="4"/>
+      <text class="s-chip-t" x="66" y="717.5">Bonificada</text>
+      <rect class="s-chip-b" x="48" y="734" width="328" height="26" rx="4"/>
+      <text class="s-chip-t" x="66" y="751.5">Grupo de empresas</text>
+      <rect class="s-chip-b" x="48" y="768" width="328" height="26" rx="4"/>
+      <text class="s-chip-t" x="66" y="785.5">Organizadora</text>
+    </svg>
+      </div>
+      <figcaption>One course, three filings, each against its own schema. The last two run again for every group, months apart: a course with four groups is nine filings.</figcaption>
+    </figure>
+
+    <div class="ccol stack" style="--s:var(--space-m)">
+      <div class="ctext">
+        <p><b>The fields were in the product. The file was not.</b> Factorial already stored every value these filings ask for. The companies that had it switched on were still typing those same values a second time into a form on the administration’s own site.</p>
+        <ul class="blist">
+          <li><b>Produce the first two filings.</b> The export built on that data made the last one and stopped. The other two it could not produce at all, against schemas that reject a file for a single wrong field.</li>
+          <li><b>Remember what had gone.</b> Nothing recorded which filings had been sent and which were still owed. The answer lived in whatever the person in charge remembered or kept on the side.</li>
+          <li><b>Watch the clock.</b> Each of those nine has a deadline of its own, and nothing in the company’s software counts any of them down.</li>
+        </ul>
+      </div>
+    </div>
+
+
   </section>
 
-  <section class="csec center sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)" aria-labelledby="h-turn">
-    <h2 id="h-turn" class="side display chap">The decisions</h2>
-    <div class="main stack" style="--s:var(--space-m)">
-      <article class="dec stack" style="--s:var(--space-s)">
-        <h3>Decision 1: Generating a file is not the same as filing it.</h3>
-        <p class="ctext">Factorial has no connection to FUNDAE’s portal. HR downloads the file from the product and uploads it to the portal manually, sometimes days later. If the product marked a filing as done the moment the file was generated, it would be claiming something it cannot verify.</p>
-        <p class="ctext">I kept the two steps separate. The product generates the file and tracks the process, and HR confirms the filing with <i>Mark as communicated</i> once the file has actually been submitted. The cost is that the status is only as reliable as HR’s own record, and the interface says so.</p>
-      </article>
-      <ol class="flow viz" style="margin-block:var(--space-s) var(--space-m)" aria-label="From generating the file to filing it">
-        <li><b>Generate</b><span>Factorial builds the XML</span></li>
-        <li class="arr" aria-hidden="true">→</li>
-        <li><b>Download</b><span>HR saves the file</span></li>
-        <li class="arr" aria-hidden="true">→</li>
-        <li class="out"><b>Upload to FUNDAE</b><span>By hand, outside Factorial, maybe another day</span></li>
-        <li class="arr" aria-hidden="true">→</li>
-        <li class="key"><b>Mark as communicated</b><span>Only HR can confirm it</span></li>
-      </ol>
-      <article class="dec stack" style="--s:var(--space-s)">
-        <h3>Decision 2: Tracking per group, on a dedicated page.</h3>
-        <p class="ctext">The unit that matters is the group, not the course, because the start and the end are filed for each one. The FUNDAE process has its own page within each course, organised by step and with one row per group showing its status.</p>
-        <p class="ctext">The first three layouts placed the process in a tab inside the course page. In all of them it read as one more tab rather than as a sequence of steps, so I gave it a page of its own.</p>
-      </article>
-      <figure class="fig" aria-label="The shipped page, and three discarded layouts inside the course page">
-          <div class="plate board">
-            <div class="frame">
-              <a class="zoom" href="../../img/fundae/list-2784.webp" data-zoom="../../img/fundae/list-1392.webp 1x, ../../img/fundae/list-2784.webp 2x" data-w="1392"><img loading="lazy" decoding="async" src="../../img/fundae/list-466.webp" srcset="../../img/fundae/list-466.webp 466w, ../../img/fundae/list-932.webp 932w" sizes="(min-width: 90rem) 466px, (min-width: 48rem) calc(50vw - 13rem), calc(100vw - 4rem)" width="466" height="185" alt="The FUNDAE page of a course: the three steps on the left and, under Completion, one row per group with its status."></a>
-              <p class="fname"><b>Shipped:</b> its own page, organised by step, one row per group</p>
-            </div>
-            <div class="alts">
-              <div class="frame"><a class="zoom" href="../../img/fundae/tab-a-2396.webp" data-zoom="../../img/fundae/tab-a-1198.webp 1x, ../../img/fundae/tab-a-2396.webp 2x" data-w="1198"><img loading="lazy" decoding="async" src="../../img/fundae/tab-a-466.webp" srcset="../../img/fundae/tab-a-466.webp 466w, ../../img/fundae/tab-a-932.webp 932w" sizes="(min-width: 90rem) 466px, (min-width: 48rem) calc(50vw - 13rem), calc(100vw - 4rem)" width="466" height="185" alt="Discarded layout A: FUNDAE inside the course page, under its tabs, with horizontal steps."></a><p class="fname"><b>Discarded A:</b> horizontal steps</p></div>
-              <div class="frame"><a class="zoom" href="../../img/fundae/tab-b-2396.webp" data-zoom="../../img/fundae/tab-b-1198.webp 1x, ../../img/fundae/tab-b-2396.webp 2x" data-w="1198"><img loading="lazy" decoding="async" src="../../img/fundae/tab-b-466.webp" srcset="../../img/fundae/tab-b-466.webp 466w, ../../img/fundae/tab-b-932.webp 932w" sizes="(min-width: 90rem) 466px, (min-width: 48rem) calc(50vw - 13rem), calc(100vw - 4rem)" width="466" height="185" alt="Discarded layout B: FUNDAE inside the course page, under its tabs, with vertical steps."></a><p class="fname"><b>Discarded B:</b> vertical steps</p></div>
-              <div class="frame"><a class="zoom" href="../../img/fundae/tab-c-2396.webp" data-zoom="../../img/fundae/tab-c-1198.webp 1x, ../../img/fundae/tab-c-2396.webp 2x" data-w="1198"><img loading="lazy" decoding="async" src="../../img/fundae/tab-c-466.webp" srcset="../../img/fundae/tab-c-466.webp 466w, ../../img/fundae/tab-c-932.webp 932w" sizes="(min-width: 90rem) 466px, (min-width: 48rem) calc(50vw - 13rem), calc(100vw - 4rem)" width="466" height="185" alt="Discarded layout C: FUNDAE inside the course page, under its tabs, with a compact stepper."></a><p class="fname"><b>Discarded C:</b> compact stepper</p></div>
-            </div>
-          </div>
-          <figcaption>The shipped page, run locally with test data. The three discarded layouts sat inside the course page, under its tabs (from the prototype, in Spanish).</figcaption>
+  <!-- ============ WHAT IT COST ============ -->
+  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-cost">
+    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
+      <h2 id="h-cost" class="side display chap">Where the product stops</h2>
+      <div class="main stack" style="--s:var(--space-s)">
+        <p class="display say">Factorial cannot send a filing. <span>It is the only thing that knows when one is due.</span></p>
+        <div class="ctext">
+          <p>There is no integration to build. FUNDAE is a state foundation, not a vendor: the file is prepared outside, carried to its own site by a person, and accepted or rejected there. So the design stops trying to reach FUNDAE, and takes instead the two things a person cannot hold at once: keeping every filing on time, and getting every one right.</p>
+        </div>
+      </div>
+    </div>
+
+    
+
+    <figure class="fig full dgm-fig" aria-label="Generating the file happens inside Factorial; filing it happens outside, and only the person who did it can tell Factorial it is done">
+      <div class="plate dgm-plate" role="group" tabindex="0" aria-label="Diagram, scrolls sideways on narrow screens">
+        <svg class="dgm" viewBox="0 0 952 812" role="img" aria-labelledby="dgm1t" preserveAspectRatio="xMidYMid meet">
+          <title id="dgm1t">The flow crosses out of Factorial and comes back. Inside Factorial: the data is already stored, the file is built, it validates against the schema, the file exists. Outside: a person uploads it to the portal and FUNDAE accepts it. Then the person comes back and records the date in Factorial.</title>
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker>
+            <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="afill" d="M0 0 L10 5 L0 10 z"/></marker>
+          </defs>
+
+          <line class="div" x1="472" y1="40" x2="472" y2="700"/>
+          <text class="k" x="36" y="26">Inside Factorial</text>
+          <text class="k" x="508" y="26">In FUNDAE’s portal</text>
+
+          <rect class="n" x="36" y="64" width="400" height="62" rx="8"/>
+          <text class="t" x="60" y="101">Everything the filing needs is stored</text>
+          <rect class="n" x="36" y="158" width="400" height="62" rx="8"/>
+          <text class="t" x="60" y="195">Factorial builds the file</text>
+          <rect class="n" x="36" y="252" width="400" height="62" rx="8"/>
+          <text class="t" x="60" y="289">It validates against FUNDAE’s schema</text>
+          <rect class="n on" x="36" y="346" width="400" height="62" rx="8"/>
+          <text class="t ta" x="60" y="383">The file exists</text>
+
+          <line class="c" x1="100" y1="126" x2="100" y2="152" marker-end="url(#ar)"/>
+          <line class="c" x1="100" y1="220" x2="100" y2="246" marker-end="url(#ar)"/>
+          <line class="c" x1="100" y1="314" x2="100" y2="340" marker-end="url(#ar)"/>
+
+          <path class="x" d="M436 377 C 474 377, 470 471, 502 471" marker-end="url(#aa)"/>
+          <rect class="mask" x="356" y="404" width="232" height="22" rx="4"/>
+          <text class="k ka" x="472" y="420" text-anchor="middle">the file leaves the product</text>
+
+          <rect class="n" x="508" y="440" width="408" height="62" rx="8"/>
+          <text class="t" x="532" y="477">A person uploads it to the portal</text>
+          <rect class="n" x="508" y="534" width="408" height="62" rx="8"/>
+          <text class="t" x="532" y="571">FUNDAE accepts the filing</text>
+          <line class="c" x1="572" y1="502" x2="572" y2="528" marker-end="url(#ar)"/>
+
+          <path class="x" d="M508 565 C 470 565, 474 659, 442 659" marker-end="url(#aa)"/>
+          <rect class="mask" x="346" y="592" width="252" height="22" rx="4"/>
+          <text class="k ka" x="472" y="608" text-anchor="middle">only the person knows it went</text>
+
+          <rect class="n on" x="36" y="628" width="400" height="62" rx="8"/>
+          <text class="t ta" x="60" y="665">The person records the date here</text>
+
+          <rect class="box" x="36" y="724" width="880" height="66" rx="8"/>
+          <text class="t big" x="60" y="764">The product can prove the file is right. It cannot prove it was sent.</text>
+        </svg>
+      </div>
+      <figcaption>Four steps the product can take on its own, two it cannot take at all, and one it can only be told about.</figcaption>
+    </figure>
+
+
+  </section>
+
+  <!-- ============ THE CLOCK ============ -->
+  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-clock">
+    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
+      <div class="side stack" style="--s:var(--space-m)">
+        <h2 id="h-clock" class="display chap">Every filing on time</h2>
+        <h3 class="sub"><em>Decision 01</em>A page of its own, not a tab.</h3>
+      </div>
+      <div class="main stack" style="--s:var(--space-m)">
+        <div class="ctext">
+          <p>The course page already had its own tabs, and the first three attempts all made FUNDAE one more, in the space left under the course header. They went out as one prototype behind a URL switch, so the product manager and a designer from another team could open all three on the same data and tell me which one they could read.</p>
+          <p>None of them failed on its own layout. They failed on the space: a filing that runs on its own calendar and repeats for every group, months apart, does not fit under the tabs of the course it belongs to. Put there, it arrives as a second navigation inside the first, and stops being read as a sequence.</p>
+          <p>So FUNDAE became a page of its own, on the layout the product was then designing for another module, Policies: the global bar collapses, the course stays behind it, and the page belongs to the filing. Anywhere deeper in the course its entrance went unnoticed, so it sits in the course header, next to the revert-to-draft control.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <figure class="fig full fx fx-3" aria-label="Three attempts to fit FUNDAE under the course tabs, each shown whole">
+      <p class="fx-k">Three attempts, one prototype</p>
+      <div class="fx-g">
+        <figure class="fx-i">
+          <p class="fx-ik">A · Horizontal steps</p>
+          <div class="fx-s"><a class="zoom tap" href="../../img/fundae/tvx-a-1575.webp" data-zoom="../../img/fundae/tvx-a-788.webp 1x, ../../img/fundae/tvx-a-1575.webp 2x" data-w="788" aria-label="Open attempt A at full size"><img src="../../img/fundae/tvx-a-788.webp" srcset="../../img/fundae/tvx-a-788.webp 952w, ../../img/fundae/tvx-a-1575.webp 1904w" sizes="(min-width:64rem) 420px, calc(100vw - 4rem)" width="788" height="575" alt="Attempt A: the course page with its tabs, and under them a group selector and the three filings laid out as a horizontal stepper across the width." loading="lazy"></a></div>
+          <figcaption>A stepper across the top. Under a page that already opens with a row of tabs, steps two and three went unnoticed.</figcaption>
         </figure>
-    </div>
-  </section>
-
-  <section class="csec center sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)" aria-labelledby="h-costs">
-    <h2 id="h-costs" class="side display chap">Costs by company</h2>
-    <div class="main stack" style="--s:var(--space-m)">
-      <article class="dec stack" style="--s:var(--space-s)">
-        <h3>Decision 3: Cost split by company, without a switch.</h3>
-        <p class="ctext">When a course belongs to a group of companies, each company can recover up to its own limit, calculated from its own participants. As soon as a course is filed that way, the product asks for the split and breaks the costs down by each participant’s company, with no option to skip it. This differs from Factorial’s training budgets, where splitting by company is a choice, and the inconsistency is deliberate: in budgets the split is the company’s preference, whereas for FUNDAE it is a condition of the filing, so a switch would only have let HR generate a file that FUNDAE would reject.</p>
-      </article>
-      <figure class="fig"><div class="plate"><a class="zoom" href="../../img/fundae/costs-1968.webp" data-zoom="../../img/fundae/costs-984.webp 1x, ../../img/fundae/costs-1968.webp 2x" data-w="984"><img loading="lazy" decoding="async" src="../../img/fundae/costs-952.webp" srcset="../../img/fundae/costs-952.webp 952w, ../../img/fundae/costs-1904.webp 1904w" sizes="(min-width: 90rem) 952px, (min-width: 48rem) calc(100vw - 25rem), calc(100vw - 4rem)" width="952" height="315" alt="A group’s costs after the split: the rule that each company recovers up to its own maximum, the total cost, and the direct, indirect and salary costs of one company with its participants."></a></div><figcaption>The same group once its costs are split: each company gets its own costs, and the product states the rule for what each one can recover (run locally with test data).</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="csec center sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)" aria-labelledby="h-result">
-    <h2 id="h-result" class="side display chap">Result</h2>
-    <div class="main stack" style="--s:var(--space-s)">
-      <p class="result">In its first 11 weeks after launch, not counting the beta companies:</p>
-      <dl class="stats">
-        <div><dt>filings marked as communicated</dt><dd>158</dd></div>
-        <div><dt>companies filing through it</dt><dd>22</dd></div>
-      </dl>
-      <p class="ctext">The flow replaced the previous export, which the team retired in October, and the training team has since built a salary-cost calculator on the same structure.</p>
-    </div>
-  </section>
-  <section class="csec center sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)" aria-labelledby="h-ai">
-    <h2 id="h-ai" class="side display chap">Working with AI</h2>
-    <div class="main stack" style="--s:0">
-      <article class="dec stack" style="--s:var(--space-s)">
-        <h3>From the brief to the launch</h3>
-        <ol class="flow viz" style="margin-block:var(--space-s) var(--space-m)" aria-label="The work, step by step">
-          <li><b>Brief</b><span>Claude Code, with the spec, the tickets and the PRs through MCP; FUNDAE’s own schemas as the source of truth</span></li>
-          <li class="arr" aria-hidden="true">→</li>
-          <li><b>Real code</b><span>The flow in production components, in the team’s prototyping environment; three layouts tried</span></li>
-          <li class="arr" aria-hidden="true">→</li>
-          <li class="key"><b>Agents</b><span>A QA agent of my own before launch: two blocking bugs found and fixed before launch</span></li>
-          <li class="arr" aria-hidden="true">→</li>
-          <li class="key"><b>Gates</b><span>Every XML validated against the official schemas; a bug is data lost, a wrong file or a false statement</span></li>
-          <li class="arr" aria-hidden="true">→</li>
-          <li><b>Team</b><span>Tickets in engineering’s format; live on 27 August; 158 filings from 22 companies</span></li>
-        </ol>
-        <p class="ctext">The design work was managed from Claude Code, with the specification, the tickets and the merged pull requests connected to it through MCP. I took <b>FUNDAE’s official schemas, rather than the previous export or a demo, as the source of truth</b> for what each filing must contain. The flow was built in real code on the production design system, in the team’s prototyping environment.</p>
-        <p class="ctext">QA before launch was done by <b>an agent of my own</b>, built in June and already used on other projects. Given the feature and the team’s ticket format, it writes the test plan, tests in the browser and files the confirmed bugs as tickets.</p>
-        <p class="ctext">On this project it worked on the live product with a test company and <b>validated every generated file against the official schemas</b>.</p>
-        <p class="ctext">The first QA criterion was too loose. It let the agent read <i>Mark as communicated</i> as a claim made by the product and rank as critical several things that were not. <b>I tightened it to the three things the product can actually get wrong</b>: losing data, writing incorrect data into a file or stating something false. Everything else went to a separate list of design issues.</p>
-        <p class="ctext"><b>Two of the confirmed bugs were blocking</b>: a group-start file that FUNDAE would have rejected and a group-end file that could not be generated. Both arose with groups of companies, a case that previous testing had not covered, and both were fixed before launch.</p>
-<figure class="fig" aria-label="QA with an agent: the test plan, the schema check and the ticket">
-          <div class="plate docs">
-            <div class="doc paper plan">
-              <p class="pk">Test plan</p>
-              <ol class="plan-sec">
-                <li>Coverage model</li>
-                <li>Oracles: what decides each check</li>
-                <li>State machine: communicated and reverted</li>
-                <li>Decision table: completion criteria</li>
-                <li>Field classes and limits</li>
-                <li>Export matrix: every file for every profile</li>
-                <li>Edge cases</li>
-                <li>Bug hypotheses</li>
-                <li>Attacks on what isn’t restricted</li>
-                <li>Consistency checks</li>
-                <li>Permissions</li>
-                <li>Regression of the 10 pull requests in flight</li>
-                <li>Final pass with six companies</li>
-              </ol>
-              <ul class="checks">
-                <li><i aria-label="passed">✓</i><span>E6 Revert communication works</span></li>
-                <li><i aria-label="passed">✓</i><span>E7 The counters add up across the whole flow</span></li>
-                <li><i aria-label="blocked">~</i><span>F2 One cost block per company: blocked, no end file to check yet</span></li>
-                <li><i aria-label="open">○</i><span>B7 The XML does not validate: the main hypothesis</span></li>
-              </ul>
-            </div>
-            <div class="doc termwin term">
-              <p class="pk">Schema check</p>
-<pre><code>$ xmllint --noout --schema AAFF_Inicio.xsd AccionFormativa_00144.xml
-AccionFormativa_00144.xml validates
-
-$ xmllint --noout --schema InicioGrupos_GrupoEmpresa.xsd GrupoFormativo_00001.xml
-element 'grupo': Missing child element(s). Expected is one of ( distanciaTeleformacion, aulaVirtual, EmpresasParticipantes )
-<b>GrupoFormativo_00001.xml fails to validate</b></code></pre>
-            </div>
-            <div class="doc paper ticket">
-              <p class="pk">Ticket · Sub-task · Done</p>
-              <p class="tt">The group-start XML is generated without the required EmpresasParticipantes block, so FUNDAE rejects it</p>
-              <dl>
-                <dt>Environment</dt><dd>Test company; a course with the Grupo de Empresa profile; a group start.</dd>
-                <dt>Steps</dt><dd>1. Fill in the whole group-start form and save. 2. Download: GrupoFormativo_00001.xml.</dd>
-                <dt>Result</dt><dd>The file closes &lt;grupo&gt; without &lt;EmpresasParticipantes&gt;, the list of the group’s companies with their CIF, and does not validate against FUNDAE’s official schema.</dd>
-                <dt>Expected</dt><dd>The file includes the block, validates and FUNDAE accepts it.</dd>
-              </dl>
-            </div>
-          </div>
-          <figcaption>Recreated from the agent’s QA log and the ticket it filed (translated from Spanish, without names or ticket keys).</figcaption>
+        <figure class="fx-i on">
+          <p class="fx-ik">B · Vertical steps</p>
+          <div class="fx-s"><a class="zoom tap" href="../../img/fundae/tvx-b-1575.webp" data-zoom="../../img/fundae/tvx-b-788.webp 1x, ../../img/fundae/tvx-b-1575.webp 2x" data-w="788" aria-label="Open attempt B at full size"><img src="../../img/fundae/tvx-b-788.webp" srcset="../../img/fundae/tvx-b-788.webp 952w, ../../img/fundae/tvx-b-1575.webp 1904w" sizes="(min-width:64rem) 420px, calc(100vw - 4rem)" width="788" height="575" alt="Attempt B: the same course page with the three filings turned into a vertical rail down the left and the selected one filling the panel beside it." loading="lazy"></a></div>
+          <figcaption>A rail down the left. The one piece asked for again once the frame changed, and the one that shipped.</figcaption>
         </figure>
-      </article>
+        <figure class="fx-i">
+          <p class="fx-ik">C · Compact row</p>
+          <div class="fx-s"><a class="zoom tap" href="../../img/fundae/tvx-c-1575.webp" data-zoom="../../img/fundae/tvx-c-788.webp 1x, ../../img/fundae/tvx-c-1575.webp 2x" data-w="788" aria-label="Open attempt C at full size"><img src="../../img/fundae/tvx-c-788.webp" srcset="../../img/fundae/tvx-c-788.webp 952w, ../../img/fundae/tvx-c-1575.webp 1904w" sizes="(min-width:64rem) 420px, calc(100vw - 4rem)" width="788" height="575" alt="Attempt C: the same course page with the three filings compressed into a single thin row under the tabs and the group form taking the rest." loading="lazy"></a></div>
+          <figcaption>One thin row under the tabs. A designer from another team read it as navigation, not as steps.</figcaption>
+        </figure>
+      </div>
+    </figure>
+
+    <figure class="fig full fx fx-1">
+      <div class="fx-s" style="--w:1196"><a class="zoom tap" href="../../img/fundae/cf-shell-page-2392.webp" data-zoom="../../img/fundae/cf-shell-page-1196.webp 1x, ../../img/fundae/cf-shell-page-2392.webp 2x" data-w="1196"><picture><source media="(max-width:48rem)" srcset="../../img/fundae/cf-shell-page-nar-816.webp 816w, ../../img/fundae/cf-shell-page-nar-1632.webp 1632w" sizes="calc(100vw - 4rem)"><img src="../../img/fundae/cf-shell-page-1196.webp" srcset="../../img/fundae/cf-shell-page-1196.webp 1196w, ../../img/fundae/cf-shell-page-2392.webp 2392w" sizes="(min-width:64rem) 1326px, calc(100vw - 4rem)" width="1196" height="374" alt="The same course with no tab row: the breadcrumb ends at FUNDAE management, the header counts starts 4 of 4 and completions 2 of 4, and the three filings run down the left as steps." loading="lazy"></picture></a></div>
+      <figcaption>As it shipped: before you open a group, the page has counted what is left to file.</figcaption>
+    </figure>
+
+    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
+      <h3 class="side sub"><em>Decision 02</em>Every group in one list, led by the time it has left.</h3>
+      <div class="main stack" style="--s:var(--space-m)">
+        <div class="ctext">
+          <p><b>The order inside it was inverted.</b> All three discarded attempts asked for the group first and then the step. But the course is filed once, while the other two filings repeat for every group months apart, so asking for the group first buries the question the person actually arrives with: which groups are running out of time. The page asks for the step first and lists every group of the course under it as a row, led by how long that group has left.</p>
+          <p>Rows, because a course can hold many groups and rows scale where stacked cards do not. Opening a group goes one level deeper rather than unfolding in place, because the work happens inside one group at a time.</p>
+        </div>
+      </div>
     </div>
+
+    <figure class="fig full dgm-fig" aria-label="The order of the page, inverted: step first, then every group of the course as a row">
+      <div class="plate dgm-plate" role="group" tabindex="0" aria-label="Diagram, scrolls sideways on narrow screens">
+        <svg class="dgm" viewBox="0 0 952 268" role="img" aria-labelledby="invt" preserveAspectRatio="xMidYMid meet">
+          <title id="invt">Group first, discarded: you choose a group and then see the three filings inside it, so the course filing appears in every group and nothing tells you which groups are still owed. Step first, shipped: you choose one of the three filings and every group of the course is listed under it as a row, led by how long that group has left.</title>
+          <defs><marker id="arrInv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="afill" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+
+          <text class="k" x="36" y="22">Group first · discarded</text>
+          <text class="t s off" x="36" y="69">Group 1</text>
+          <rect class="box" x="120" y="47" width="96" height="30" rx="6"/><text class="t s off" x="168" y="67" text-anchor="middle">Course</text>
+          <rect class="box" x="228" y="47" width="96" height="30" rx="6"/><text class="t s off" x="276" y="67" text-anchor="middle">Start</text>
+          <rect class="box" x="336" y="47" width="96" height="30" rx="6"/><text class="t s off" x="384" y="67" text-anchor="middle">End</text>
+          <text class="t s off" x="36" y="123">Group 2</text>
+          <rect class="box" x="120" y="101" width="96" height="30" rx="6"/><text class="t s off" x="168" y="121" text-anchor="middle">Course</text>
+          <rect class="box" x="228" y="101" width="96" height="30" rx="6"/><text class="t s off" x="276" y="121" text-anchor="middle">Start</text>
+          <rect class="box" x="336" y="101" width="96" height="30" rx="6"/><text class="t s off" x="384" y="121" text-anchor="middle">End</text>
+          <text class="t s off" x="36" y="177">Group 3</text>
+          <rect class="box" x="120" y="155" width="96" height="30" rx="6"/><text class="t s off" x="168" y="175" text-anchor="middle">Course</text>
+          <rect class="box" x="228" y="155" width="96" height="30" rx="6"/><text class="t s off" x="276" y="175" text-anchor="middle">Start</text>
+          <rect class="box" x="336" y="155" width="96" height="30" rx="6"/><text class="t s off" x="384" y="175" text-anchor="middle">End</text>
+          <text class="t s off" x="36" y="226">The course is filed once, yet it shows up</text>
+          <text class="t s off" x="36" y="246">in every group, and nothing says who is late.</text>
+
+          <line class="div" x1="466" y1="10" x2="466" y2="258"/>
+
+          <text class="k ka" x="500" y="22">Step first · shipped</text>
+          <rect class="n" x="500" y="42" width="130" height="36" rx="6"/><text class="t s" x="565" y="65" text-anchor="middle">Course</text>
+          <rect class="n on" x="643" y="42" width="130" height="36" rx="6"/><text class="t s ta" x="708" y="65" text-anchor="middle">Start</text>
+          <rect class="n" x="786" y="42" width="130" height="36" rx="6"/><text class="t s" x="851" y="65" text-anchor="middle">End</text>
+          <line class="st" x1="708" y1="86" x2="708" y2="104" marker-end="url(#arrInv)"/>
+          <text class="t s" x="500" y="134">Group 1</text><text class="t s ta" x="916" y="134" text-anchor="end">2 days left</text>
+          <line class="div" x1="500" y1="146" x2="916" y2="146"/>
+          <text class="t s" x="500" y="172">Group 2</text><text class="t s" x="916" y="172" text-anchor="end">9 days left</text>
+          <line class="div" x1="500" y1="184" x2="916" y2="184"/>
+          <text class="t s" x="500" y="210">Group 3</text><text class="t s off" x="916" y="210" text-anchor="end">Filed</text>
+          <line class="div" x1="500" y1="222" x2="916" y2="222"/>
+          <text class="t s" x="500" y="246">One step, every group of the course, deadline first.</text>
+        </svg>
+      </div>
+      <figcaption>Group first, as the three attempts had it. Step first, as it shipped.</figcaption>
+    </figure>
+
+    <figure class="fig full fx fx-1">
+      <div class="fx-s" style="--w:1440"><a class="zoom tap" href="../../img/fundae/proto-fin-2880.webp" data-zoom="../../img/fundae/proto-fin-1440.webp 1x, ../../img/fundae/proto-fin-2880.webp 2x" data-w="1440"><img src="../../img/fundae/proto-fin-1440.webp" srcset="../../img/fundae/proto-fin-1440.webp 1440w, ../../img/fundae/proto-fin-2880.webp 2880w" sizes="(min-width:64rem) 1032px, calc(100vw - 2rem)" width="1440" height="430" alt="The prototype of the FUNDAE management page, on the Completion step: two groups of the course, each row with its own countdown, 51 and 41 days left, and its status, not yet communicated." loading="lazy"></a></div>
+      <figcaption>In the prototype: each group with its own countdown and its own status.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ THE CORRECTNESS ============ -->
+  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-corr">
+    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
+      <div class="side stack" style="--s:var(--space-m)">
+        <h2 id="h-corr" class="display chap">Every filing right</h2>
+        <h3 class="sub"><em>Decision 03</em>Only a person can mark it as filed.</h3>
+      </div>
+      <div class="main stack" style="--s:var(--space-m)">
+        <article class="dec stack" style="--s:var(--space-s)">
+          <p class="ctext">The product generates the file and tracks the process; HR confirms the filing with <i>Mark as communicated</i> once it has actually been submitted. The cost is that the status is only as reliable as HR’s own record, and the interface says so.</p>
+        </article>
+      </div>
+    </div>
+
+
+    <figure class="fig full fx fx-m" style="--pw:879;--ph:270;--dw:470;--dh:253">
+      <div class="fx-st">
+        <div class="fx-s fx-pg"><a class="zoom tap" href="../../img/fundae/cf-blocked-1758.webp" data-zoom="../../img/fundae/cf-blocked-879.webp 1x, ../../img/fundae/cf-blocked-1758.webp 2x" data-w="879"><img src="../../img/fundae/cf-blocked-879.webp" srcset="../../img/fundae/cf-blocked-879.webp 879w, ../../img/fundae/cf-blocked-1758.webp 1758w" sizes="(min-width:64rem) 1032px, calc(100vw - 2rem)" width="879" height="270" alt="The page of one group, Edition - April 2026, not communicated: Download is off, and a warning says the group cannot be communicated yet because some participants have incomplete data." loading="lazy"></a></div>
+        <div class="fx-s fx-dl"><a class="zoom tap" href="../../img/fundae/cf-dialog-940.webp" data-zoom="../../img/fundae/cf-dialog-470.webp 1x, ../../img/fundae/cf-dialog-940.webp 2x" data-w="470" aria-label="Open the dialog at full size">
+              <img src="../../img/fundae/cf-dialog-470.webp" srcset="../../img/fundae/cf-dialog-470.webp 470w, ../../img/fundae/cf-dialog-940.webp 940w" sizes="(min-width:64rem) 470px, 100vw" width="470" height="253" alt="The Mark as communicated dialog: Edition - April 2026 will be marked as communicated to FUNDAE. This only records it in Factorial. Below it, a Communication date field reading 24 Nov 2026, and the Cancel and Mark as communicated buttons." loading="lazy">
+            </a></div>
+      </div>
+      <figcaption>In its own words: it records the filing, and sends nothing. Behind it, Download stays off until every participant is complete.</figcaption>
+    </figure>
+
+    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
+      <h3 class="side sub"><em>Decision 04</em>The form shows FUNDAE’s rules before the file can fail.</h3>
+      <div class="main stack" style="--s:var(--space-m)">
+        <div class="ctext">
+          <p>Under every field sits the rule FUNDAE applies to it — the course code takes up to five digits, the action group is searched in FUNDAE’s own catalogue, the workers are checked against the participating companies’ tax IDs. And Download stays off until every participant carries the data FUNDAE requires, with the missing fields named on screen.</p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="fig full fx fx-1">
+      <div class="fx-s" style="--w:750"><a class="zoom tap" href="../../img/fundae/cf-action-top-2392.webp" data-zoom="../../img/fundae/cf-action-top-1196.webp 1x, ../../img/fundae/cf-action-top-2392.webp 2x" data-w="1196" aria-label="Open the whole filing form"><img src="../../img/fundae/cf-action-id-750.webp" srcset="../../img/fundae/cf-action-id-750.webp 750w, ../../img/fundae/cf-action-id-1500.webp 1500w" sizes="(min-width:64rem) 648px, calc(100vw - 2rem)" width="750" height="482" alt="The Identification block of the course filing: under FUNDAE code, “Up to 5 digits”; under Action group, “Required. Search the FUNDAE catalog by code or keywords.”" loading="lazy"></a></div>
+      <figcaption>Under each field, the rule FUNDAE will check it against.</figcaption>
+    </figure>
+
+    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
+      <h3 class="side sub"><em>Decision 05</em>Costs split by legal entity, with no way to skip it.</h3>
+      <div class="main stack" style="--s:var(--space-s)">
+        <article class="dec stack" style="--s:var(--space-s)">
+          <p class="ctext">Not every course belongs to one company. When several legal entities share one, FUNDAE does not see one claim: it sees one per company, each recovering up to its own limit, calculated from its own participants.</p>
+          <p class="ctext">Three required figures per company is a small form, and it took eleven versions to get it to read as one block. The premise was wrong from the first. Three inputs kept getting a container built around them — a grid, then a header, then a framed box — and the objection came back the same every time: the frame weighed more than the thing inside it.</p>
+          <p class="ctext">Two rules came out of the eleven. A figure nobody can explain gets read as a mistake, so a row that says 260 claimable, 260 recovered and 80 not recoverable says why on the spot; and the number you cannot act on goes last. Both were already solved one tab away, behind a feature flag in the ordinary training budgets, and porting that structure, minus its switch, ended the eleven versions.</p>
+        </article>
+      </div>
+    </div>
+
+
+    <figure class="fig full fx fx-3" aria-label="Three of the eleven versions of the cost block, and what shipped">
+      <p class="fx-k">Three of the eleven. None of them is the one that shipped</p>
+      <div class="fx-g">
+        <figure class="fx-i">
+          <p class="fx-ik">06 · A grid</p>
+          <div class="fx-s"><a class="zoom tap" href="../../img/fundae/pass-06-1904.webp" data-zoom="../../img/fundae/pass-06-952.webp 1x, ../../img/fundae/pass-06-1904.webp 2x" data-w="952" aria-label="Open version 06 at full size"><img src="../../img/fundae/pass-06-952.webp" srcset="../../img/fundae/pass-06-952.webp 952w, ../../img/fundae/pass-06-1904.webp 1904w" sizes="(min-width:64rem) 933px, calc(100vw - 4rem)" width="952" height="348" alt="A grid of inputs: one row per company, the cost types written once across the top." loading="lazy"></a></div>
+          <figcaption>Companies down the side, cost types across, one input per cell. An Excel dropped into the page, and it looked like one.</figcaption>
+        </figure>
+        <figure class="fx-i">
+          <p class="fx-ik">08 · Cards in a box</p>
+          <div class="fx-s"><a class="zoom tap" href="../../img/fundae/pass-08-1904.webp" data-zoom="../../img/fundae/pass-08-952.webp 1x, ../../img/fundae/pass-08-1904.webp 2x" data-w="952" aria-label="Open version 08 at full size"><img src="../../img/fundae/pass-08-952.webp" srcset="../../img/fundae/pass-08-952.webp 952w, ../../img/fundae/pass-08-1904.webp 1904w" sizes="(min-width:64rem) 933px, calc(100vw - 4rem)" width="952" height="436" alt="The three totals as described cards inside a container box, with the companies collapsed underneath." loading="lazy"></a></div>
+          <figcaption>The totals as framed cards. Big blocks on top; the figures actually asked for, still missing underneath.</figcaption>
+        </figure>
+        <figure class="fx-i">
+          <p class="fx-ik">10 · Rows, a first yes</p>
+          <div class="fx-s"><a class="zoom tap" href="../../img/fundae/pass-10-1904.webp" data-zoom="../../img/fundae/pass-10-952.webp 1x, ../../img/fundae/pass-10-1904.webp 2x" data-w="952" aria-label="Open version 10 at full size"><img src="../../img/fundae/pass-10-952.webp" srcset="../../img/fundae/pass-10-952.webp 952w, ../../img/fundae/pass-10-1904.webp 1904w" sizes="(min-width:64rem) 933px, calc(100vw - 4rem)" width="952" height="411" alt="Version 10: three totals above, one row per company, and the open row holding its three fields in place." loading="lazy"></a></div>
+          <figcaption>Three totals above, one row per company. Approved on one condition: show me how it scales.</figcaption>
+        </figure>
+      </div>
+      <figure class="fx-i fx-out on">
+        <p class="fx-ik">What shipped: the structure from training budgets, ported</p>
+        <div class="fx-s" style="--w:909"><a class="zoom tap" href="../../img/fundae/cf-costs-all-1818.webp" data-zoom="../../img/fundae/cf-costs-all-909.webp 1x, ../../img/fundae/cf-costs-all-1818.webp 2x" data-w="909" aria-label="Open the FUNDAE cost block at full size"><img src="../../img/fundae/cf-costs-all-909.webp" srcset="../../img/fundae/cf-costs-all-909.webp 909w, ../../img/fundae/cf-costs-all-1818.webp 1818w" sizes="(min-width:64rem) 785px, calc(100vw - 2.25rem)" width="909" height="588" alt="Both companies of the group, each with its three required cost fields — direct, indirect and salary — each field carrying the range FUNDAE allows." loading="lazy"></a></div>
+        <figcaption>Every company with its three required costs, and no switch to turn it off. The three totals did not make it.</figcaption>
+      </figure>
+    </figure>
+
+    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
+      <h3 class="side sub"><em>Working with AI</em>The agent runs the checks. What counts as a bug is mine.</h3>
+      <div class="main stack" style="--s:var(--space-m)">
+        <div class="ctext">
+          <p>I set my own agent to test the whole feature, with one instruction: check every file it generates against FUNDAE’s official schemas — not the previous export, and not a demo. It wrote its test plan first, worked on the live product with a test company, and filed what it confirmed as tickets in the team’s own format.</p>
+          <p>The prototypes came out of the same setup. The three attempts further up are running builds on the production design system, so what engineering received was the screen itself and not a picture of it.</p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="fig full chain-fig" aria-label="How the work was built and checked, from FUNDAE's official schemas to the tickets">
+      <div class="plate chain-plate" role="group" tabindex="0" aria-label="Diagram, scrolls sideways on narrow screens">
+        <svg class="dgm chain" viewBox="0 0 952 150" role="img" aria-labelledby="chaint" preserveAspectRatio="xMidYMid meet">
+          <title id="chaint">The chain: FUNDAE’s official schemas, built in the real design system, run on the real product with a test company, my QA agent, every file validated against the schemas, thirteen confirmed bugs filed as tickets.</title>
+          <text class="k" x="36" y="22">How it was built and checked</text>
+
+          <text class="t s" x="36" y="48">FUNDAE’s official</text>
+          <text class="t s" x="36" y="66">schemas</text>
+          <text class="t s" x="214" y="48" text-anchor="middle">Built in the real</text>
+          <text class="t s" x="214" y="66" text-anchor="middle">design system</text>
+          <text class="t s" x="388" y="48" text-anchor="middle">Run on the real</text>
+          <text class="t s" x="388" y="66" text-anchor="middle">product</text>
+          <text class="t s ta" x="562" y="48" text-anchor="middle">My QA agent</text>
+          <text class="t s ta" x="562" y="66" text-anchor="middle">writes its own plan</text>
+          <text class="t s" x="736" y="48" text-anchor="middle">Every file checked</text>
+          <text class="t s" x="736" y="66" text-anchor="middle">against the schemas</text>
+          <text class="t s" x="916" y="48" text-anchor="end">Thirteen bugs</text>
+          <text class="t s" x="916" y="66" text-anchor="end">confirmed and filed</text>
+
+          <line class="rail" x1="40" y1="110" x2="912" y2="110"/>
+          <circle class="dot" cx="40" cy="110" r="6"/>
+          <circle class="dot" cx="214" cy="110" r="6"/>
+          <circle class="dot" cx="388" cy="110" r="6"/>
+          <circle class="dot on" cx="562" cy="110" r="7"/>
+          <circle class="dot" cx="736" cy="110" r="6"/>
+          <circle class="dot" cx="912" cy="110" r="6"/>
+
+        </svg>
+      </div>
+      <figcaption>Every stop is a real one. From the fourth on, the passes are my QA agent’s.</figcaption>
+    </figure>
+
+    <figure class="fig full plan-fig" aria-label="The test plan the agent wrote before touching the product">
+      <div class="plate">
+        <div class="planp">
+          <p class="pk">Test plan <span>13 sections</span></p>
+          <ol class="plan-sec">
+            <li>Coverage model</li>
+            <li>Oracles: what decides each check</li>
+            <li>State machine: communicated and reverted</li>
+            <li>Decision table: completion criteria</li>
+            <li>Field classes and limits</li>
+            <li>Export matrix: every file for every profile</li>
+            <li>Edge cases</li>
+            <li>Bug hypotheses</li>
+            <li>Attacks on what isn’t restricted</li>
+            <li>Consistency checks</li>
+            <li>Permissions</li>
+            <li>Regression of the 10 pull requests in flight</li>
+            <li>Final pass with six companies</li>
+          </ol>
+          <ul class="checks">
+            <li><i role="img" aria-label="passed">&#10003;</i><span>E6 Revert communication works</span></li>
+            <li><i role="img" aria-label="passed">&#10003;</i><span>E7 The counters add up across the whole flow</span></li>
+            <li><i role="img" aria-label="blocked">~</i><span>F2 One cost block per company: blocked, no end file to check yet</span></li>
+            <li><i role="img" aria-label="open">&#9675;</i><span>B7 The XML does not validate: the main hypothesis</span></li>
+          </ul>
+        </div>
+      </div>
+      <figcaption>Written before anything was opened in the browser, on four published testing models. Four of its checks, exactly as the agent wrote them.</figcaption>
+    </figure>
+
+    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
+      <h3 class="side sub"><em>The rule I got wrong</em>An agent only finds what you let it call a bug.</h3>
+      <div class="main stack" style="--s:var(--space-m)">
+        <div class="ctext">
+          <p>The rule I handed it first was too wide — anything a user could read as a claim the product is making — and under it the agent filed criticals against a control whose own dialog says it only records the filing in Factorial. <b>The rule was wrong, not the product.</b></p>
+        </div>
+        <p class="ctext">So I narrowed it to the three things the product can actually get wrong:</p>
+        <ul class="blist" aria-label="The three things that count as a bug">
+          <li>It loses data.</li>
+          <li>It writes an incorrect value into the file.</li>
+          <li>It states something that is not true.</li>
+        </ul>
+        <p class="ctext">Everything else — what it does not warn you about, what it could do better — went onto a separate list of design issues, which is mine to judge and not the agent’s. That one rewrite moved a whole class of findings off the bug list.</p>
+      </div>
+    </div>
+
+    <figure class="nfig three" aria-label="What the QA agent confirmed: thirteen bugs, four of which write a wrong value into the file">
+      <p class="nfig-k">What the agent confirmed</p>
+      <div class="nfig-g">
+        <div class="nfig-c on"><b class="fn nfig-n">13</b><p class="nfig-t">bugs confirmed, each one filed with the steps that reproduce it.</p></div>
+        <div class="nfig-c"><b class="fn nfig-n">4</b><p class="nfig-t">of them write a wrong value into the file.</p></div>
+        <div class="nfig-c"><b class="fn nfig-n">2</b><p class="nfig-t">stop the filing outright, both only with groups of companies.</p></div>
+      </div>
+      <p class="nfig-e">The four that write a wrong value: cents dropped on export, seven and a half hours stored as seventy-five, an ID that silently fails to save, and every non-Spanish document declared as a foreigner’s card.</p>
+    </figure>
+
+    <figure class="fig full catch-fig" aria-label="The schema check that caught the blocking bug, and the ticket it produced">
+      <div class="catch">
+        <div class="cstep">
+          <p class="ck">What came back from the check</p>
+          <div class="vres">
+            <p class="vrk">Two files, measured against FUNDAE’s own schemas</p>
+            <ul>
+              <li class="ok"><b>The course filing</b><i>Valid</i><span>Accepted exactly as the product generated it.</span></li>
+              <li class="no"><b>The start of a group</b><i>Rejected</i><span>The block listing the participating companies and their tax IDs was missing. FUNDAE’s own application checks a file against the schema before anything else, so one without that block never reaches a person: it comes back as an error, and the group stays unfiled.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="carrow" aria-hidden="true">
+          <svg viewBox="0 0 24 48" width="24" height="48"><path class="afill2" d="M11 0 H13 V34 H18 L12 48 L6 34 H11 Z"/></svg>
+        </div>
+        <div class="cstep">
+          <p class="ck">What it filed, in the team’s own format</p>
+          <div class="doc paper ticket">
+            <p class="pk">Sub-task <span>To do</span></p>
+            <p class="tt">The group-start file is generated without the list of participating companies, so FUNDAE rejects it</p>
+            <dl>
+              <dt>Environment</dt><dd>Test company; a course filed under the group-of-companies profile; the start of a group.</dd>
+              <dt>Steps</dt><dd>Fill in the whole group-start form, save, and download the file.</dd>
+              <dt>Result</dt><dd>The file ends without the block listing the group’s companies and their tax IDs, and fails FUNDAE’s official schema check.</dd>
+              <dt>Expected</dt><dd>The file carries the block, passes the check, and FUNDAE accepts it.</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <figcaption>The check, and the ticket it produced. Recreated from the agent’s QA log and the ticket it filed, translated from Spanish and without names or ticket keys.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-result">
+    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
+      <h2 id="h-result" class="side display chap">Result</h2>
+      <div class="main stack" style="--s:var(--space-m)">
+        <p class="ctext">The training team retired the previous export in October, and has since added a salary-cost calculator to the completion costs.</p>
+      </div>
+    </div>
+
+    <figure class="nfig three pairs rnfig" aria-label="Before this project and eleven weeks after launch, in figures">
+          <p class="fld-k">Before this project <span class="ar" aria-hidden="true">→</span><span class="sr"> to </span> Eleven weeks after launch</p>
+          <div class="nfig-g">
+            <div class="nfig-c on"><b class="fn nfig-n"><s class="was">0</s><span class="ar" aria-hidden="true">→</span><span class="sr"> to </span>158</b><p class="nfig-t">filings marked as sent in Factorial, where nothing had recorded one before.</p></div>
+            <div class="nfig-c"><b class="fn nfig-n"><s class="was">0</s><span class="ar" aria-hidden="true">→</span><span class="sr"> to </span>131</b><p class="nfig-t">of them for the two filings the product could not produce at all.</p></div>
+            <div class="nfig-c"><b class="fn nfig-n"><s class="was">0</s><span class="ar" aria-hidden="true">→</span><span class="sr"> to </span>22</b><p class="nfig-t">companies doing it on their own, beta not counted.</p></div>
+          </div>
+          <p class="nfig-e">Factorial only knows what a person marks. Whether FUNDAE accepts each filing is decided outside it.</p>
+    </figure>
   </section>
 
   <section class="csec center stack" style="--s:var(--space-s)" aria-label="Next project">
-    <a class="next stack" data-nav href="../../work/workforce-culture/" style="--s:var(--space-2xs)">
+    <a class="next stack" href="../../work/workforce-culture/" data-nav style="--s:var(--space-2xs)">
       <span class="label">Next project</span>
       <span class="display nt"><span class="gl gx" data-text="Workforce Culture">Workforce Culture</span></span>
       <span class="go">View project <i aria-hidden="true">→</i></span>
     </a>
-    <a class="label back" href="../../#work" data-nav><i aria-hidden="true">←</i> All work</a>
   </section>
 </main>
 

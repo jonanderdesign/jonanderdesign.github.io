@@ -1,0 +1,1853 @@
+/* ============================================================
+   Craft layer · Subsidy Filings
+   Extends the tokens, families and motion already in site.css.
+   No new typeface, no new colours, no new keyframes.
+   ============================================================ */
+
+/* ---------- 1 · widths and sides -------------------------------------
+   The page stops being one column of identical grey plates. */
+.fig.full   { inline-size:100% }
+.fig.wide   { inline-size:min(100%,54rem) }
+.fig.mid    { inline-size:min(100%,40rem) }
+.fig.narrow { inline-size:min(100%,30rem) }
+.fig.small  { inline-size:min(100%,22rem) }
+.fig.tiny   { inline-size:min(100%,17rem) }
+.fig.right  { margin-inline-start:auto }
+.fig.left   { margin-inline-end:auto }
+
+/* ---------- 2 · enlarged detail --------------------------------------
+   A crop of one region, not a screen. No window chrome: a crop has no
+   corners and no drop shadow, because it is a piece of something. */
+.fig.detail .plate{
+  background:color-mix(in oklab, var(--plate) 72%, var(--bg));
+  padding:var(--space-m);
+  display:grid; gap:var(--space-xs); place-items:stretch
+}
+.fig.detail .plate img{ box-shadow:none; border-radius:6px }
+.fig.detail .cap{
+  margin:0; font-family:var(--mono); font-size:.75rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--muted)
+}
+
+/* ---------- 6 · the three documents (drawn, not captured) ------------- */
+.trio{
+  display:grid; gap:var(--space-s); list-style:none; margin:0; padding:0;
+  grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr)); inline-size:100%
+}
+.trio li{ display:grid; gap:var(--space-xs); align-content:start; min-inline-size:0 }
+.trio .sheet{
+  aspect-ratio:3/4; position:relative;
+  border:1px solid var(--line);
+  clip-path:polygon(0 0, calc(100% - 1.6rem) 0, 100% 1.6rem, 100% 100%, 0 100%);
+  background:
+    repeating-linear-gradient(to bottom,
+      transparent 0 1.05rem,
+      color-mix(in oklab, var(--line) 85%, transparent) 1.05rem 1.1rem)
+      no-repeat 0 2.6rem / 100% calc(100% - 4.2rem);
+}
+.trio .sheet::before{
+  content:""; position:absolute; inset-block-start:1.1rem; inset-inline:1rem;
+  block-size:.45rem; background:var(--line)
+}
+.trio .sheet::after{
+  content:""; position:absolute; inset-block-start:0; inset-inline-end:0;
+  inline-size:1.6rem; block-size:1.6rem;
+  border-inline-start:1px solid var(--line); border-block-end:1px solid var(--line);
+  background:color-mix(in oklab, var(--line) 30%, transparent)
+}
+.trio .has .sheet{ border-color:var(--accent) }
+.trio .has .sheet::before{ background:var(--accent) }
+.trio .has .sheet::after{
+  border-color:var(--accent);
+  background:color-mix(in oklab, var(--accent) 22%, transparent)
+}
+.trio .has .sheet{
+  background:
+    repeating-linear-gradient(to bottom,
+      transparent 0 1.05rem,
+      color-mix(in oklab, var(--accent) 45%, transparent) 1.05rem 1.1rem)
+      no-repeat 0 2.6rem / 100% calc(100% - 4.2rem);
+  box-shadow:0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent),
+             0 18px 40px -18px color-mix(in oklab, var(--accent) 55%, transparent)
+}
+.trio .t{ display:grid; gap:var(--space-3xs) }
+.trio .tn{
+  font-family:var(--mono); font-size:.75rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--muted)
+}
+.trio .has .tn{ color:var(--accent) }
+.trio b{ font-size:var(--step-0); font-weight:600; line-height:1.2 }
+.trio span{ font-size:var(--step--1); color:var(--muted); line-height:1.4 }
+
+/* ---------- 8 · the statement ----------------------------------------- */
+.say{ font-size:var(--step-4); max-inline-size:14ch; margin-block:var(--space-m) }
+.say span{ color:var(--accent) }
+
+/* ---------- small shared bits ----------------------------------------- */
+.lead-s{ font-size:var(--step-1); line-height:1.25; letter-spacing:-.01em; max-inline-size:34ch; text-wrap:pretty }
+.fig .cap, .fig .where{ text-wrap:pretty }
+.gapless{ --s:0 }
+
+/* ---------- motion: Jon's own keyframes, nothing new ------------------ */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    html:not(.rm) .csec .steps .plate{
+      animation:open-up linear both; animation-timeline:view();
+      animation-range:entry 0% entry 100%; transform-origin:center bottom
+    }
+    html:not(.rm) .trio li,
+    html:not(.rm) .facts3 li{
+      animation:step-in linear both; animation-timeline:view();
+      animation-range:entry 0% entry 90%
+    }
+  }
+}
+
+/* the zoom anchor must fill its plate, not shrink to the image */
+.fig.detail .plate .zoom, .board .frame .zoom{ display:block }
+
+/* a form longer than the screen: show the top at full size, say so, open it whole on click */
+
+/* stacked on a phone, a sheet of paper should still look like a sheet, not a column */
+@media (max-width:48rem){
+  .trio .sheet{ max-inline-size:11rem }
+}
+
+/* A capture taller than the window must open whole and scroll, not be cut.
+   Reuses the scroller the zoom dialog already has for phones. */
+.zoombox:not(.pan) .zoomscroll{
+  max-inline-size:100vw; max-block-size:100dvh;
+  overflow:auto; overscroll-behavior:contain;
+  padding:4.5rem var(--space-s) var(--space-s);
+  display:grid; justify-items:center; align-content:safe center;
+}
+.zoombox:not(.pan) img{ max-block-size:none }
+
+/* ---------- QA documents ------------------------------------------------
+   site.css names the three areas only inside a container query written on
+   the .plate itself, which can never match it — so plan/term/ticket all
+   landed on the same cell and the schema failure sat under the ticket.
+   Name the areas here, at both widths. */
+.plate.docs{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"plan" "term" "ticket";
+  align-content:start;
+}
+@media (min-width:62rem){
+  .plate.docs{
+    grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+    grid-template-areas:"plan term" "plan ticket";
+    gap:var(--space-s);
+  }
+  .plate.docs .plan{ align-self:start }
+}
+
+/* a detail is shown at its own pixels, never stretched past them */
+.fig.detail.exact .plate img{ inline-size:auto; max-inline-size:100% }
+
+/* a note that belongs to a row of frames, not to one of them */
+.snote{
+  margin:0; font-family:var(--mono); font-size:.75rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--muted)
+}
+
+/* the current page in the header, readable in both themes
+   (site.css pins it to #eee on var(--bg), which collides in light mode) */
+.top nav a[aria-current]{ background:var(--fg); color:var(--bg) }
+
+/* ---------- opening a screen -------------------------------------------
+   site.css appends the invitation to every caption that holds a zoomable
+   image. On a page with nineteen of them that is said seven times. Once,
+   on the first caption of the page, is enough. */
+figure:has(a.zoom) > figcaption::after{ content:none }
+
+/* ============================================================
+   THE COLUMN
+   Two columns and no exceptions: headings on the left, everything
+   else on the right. Before this, figures that were siblings of the
+   heading block started at the page edge and ran across the heading
+   column. The section itself now owns the grid, so nothing can.
+   ============================================================ */
+@media (min-width:64rem){
+  .case-page .csec{
+    display:grid;
+    grid-template-columns:16rem minmax(0,1fr);
+    column-gap:var(--space-l);
+    row-gap:var(--s,var(--space-l));
+    align-items:start;
+  }
+  .case-page .csec > *{ grid-column:2 }
+  .case-page .csec > .sidebar{ display:contents }
+  .case-page .csec > .sidebar > .side{ grid-column:1 }
+  .case-page .csec > .sidebar > .main{ grid-column:2 }
+}
+
+/* ============================================================
+   RAIL HEADINGS
+   Everything that reads as a title now lives in the left rail:
+   the chapter, and under it the decision it opens. One hierarchy,
+   one column. The pull quote drops a size so it stops competing
+   with the chapters it sits beside.
+   ============================================================ */
+.case-page .sub{
+  margin:0;
+  font-size:var(--step-1);
+  font-weight:600;
+  letter-spacing:-.01em;
+  line-height:1.15;
+  color:var(--fg);
+  text-wrap:pretty;
+}
+.case-page .sub em{
+  display:block;
+  font-style:normal;
+  font-family:var(--mono);
+  font-size:.75rem;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-block-end:var(--space-2xs);
+}
+.case-page .dec{ border-block-start:0; padding-block:0 }
+.case-page .say{ font-size:var(--step-4) }
+@media (min-width:64rem){
+  .case-page .side.stack > .chap{ line-height:.84 }
+}
+
+/* ============================================================
+   MOTION
+   The page already knew how to move — the home page opens its
+   rows, fills its rules and counts its numbers in as you reach
+   them. On the case page that only ever reached a few figures.
+   Every screen arrives the same way now, and the pieces that
+   are made of several parts arrive part by part.
+   ============================================================ */
+@keyframes rule-fill-y{ from{ transform:scaleY(0) } to{ transform:none } }
+
+html:not(.rm) .case-page .plate{
+  animation:open-up linear both;
+  animation-timeline:view();
+  animation-range:entry 0% entry 90%;
+  transform-origin:center bottom;
+}
+/* THE COVER
+   One whole screen of the product, on a field of the product's own red,
+   at the full width of the column the title sits in, running off the
+   bottom edge because the screen does not end there. The caption sits
+   under it, never beside it. */
+.case-page .hero-art .heroshot{
+  display:block; inline-size:100%; border-radius:10px; overflow:hidden;
+  box-shadow:0 18px 50px -24px rgba(0,0,0,.45);
+}
+.case-page .hero-art .heroshot picture{ display:block }
+.case-page .hero-art .heroshot img{ display:block; inline-size:100%; height:auto }
+html:not(.rm) .case-page .hero-art .heroshot{
+  animation:settle linear both;
+  animation-timeline:view();
+  animation-range:exit 0% exit 60%;
+  transform-origin:center top;
+}
+
+/* pieces made of several parts arrive part by part */
+html:not(.rm) .case-page .board .frame,
+html:not(.rm) .case-page .plate.docs > .doc{
+  animation:step-in linear both;
+  animation-timeline:view();
+}
+html:not(.rm) .case-page .board .frame:nth-child(1),
+html:not(.rm) .case-page .plate.docs > .doc:nth-child(1){ animation-range:entry 0% entry 45% }
+html:not(.rm) .case-page .board .frame:nth-child(2),
+html:not(.rm) .case-page .plate.docs > .doc:nth-child(2){ animation-range:entry 10% entry 55% }
+html:not(.rm) .case-page .board .frame:nth-child(3),
+html:not(.rm) .case-page .plate.docs > .doc:nth-child(3){ animation-range:entry 20% entry 65% }
+
+/* the chapter rails: the accent word writes itself in */
+html:not(.rm) .case-page .sub em{
+  animation:step-in linear both;
+  animation-timeline:view();
+  animation-range:entry 0% entry 50%;
+}
+
+/* ============================================================
+   THE OPENING SCREEN AND THE METADATA ARE TWO THINGS
+   A rule between the cover screen and the project facts, drawn
+   as the page starts moving.
+   ============================================================ */
+.case-page .canvas-foot{ margin-block-start:var(--space-xl) }
+.case-page .canvas-foot::before{
+  content:""; display:block; block-size:1px; background:var(--line);
+  margin-block-end:var(--space-l); transform-origin:left center;
+}
+html:not(.rm) .case-page .canvas-foot::before{
+  animation:rule-fill linear both;
+  animation-timeline:view();
+  animation-range:entry 0% entry 80%;
+  transform:scaleX(0);
+}
+
+/* one rule, not two: the divider above replaces the fact list's own top line */
+.case-page .canvas-foot .overview .facts{ border-block-start:0; padding-block-start:0 }
+
+/* the cue to open a screen belongs on the first screen of the page,
+   said once, where the reader first meets one */
+
+/* ============================================================
+   ONE COURSE, THREE FILINGS
+   The paragraph above promises three things spread over months
+   and then shows nothing, so the reader takes it on trust. This
+   is that sentence drawn: a line of time with three stops on it,
+   the two that were done by hand marked, the one the product
+   could already produce left plain. The line draws itself as you
+   come down, and each stop lights at its own point along the
+   line rather than all of them arriving at once.
+   ============================================================ */
+.case-page .seq{ margin-block:var(--space-s) }
+.case-page .seq .seq-l{
+  margin:0 0 var(--space-m); font-family:var(--mono); font-size:.75rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+}
+.case-page .seq .seq-r{
+  list-style:none; margin:0; padding:0; display:grid; gap:var(--space-m);
+}
+/* narrow: the stops run down a rail. each one carries the segment to the next. */
+.case-page .seq .si{ position:relative; padding-inline-start:var(--space-m) }
+/* the stop itself, sitting on the line */
+.case-page .seq .si::before{
+  content:""; position:absolute; inset-block-start:5px; inset-inline-start:0;
+  inline-size:9px; block-size:9px; border-radius:50%; z-index:1;
+  background:var(--bg); box-shadow:inset 0 0 0 1px var(--control);
+}
+.case-page .seq .si::after{
+  content:""; position:absolute; inset-block-start:5px; inset-inline-start:4px;
+  inline-size:1px; block-size:calc(100% + var(--space-m));
+  background:var(--line); transform-origin:center top;
+}
+.case-page .seq .si:last-child::after{ content:none }
+.case-page .seq .si:has(.no)::before{ background:var(--accent); box-shadow:none }
+.case-page .seq .si:has(.yes)::before{ background:var(--fg); box-shadow:none }
+.case-page .seq .sw{
+  margin:0; font-family:var(--mono); font-size:.75rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--muted);
+}
+.case-page .seq .sn2{ margin:var(--space-3xs) 0 0; font-size:var(--step-1); font-weight:600; letter-spacing:-.012em }
+.case-page .seq .ss{ margin:var(--space-2xs) 0 0; font-size:1rem; color:var(--muted) }
+.case-page .seq .ss.no{ color:var(--accent) }
+.case-page .seq .seq-f{
+  margin:var(--space-m) 0 0; font-size:1rem; color:var(--muted); max-inline-size:60ch;
+}
+@media (min-width:64rem){
+  /* wide: the same stops, laid along one line */
+  .case-page .seq .seq-r{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-l) }
+  .case-page .seq .si{ padding-inline-start:0; padding-block-start:var(--space-m) }
+  .case-page .seq .si::before{ inset-block-start:-4px; inset-inline-start:0 }
+  .case-page .seq .si::after{
+    inset-block-start:0; inset-inline-start:9px;
+    inline-size:calc(100% - 9px + var(--space-l)); block-size:1px;
+    transform-origin:left center;
+  }
+  .case-page .seq .ss{ max-inline-size:22ch }
+}
+/* the line draws itself between one stop and the next */
+html:not(.rm) .case-page .seq .si::after{
+  animation:rule-fill-y linear both; animation-timeline:view(); transform:scaleY(0);
+}
+@media (min-width:64rem){
+  html:not(.rm) .case-page .seq .si::after{ animation-name:rule-fill; transform:scaleX(0) }
+}
+html:not(.rm) .case-page .seq .si:nth-child(1)::after{ animation-range:entry 30% cover 16% }
+html:not(.rm) .case-page .seq .si:nth-child(2)::after{ animation-range:entry 40% cover 24% }
+/* each stop lights where it sits along the line, not on arrival */
+html:not(.rm) .case-page .seq .si{
+  animation:step-in linear both; animation-timeline:view();
+}
+html:not(.rm) .case-page .seq .si:nth-child(1){ animation-range:entry 25% cover 20% }
+html:not(.rm) .case-page .seq .si:nth-child(2){ animation-range:entry 35% cover 28% }
+html:not(.rm) .case-page .seq .si:nth-child(3){ animation-range:entry 45% cover 36% }
+
+/* ============================================================
+   THE SPLIT
+   The sentence above it is a separation, so the block is one:
+   two columns with a line between them that draws itself as
+   you arrive. The right column holds one item against two,
+   and that one is the whole flow's problem. The glyphs are
+   gone — the column headings say what they said.
+   ============================================================ */
+.case-page .split{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--space-xl);
+  margin-block-start:var(--space-m);
+  inline-size:100%;
+}
+.case-page .split .sp{ position:relative; min-inline-size:0 }
+.case-page .split .sp + .sp{ padding-inline-start:var(--space-xl) }
+.case-page .split .sp + .sp::before{
+  content:"";
+  position:absolute;
+  inset-block:0;
+  inset-inline-start:0;
+  inline-size:1px;
+  background:var(--line);
+  transform-origin:center top;
+}
+.case-page .split .spl{
+  margin:0 0 var(--space-s);
+  padding-block-end:var(--space-2xs);
+  border-block-end:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:.75rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.case-page .split .hand .spl{ color:var(--accent); border-block-end-color:var(--accent) }
+.case-page .split ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--space-m) }
+.case-page .split li{ display:grid; gap:var(--space-3xs) }
+.case-page .split b{ font-size:var(--step-0); font-weight:600 }
+.case-page .split span{ font-size:var(--step--1); color:var(--muted); line-height:1.45 }
+.case-page .split .written{
+  justify-self:start; margin-block-start:var(--space-2xs);
+  font-family:var(--mono); font-style:normal; font-size:.75rem; letter-spacing:.04em;
+  color:var(--fg); padding-block-end:.25rem;
+  border-block-end:2px solid var(--accent);
+}
+@media (max-width:48rem){
+  .case-page .split{ grid-template-columns:minmax(0,1fr); row-gap:var(--space-l) }
+  .case-page .split .sp + .sp{ padding-inline-start:0; padding-block-start:var(--space-l) }
+  .case-page .split .sp + .sp::before{ inset:0 0 auto 0; inline-size:auto; block-size:1px }
+  html:not(.rm) .case-page .split .sp + .sp::before{
+    animation-name:rule-fill; transform:scaleX(0); transform-origin:left center;
+  }
+}
+
+html:not(.rm) .case-page .split .sp + .sp::before{
+  animation:rule-fill-y linear both;
+  animation-timeline:view();
+  animation-range:entry 5% entry 65%;
+  transform:scaleY(0);
+}
+html:not(.rm) .case-page .split li{
+  animation:step-in linear both; animation-timeline:view();
+  animation-range:entry 10% entry 80%;
+}
+
+/* ============================================================
+   ELEVEN VERSIONS — THE COUNT, THEN THREE OF THEM
+   This used to be three full-width crops of one block, stamped
+   with clock times and styled three different ways: the first
+   dimmed, the last lit, the middle neither, with nothing saying
+   why. The times meant nothing to a reader and the three states
+   read as an accident. Now the count carries the story, the
+   three screens sit at one width as a comparison of shapes, and
+   every one of them opens at full size like the rest of the page.
+   ============================================================ */
+
+/* the three screens, one under another at the width every other screen
+   on this page gets. They were a row of three at a third of that, which
+   put four-pixel type on the most reworked block in the project. */
+
+@media (max-width:63.99rem){
+  
+}
+
+/* the counts land one after another, and each screen arrives with its own */
+
+/* ============================================================
+   THE OPENING — THE SCREEN WHOLE, CUT BY THE FOLD
+   The cover screen used to sit beside the title and run off the
+   right edge, which sliced the panel in half and clipped its own
+   caption. A screen cut by the side of the window reads as broken.
+   A screen cut by the bottom of the window reads as more to come,
+   and scrolling completes it.
+   ============================================================ */
+@media (min-width:64rem){
+  /* his pink bar between the cover and the first section is a grid item here,
+     so it has to span the whole row or it lands outside its own box */
+  .case-page .chead + .csec::before{ grid-column:1 / -1 }
+
+  /* the cover runs the full width of the title column; the caption is a
+     single line under it, in the measure of the statement above */
+  .case-page .hero-art{ display:block }
+  .case-page .hero-art figcaption{ max-inline-size:58ch; padding-block-start:var(--space-2xs) }
+}
+
+/* ============================================================
+   THE FOIL AND THE SUBJECT
+   Two plates of equal size side by side made both unreadable,
+   left one of them half empty, and the right-hand one was a
+   crop of the screen directly below it. They are not equals:
+   one is a toggle somewhere else in the product, the other is
+   the form this decision produced. Stacked, and sized for
+   what each one is.
+   ============================================================ */
+.case-page .where{
+  margin:0 0 var(--space-2xs);
+  font-family:var(--mono); font-size:.75rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--muted);
+}
+.case-page .where b{ color:var(--fg); font-weight:400 }
+.case-page .where.on b{ color:var(--accent) }
+
+.case-page .subj .where{ margin-block-end:var(--space-xs) }
+
+/* nothing on this page may be wider than the box it sits in */
+.case-page img{ max-inline-size:100%; block-size:auto }
+.case-page .csec{ min-inline-size:0 }
+@media (min-width:64rem){ .case-page .csec .main{ min-inline-size:0 } }
+
+/* ============================================================
+   NEW CRAFT LAYER · the blocks that were only prose or only a
+   screenshot. Nothing here invents a colour, a face or a size
+   that the page did not already have.
+   ============================================================ */
+@keyframes sweep{ from{ clip-path:inset(0 100% 0 0) } to{ clip-path:inset(0 0 0 0) } }
+@keyframes draw { to{ stroke-dashoffset:0 } }
+@media (max-width:30rem){
+}
+@media (max-width:52rem){
+}
+
+/* ------------------------------------------------------------
+   DRAWN DIAGRAMS
+   Four pieces on this page are drawings, not captures: the
+   boundary the file crosses, the chain the work ran through,
+   the criterion I tightened and the cents the export drops.
+   They share one vocabulary —
+   a node is a rounded rect, a step is a hairline, the accent
+   is reserved for the thing being argued — so the reader
+   learns it once.
+   ------------------------------------------------------------ */
+.case-page .dgm-plate,
+.case-page .chain-plate{ display:block; place-items:stretch }
+.case-page .dgm{ display:block; inline-size:100%; block-size:auto; overflow:visible }
+
+.case-page .dgm .n{ fill:none; stroke:var(--line); stroke-width:1 }
+.case-page .dgm .n.on{ stroke:var(--accent) }
+.case-page .dgm .t{
+  fill:var(--fg); font-size:15px; font-weight:500; letter-spacing:-.005em;
+}
+.case-page .dgm .t.ta{ fill:var(--accent) }
+.case-page .dgm .t.off{ fill:var(--muted) }
+.case-page .dgm .t.big{ font-size:19px; font-weight:600 }
+.case-page .dgm .t.s{ font-size:12.5px; font-weight:500 }
+.case-page .dgm .k{
+  fill:var(--muted); font-family:var(--mono); font-size:10.5px;
+  letter-spacing:.1em; text-transform:uppercase;
+}
+.case-page .dgm .k.ka{ fill:var(--accent) }
+.case-page .dgm .k2{ fill:var(--muted); font-size:13px }
+.case-page .dgm .c{ stroke:color-mix(in srgb, var(--fg) 40%, transparent); stroke-width:1 }
+.case-page .dgm marker path{ fill:color-mix(in srgb, var(--fg) 40%, transparent) }
+.case-page .dgm marker path.afill{ fill:var(--accent) }
+.case-page .dgm .x{ fill:none; stroke:var(--accent); stroke-width:1.5 }
+.case-page .dgm .div{
+  stroke:color-mix(in srgb, var(--fg) 26%, transparent);
+  stroke-width:1; stroke-dasharray:3 5;
+}
+.case-page .dgm .mask{ fill:var(--plate) }
+.case-page .dgm .box{
+  fill:none; stroke:color-mix(in srgb, var(--fg) 30%, transparent);
+  stroke-width:1; stroke-dasharray:2 4;
+}
+.case-page .dgm .st{ stroke:var(--accent); stroke-width:1.5 }
+.case-page .dgm .lr{ fill:var(--accent) }
+.case-page .dgm .rail{ stroke:color-mix(in srgb, var(--fg) 30%, transparent); stroke-width:1 }
+.case-page .dgm .dot{
+  fill:var(--plate); stroke:color-mix(in srgb, var(--fg) 45%, transparent); stroke-width:1;
+}
+.case-page .dgm .dot.on{ fill:var(--accent); stroke:var(--accent) }
+
+/* a drawing is drawn: the lines that carry the argument arrive
+   as lines, not as a picture fading in */
+html:not(.rm) .case-page .dgm .x{
+  stroke-dasharray:150; stroke-dashoffset:150;
+  animation:draw linear both; animation-timeline:view(); animation-range:entry 25% cover 22%;
+}
+html:not(.rm) .case-page .dgm .st{
+  stroke-dasharray:300; stroke-dashoffset:300;
+  animation:draw linear both; animation-timeline:view(); animation-range:entry 30% cover 24%;
+}
+html:not(.rm) .case-page .dgm .rail{
+  stroke-dasharray:880; stroke-dashoffset:880;
+  animation:draw linear both; animation-timeline:view(); animation-range:entry 10% cover 28%;
+}
+html:not(.rm) .case-page .chain .x{ stroke-dasharray:90; stroke-dashoffset:90 }
+html:not(.rm) .case-page .dgm .dot{
+  animation:step-in linear both; animation-timeline:view();
+}
+html:not(.rm) .case-page .dgm .dot:nth-of-type(1){ animation-range:entry 14% cover 10% }
+html:not(.rm) .case-page .dgm .dot:nth-of-type(2){ animation-range:entry 18% cover 14% }
+html:not(.rm) .case-page .dgm .dot:nth-of-type(3){ animation-range:entry 22% cover 18% }
+html:not(.rm) .case-page .dgm .dot:nth-of-type(4){ animation-range:entry 26% cover 22% }
+html:not(.rm) .case-page .dgm .dot:nth-of-type(5){ animation-range:entry 30% cover 26% }
+html:not(.rm) .case-page .dgm .dot:nth-of-type(6){ animation-range:entry 34% cover 30% }
+
+/* a drawing whose text is 15px cannot be squeezed to a phone
+   and still be a drawing. It keeps its size and the frame
+   scrolls, which is honest; it is never shrunk to illegible. */
+@media (max-width:56rem){
+  .case-page .dgm-plate,
+  .case-page .chain-plate{ overflow-x:auto; overscroll-behavior-inline:contain; padding:var(--space-m) }
+  .case-page .dgm{ min-inline-size:720px }
+}
+
+/* the plan the agent wrote, hanging off the stop that wrote it */
+.case-page .planp{
+  inline-size:100%;
+  border:1px solid var(--line); border-radius:8px;
+  background:color-mix(in oklab, var(--fg) 4%, var(--plate));
+  padding:var(--space-m);
+  display:grid; gap:var(--space-s) var(--space-l);
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  grid-template-areas:"hd hd" "plan checks";
+  font-size:.8125rem; line-height:1.45;
+}
+.case-page .planp .pk{
+  grid-area:hd; margin:0;
+  font-family:var(--mono); font-size:.6875rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted);
+}
+.case-page .planp .pk span{ color:var(--accent) }
+.case-page .planp .plan-sec{ grid-area:plan; columns:2; column-gap:var(--space-l) }
+.case-page .planp .plan-sec li{ break-inside:avoid; margin-block-end:.2rem; color:var(--fg) }
+.case-page .planp .checks{
+  grid-area:checks; border-block-start:0;
+  border-inline-start:1px solid var(--line);
+  padding:0 0 0 var(--space-m); gap:var(--space-2xs);
+}
+.case-page .planp .checks li{ color:var(--muted) }
+.case-page .planp .checks i{ color:var(--accent) }
+@media (max-width:56rem){
+  .case-page .planp{ min-inline-size:720px }
+}
+@media (max-width:40rem){
+  .case-page .planp{ grid-template-columns:minmax(0,1fr); grid-template-areas:"hd" "plan" "checks" }
+  .case-page .planp .plan-sec{ columns:1 }
+  .case-page .planp .checks{ border-inline-start:0; border-block-start:1px solid var(--line); padding:var(--space-s) 0 0 }
+}
+html:not(.rm) .case-page .planp{
+  animation:step-in linear both; animation-timeline:view(); animation-range:entry 20% cover 18%;
+}
+
+/* ------------------------------------------------------------
+   A CROP WITH PINS
+   Two controls sitting next to each other, each with a reason.
+   The pins are placed on the control they point at and the
+   notes carry the same numbers, so the crop stays a crop and
+   the reasons stay sentences. Nothing floats in a black card.
+   ------------------------------------------------------------ */
+.case-page .anno{ position:relative; inline-size:100% }
+.case-page .anno > a.zoom{ display:block }
+.case-page .anno img{
+  display:block; inline-size:100%; block-size:auto; border-radius:6px;
+  box-shadow:0 1px 2px rgb(0 0 0/.3), 0 14px 32px -16px rgb(0 0 0/.55);
+}
+.case-page .anno .pin{
+  position:absolute; display:block; pointer-events:none;
+  inset-block:-30px calc(100% - var(--y));
+  inset-inline-start:var(--x); margin-inline-start:-12px;
+  inline-size:24px;
+}
+.case-page .anno .pin span{
+  display:grid; place-items:center; inline-size:24px; block-size:24px;
+  border-radius:50%; background:var(--accent); color:#fff;
+  font-family:var(--mono); font-size:.6875rem; font-weight:600; line-height:1;
+}
+.case-page .anno .pin::after{
+  content:""; position:absolute; inset-block:24px 0; inset-inline-start:11px;
+  inline-size:1px; background:var(--accent); opacity:.6;
+  transform-origin:center top;
+}
+.case-page .anno-notes{
+  list-style:none; margin:var(--space-m) 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--space-m) var(--space-xl);
+}
+.case-page .anno-notes li{
+  display:grid; grid-template-columns:1.5rem minmax(0,1fr); align-items:baseline;
+}
+.case-page .anno-notes b{
+  font-family:var(--mono); font-size:.75rem; font-weight:600; color:var(--accent);
+}
+.case-page .anno-notes span{
+  color:var(--muted); font-size:1rem; line-height:1.5; text-wrap:pretty;
+}
+.case-page .anno-notes i{ font-style:italic; color:var(--fg) }
+@media (max-width:46rem){
+  .case-page .anno .pin{ inset-inline-start:var(--xm) }
+  .case-page .anno-notes{ grid-template-columns:minmax(0,1fr) }
+}
+html:not(.rm) .case-page .anno .pin::after{
+  animation:rule-fill-y linear both; animation-timeline:view();
+  animation-range:entry 22% entry 76%; transform:scaleY(0);
+}
+html:not(.rm) .case-page .anno .pin span{
+  animation:step-in linear both; animation-timeline:view(); animation-range:entry 16% entry 66%;
+}
+html:not(.rm) .case-page .anno-notes li{
+  animation:step-in linear both; animation-timeline:view();
+}
+html:not(.rm) .case-page .anno-notes li:nth-child(1){ animation-range:entry 10% entry 70% }
+html:not(.rm) .case-page .anno-notes li:nth-child(2){ animation-range:entry 18% entry 78% }
+
+/* ------------------------------------------------------------
+   THE DISCARD PILE — THREE WHOLE SCREENS ON ONE RAIL
+   It used to be one shared chrome card floating over three
+   body crops, two of which were cut mid-row, faded out by a
+   mask and dimmed. Now each attempt is the whole screen as it
+   was, opening at full size like every other image here, with
+   its reason set beside it instead of under it.
+   ------------------------------------------------------------ */
+
+/* the reason sits on the same line as the letter, so the screen underneath
+   can take the whole column without leaving a dead margin beside it */
+
+/* the three hang off one line, because they are three answers to one question */
+
+@media (max-width:63.99rem){
+  
+  
+  
+  
+  
+  
+}
+
+/* verdict line closing the three discards */
+
+/* the four published models behind the plan */
+.planp .psrc{
+  margin-block-start:.8rem;
+  padding-block-start:.7rem;
+  border-block-start:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:.6875rem;
+  line-height:1.6;
+  letter-spacing:-.01em;
+  color:var(--muted);
+}
+
+/* ------------------------------------------------------------
+   Narrow screens: a drawn diagram shrunk to a phone column is
+   not a diagram any more. Below the sidebar breakpoint the two
+   SVG plates become a horizontal window: the drawing keeps a
+   readable width, the plate scrolls, and the edge says so.
+   ------------------------------------------------------------ */
+@media (max-width:63.999rem){
+  .case-page .dgm-plate,
+  .case-page .chain-plate{
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    position:relative;
+  }
+  .case-page .dgm-plate .dgm,
+  .case-page .chain-plate .dgm{ inline-size:680px; max-inline-size:none }
+  .case-page .chain-fig .planp,
+  .case-page .planp{ grid-template-columns:minmax(0,1fr) }
+  .case-page .chain-plate{ display:grid; gap:var(--space-m) }
+  .case-page .dgm-fig > .plate::after,
+  .case-page .chain-fig > .plate::after{
+    content:var(--t-scroll,"scroll \2192");
+    position:sticky; inset-inline-start:0; display:block;
+    inline-size:max-content; margin-block-start:.6rem;
+    font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted);
+  }
+}
+@media (min-width:52.001rem){
+}
+
+/* the cents piece needs two more marks in the same vocabulary:
+   a figure the reader is meant to compare at a glance, and a
+   line of real code quoted as code. */
+.case-page .dgm .t.num{ font-size:28px; font-weight:650; letter-spacing:-.025em }
+.case-page .dgm .mn{ fill:var(--fg); font-family:var(--mono); font-size:15px; letter-spacing:-.04em }
+.case-page .dgm .mn.off{ fill:var(--muted); font-size:12.5px }
+
+/* ------------------------------------------------------------
+   THE FIGURES, AS ONE SYSTEM
+   The same three numbers were set three different ways: the
+   overview used the stretched display face, the two count cards
+   used a second face at two unrelated sizes, and the cards
+   themselves were bordered boxes that matched nothing else on
+   the page. One face now, three sizes from the page's own
+   scale, and the counts sit on the same tinted plate the
+   screenshots sit on.
+   The before and the after are the same frame twice: identical
+   eyebrow, identical figure row, and the same ribbon of 212
+   squares at the same size underneath. Only what is lit changes.
+   ------------------------------------------------------------ */
+
+.case-page .fn{
+  display:block; font-weight:850; letter-spacing:-.04em; line-height:.78;
+  font-variant-numeric:lining-nums tabular-nums; color:var(--fg);
+}
+
+.case-page .fn.lead{ font-size:var(--step-6); color:var(--accent) }
+.case-page .fn.mid { font-size:var(--step-4) }
+.case-page .fn.sm  { font-size:var(--step-3) }
+
+/* --- the count plate ---------------------------------------- */
+
+/* the ledger: every figure in one right-aligned column, so the fall from
+   one number to the next is read as a fall and needs no chart under it */
+
+@media (min-width:64rem){
+  /* the small figures share a column width, so 212 and 0 stack and so do
+     158, 133 and 22 — the two plates end up reading as one pair */
+  
+}
+
+@media (max-width:63.99rem){
+  
+  
+}
+
+/* --- motion ---------------------------------------------------- */
+
+/* ============================================================
+   WHAT THE AGENT CONFIRMED
+   The thirteen findings used to be the fourth paragraph of a
+   block of prose, with a euro figure arriving out of nowhere
+   underneath it. They are counts, so they are set as counts, in
+   the same band the overview and the result already use.
+   ============================================================ */
+.case-page .find .bbody{ grid-auto-flow:row;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:var(--space-l); justify-content:stretch; align-items:start; }
+.case-page .find .fsub{ max-inline-size:26ch }
+.case-page .find .cfig:first-child .fn{ color:var(--accent) }
+@media (max-width:63.99rem){
+  .case-page .find .bbody{ grid-template-columns:minmax(0,1fr); row-gap:var(--space-m) }
+}
+
+/* ============================================================
+   THE CATCH — VALIDATOR, THEN TICKET
+   This figure was written and never given a single rule: the
+   connector had no size and no fill, so it rendered as a
+   six-hundred-pixel black arrow between two blocks whose labels
+   fell back to body type. Both steps are wide — a terminal and
+   a ticket — so they stack, their labels join the same mono
+   eyebrow family as every other key on the page, and the
+   connector becomes what it is: a short drop from cause
+   to effect.
+   ============================================================ */
+.case-page .catch{ display:grid; gap:var(--space-s) }
+.case-page .catch .cstep{ display:grid; gap:var(--space-2xs); min-inline-size:0 }
+.case-page .catch .ck{
+  margin:0; font-family:var(--mono); font-size:.6875rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--muted);
+}
+.case-page .catch .carrow{ justify-self:center; line-height:0 }
+.case-page .catch .carrow svg{ display:block; inline-size:13px; block-size:26px }
+.case-page .catch .afill2{ fill:var(--accent) }
+
+html:not(.rm) .case-page .catch .carrow svg{
+  animation:step-in linear both; animation-timeline:view();
+  animation-range:entry 24% entry 64%;
+}
+
+/* ============================================================
+   THE COURSE FILING — THE SCREEN, THEN WHAT IS UNDER ITS FIELDS
+   This was one tall capture clamped to 44rem and faded out at the
+   bottom with nothing saying why: half of it was the empty gap at
+   the top of the form, the rule under each field was six pixels
+   tall, and the picture dissolved mid-form. The screen now stops
+   at a section boundary and stays whole, and the three fields the
+   caption is actually talking about are pulled out beside it at
+   full size, each one named.
+   ============================================================ */
+.case-page .afig .plate{ padding-block-end:var(--plate-pad) }
+.case-page .acomp{ display:grid; gap:var(--space-l); inline-size:100%; min-inline-size:0 }
+
+.case-page .acomp .pk2{
+  margin:0 0 var(--space-2xs); font-family:var(--mono); font-size:.6875rem;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+}
+.case-page .acomp a.zoom{ display:block; border-radius:5px; overflow:hidden;
+  box-shadow:0 1px 2px rgb(0 0 0/.3), 0 10px 24px -12px rgb(0 0 0/.5); }
+.case-page .acomp img{ display:block; inline-size:100%; block-size:auto }
+
+/* the pulled fields: one indented column, tied together by a single
+   accent rule, each at roughly its own size on screen */
+
+@media (max-width:63.99rem){
+  .case-page .acomp{ gap:var(--space-m) }
+  
+  
+  
+}
+
+/* ------------------------------------------------------------
+   THE TWO THINGS THE SCREEN ITSELF SAYS
+   The notes under this strip used to paraphrase a dialog and a
+   warning that were never shown. Both are on the page now, at
+   their own size, under the control each one belongs to.
+   ------------------------------------------------------------ */
+.case-page .anno-plate .aprf{
+  display:grid; gap:var(--space-m);
+  inline-size:100%; min-inline-size:0; justify-self:stretch;
+  margin-block-start:var(--space-m);
+}
+.case-page .aprf .aprf-i{ min-inline-size:0 }
+.case-page .aprf .aprf-n{ max-inline-size:470px }
+.case-page .aprf .pk2{
+  margin:0 0 var(--space-2xs); font-family:var(--mono); font-size:.6875rem;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+}
+.case-page .aprf .pk2 b{ color:var(--accent); font-weight:600 }
+.case-page .aprf a.zoom{ display:block; border-radius:5px; overflow:hidden;
+  box-shadow:0 1px 2px rgb(0 0 0/.3), 0 10px 24px -12px rgb(0 0 0/.5); }
+.case-page .aprf img{ display:block; inline-size:100%; block-size:auto }
+
+html:not(.rm) .case-page .aprf .aprf-i{
+  animation:step-in linear both; animation-timeline:view();
+  animation-range:entry 16% entry 60%;
+}
+
+/* the letter carries the verdict, so the three read as discards
+   and not as three things that shipped */
+
+/* the screen settles first, then each field arrives under it */
+html:not(.rm) .case-page .acomp .ascreen{
+  animation:step-in linear both; animation-timeline:view();
+  animation-range:entry 6% entry 52%;
+}
+
+/* ------------------------------------------------------------
+   THE STATE THAT CHANGES
+   The two screens of this decision show a filing before and
+   after, but they are two different groups, so neither can
+   become the other. This hinge sits between them and carries
+   the change itself: the left state is lit when you reach it
+   and goes out as you pass, the right one comes up, and the
+   way back is drawn as a dashed edge because it exists.
+   One state change on the page, on the one thing whose state
+   is the whole argument.
+   ------------------------------------------------------------ */
+.case-page .flip-fig .plate{ padding-block:var(--space-l) }
+.case-page .flip .sd{ stroke-width:1 }
+.case-page .flip .sd.lit{ fill:var(--accent); stroke:var(--accent) }
+.case-page .flip .sd.dim{ fill:none; stroke:color-mix(in srgb, var(--fg) 45%, transparent) }
+.case-page .flip .rail2{
+  stroke:color-mix(in srgb, var(--fg) 40%, transparent); stroke-width:1;
+}
+.case-page .flip .ret{
+  fill:none; stroke:var(--accent); stroke-width:1.5; stroke-dasharray:4 5;
+}
+
+@keyframes st-off{ to{ stroke:var(--line) } }
+@keyframes st-on{ to{ stroke:var(--accent) } }
+@keyframes tx-off{ to{ fill:var(--muted) } }
+@keyframes tx-on{ to{ fill:var(--accent) } }
+@keyframes dot-off{ to{ fill:color-mix(in srgb, var(--fg) 0%, transparent); stroke:color-mix(in srgb, var(--fg) 45%, transparent) } }
+@keyframes dot-on{ to{ fill:var(--accent); stroke:var(--accent) } }
+
+html:not(.rm) .case-page .flip .sa{
+  animation:st-off linear both; animation-timeline:view(); animation-range:cover 38% cover 52%;
+}
+html:not(.rm) .case-page .flip .sl{
+  animation:tx-off linear both; animation-timeline:view(); animation-range:cover 38% cover 52%;
+}
+html:not(.rm) .case-page .flip .sd.lit{
+  animation:dot-off linear both; animation-timeline:view(); animation-range:cover 38% cover 52%;
+}
+html:not(.rm) .case-page .flip .sb{
+  animation:st-on linear both; animation-timeline:view(); animation-range:cover 41% cover 56%;
+}
+html:not(.rm) .case-page .flip .sr{
+  animation:tx-on linear both; animation-timeline:view(); animation-range:cover 41% cover 56%;
+}
+html:not(.rm) .case-page .flip .sd.dim{
+  animation:dot-on linear both; animation-timeline:view(); animation-range:cover 41% cover 56%;
+}
+html:not(.rm) .case-page .flip .rail2{
+  stroke-dasharray:240; stroke-dashoffset:240;
+  animation:draw linear both; animation-timeline:view(); animation-range:cover 20% cover 38%;
+}
+html:not(.rm) .case-page .flip .ret-g{
+  animation:step-in linear both; animation-timeline:view(); animation-range:cover 54% cover 68%;
+}
+
+/* ------------------------------------------------------------
+   THE THREE SCHEMAS, DRAWN
+   First pass listed every element name the schemas declare: 63
+   labels, none of them readable. This one keeps three facts and
+   one wire — how often each filing comes round, what it asks for,
+   and the choice the first one hands to the second.
+   ------------------------------------------------------------ */
+.case-page .sch{
+  display:block; inline-size:100%; block-size:auto; min-inline-size:0;
+  --sc-off:color-mix(in oklab, var(--muted) 78%, transparent);
+}
+.case-page .sch text{ font-family:inherit; fill:var(--fg) }
+.case-page .sch .s-num{ font-family:var(--mono); font-size:30px; font-weight:600; letter-spacing:-.04em; fill:var(--accent) }
+.case-page .sch .s-h{ font-size:22px; font-weight:650; letter-spacing:-.015em }
+.case-page .sch .s-scope{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; fill:var(--muted) }
+.case-page .sch .s-body{ font-size:16px; fill:var(--fg) }
+.case-page .sch .s-hair{ stroke:var(--line); stroke-width:1 }
+.case-page .sch .s-chip-b{ fill:none; stroke:var(--line); stroke-width:1 }
+.case-page .sch .s-chip-t{ font-family:var(--mono); font-size:12.5px; fill:var(--fg) }
+.case-page .sch .s-pill-on-b{ fill:none; stroke:var(--accent); stroke-width:1.5 }
+.case-page .sch .s-pill-on-d{ fill:var(--accent) }
+.case-page .sch .s-pill-on-t{ font-family:var(--mono); font-size:12.5px; fill:var(--fg) }
+.case-page .sch .s-pill-off-b{ fill:none; stroke:var(--line); stroke-width:1; stroke-dasharray:3 3 }
+.case-page .sch .s-pill-off-d{ fill:none; stroke:var(--sc-off); stroke-width:1 }
+.case-page .sch .s-pill-off-t{ font-family:var(--mono); font-size:12.5px; fill:var(--sc-off) }
+.case-page .sch .s-wire{ fill:none; stroke:var(--accent); stroke-width:1.5 }
+.case-page .sch .s-wire-cap{ fill:var(--accent) }
+.case-page .sch .s-wirelab{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; fill:var(--accent) }
+
+html:not(.rm) .case-page .sch .s-wire{
+  stroke-dasharray:420; stroke-dashoffset:420;
+  animation:draw linear both; animation-timeline:view();
+  animation-range:entry 24% entry 72%;
+}
+
+@media (max-width:63.999rem){
+  .case-page .sch-plate .sch{ inline-size:780px; max-inline-size:none }
+  .case-page .sch-fig > .plate::after{
+    content:var(--t-scroll,"scroll \2192");
+    position:sticky; inset-inline-start:0; display:block;
+    inline-size:max-content; margin-block-start:.6rem;
+    font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted);
+  }
+}
+
+/* ------------------------------------------------------------
+   MARKERS ON A TALL SCREEN
+   The pin on a strip hangs above the image on a stem. On a whole
+   form that stem would run the height of the screen three times
+   over, so here the number sits on the point itself.
+   ------------------------------------------------------------ */
+.case-page .anno.dots .pin{
+  inset-block:auto; inset-block-start:var(--y);
+  margin-block-start:-12px; margin-inline-start:-12px;
+}
+.case-page .anno.dots .pin::after{ display:none }
+.case-page .anno.dots .pin span{
+  box-shadow:0 0 0 3px var(--plate);
+}
+.case-page .anno-notes.apn .pk3{
+  display:block; font-family:var(--mono); font-size:.6875rem;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
+  margin-block-end:var(--space-3xs); text-decoration:none;
+}
+.case-page .anno-notes.apn .pk3{
+  text-decoration:underline; text-decoration-style:dotted;
+  text-decoration-color:color-mix(in oklab, var(--accent) 55%, transparent);
+  text-underline-offset:.28em;
+}
+.case-page .anno-notes.apn .pk3:hover{ text-decoration-style:solid }
+@media (min-width:64rem){
+  .case-page .anno-notes.apn{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-l) }
+}
+html:not(.rm) .case-page .anno-notes li:nth-child(3){ animation-range:entry 26% entry 86% }
+
+/* ------------------------------------------------------------
+   THE WAY OUT
+   Every other child of a section belongs in the text column.
+   The next project is a door, not a paragraph: it runs the full
+   width of the page, like the links in the footer.
+   ------------------------------------------------------------ */
+@media (min-width:64rem){
+  .case-page .csec > .next{ grid-column:1 / -1 }
+}
+
+/* ---- composed figures: numbers set as a figure, not shut in a card ---- */
+.case-page .nfig{ margin:var(--space-l) 0; inline-size:100%; display:grid; gap:var(--space-s) }
+.case-page .nfig-k{ margin:0; font-family:var(--mono); font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted) }
+.case-page .nfig-g{ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-m) }
+.case-page .nfig-c{ display:grid; gap:var(--space-2xs); align-content:start; padding-block-start:var(--space-s); border-block-start:1px solid var(--line) }
+.case-page .nfig .nfig-n{ font-size:var(--step-4) }
+.case-page .nfig.two .nfig-n{ font-size:var(--step-5) }
+.case-page .nfig-c.q .nfig-n, .case-page .nfig-n.q{ color:var(--muted) }
+.case-page .nfig-c.on .nfig-n{ color:var(--accent) }
+.case-page .nfig-t{ margin:0; color:var(--muted); font-size:var(--step-0); line-height:1.45; max-inline-size:28ch ;text-wrap:pretty}
+.case-page .nfig-e{ margin:0; color:var(--muted); font-size:var(--step--1); line-height:1.5; max-inline-size:62ch }
+@media (min-width:46rem){
+  .case-page .nfig-g{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border-block-start:1px solid var(--line) }
+  .case-page .nfig.three .nfig-g{ grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .case-page .nfig-c{ border-block-start:0; padding-inline-end:var(--space-l) }
+  .case-page .nfig-c + .nfig-c{ border-inline-start:1px solid var(--line); padding-inline-start:var(--space-l) }
+}
+html:not(.rm) .case-page .nfig .nfig-n{ animation:num-in linear both; animation-timeline:view(); animation-range:entry 0% entry 80% }
+html:not(.rm) .case-page .nfig-t{ animation:step-in linear both; animation-timeline:view(); animation-range:entry 5% entry 85% }
+
+/* ---- notes beside the screen, never a round trip up and down ---- */
+.case-page .aprf-t{ margin:var(--space-xs) 0 0; color:var(--muted); font-size:var(--step--1); line-height:1.5; max-inline-size:46ch }
+@media (min-width:64rem){
+  .case-page .acomp.split2{ grid-template-columns:minmax(0,1fr) 17rem; gap:var(--space-l); align-items:start }
+  .case-page .acomp.split2 > .anno-notes{ grid-template-columns:minmax(0,1fr); gap:var(--space-l); margin:0; position:sticky; top:var(--space-l) }
+}
+
+/* ---- the rules a long argument produced ---- */
+.case-page .crit{ list-style:none; margin:0; padding:0; display:grid; gap:var(--space-s) }
+.case-page .crit li{ padding-inline-start:var(--space-m); border-inline-start:2px solid var(--accent); font-size:var(--step-0); line-height:1.45; max-inline-size:52ch; text-wrap:pretty }
+html:not(.rm) .case-page .crit li{ animation:step-in linear both; animation-timeline:view(); animation-range:entry 0% entry 80% }
+html:not(.rm) .case-page .nfig-c:nth-child(2) .nfig-n{ animation-range:entry 8% entry 88% }
+html:not(.rm) .case-page .nfig-c:nth-child(3) .nfig-n{ animation-range:entry 16% entry 96% }
+
+.case-page .o3g{ list-style:none; margin:0; padding:0; display:grid; gap:var(--space-xl) }
+@media (min-width:64rem){ .case-page .o3g{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-l) } }
+.case-page .o3g > li{
+  display:grid; gap:var(--space-s); align-content:start; min-inline-size:0;
+  padding-block-start:var(--space-s);
+  border-block-start:2px solid color-mix(in srgb, var(--fg) 24%, transparent);
+}
+.case-page .o3g > li.won{ border-block-start-color:var(--accent) }
+.case-page .o3l{
+  margin:0; display:flex; align-items:baseline; gap:var(--space-2xs); flex-wrap:wrap;
+  font-family:var(--mono); font-size:.6875rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--muted);
+}
+.case-page .o3l b{ color:var(--accent); font-size:1.125rem; letter-spacing:0; line-height:1; font-weight:600 }
+.case-page .o3l i{ font-style:normal; margin-inline-start:auto; font-size:.625rem; letter-spacing:.14em; color:var(--accent) }
+.case-page .o3s{
+  display:block; border-radius:5px; overflow:hidden;
+  box-shadow:0 1px 2px rgb(0 0 0/.3), 0 10px 24px -12px rgb(0 0 0/.5);
+}
+.case-page .o3s img{ display:block; inline-size:100%; block-size:auto }
+.case-page .o3d{ margin:0; display:grid; gap:var(--space-3xs) }
+.case-page .o3d dt{
+  font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted);
+}
+.case-page .o3d dt.out{ color:var(--accent) }
+.case-page .o3d dd{ margin:0 0 var(--space-xs); font-size:var(--step--1); line-height:1.5; color:var(--fg); text-wrap:pretty }
+.case-page .o3d dd:last-child{ margin-block-end:0 }
+.case-page .o3e{
+  margin:0; padding-block-start:.9rem; border-block-start:1px solid var(--line);
+  font-size:var(--step-0); line-height:1.5; color:var(--fg);
+  max-inline-size:68ch; text-wrap:pretty;
+}
+html:not(.rm) .case-page .o3g > li{ animation:step-in linear both; animation-timeline:view(); animation-range:entry 4% entry 60% }
+html:not(.rm) .case-page .o3g > li:nth-child(2){ animation-range:entry 10% entry 66% }
+html:not(.rm) .case-page .o3g > li:nth-child(3){ animation-range:entry 16% entry 72% }
+
+/* ---- vres : the verdict the schema check returned, told as a result and not as a terminal ---- */
+.case-page .vres{
+  background:var(--plate); border:1px solid var(--line); border-radius:var(--win-r);
+  padding:var(--space-m); display:grid; gap:var(--space-s); min-inline-size:0;
+}
+.case-page .vres .vrk{
+  margin:0; font-family:var(--mono); font-size:.6875rem;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+}
+.case-page .vres ul{ list-style:none; margin:0; padding:0; display:grid; gap:var(--space-s) }
+.case-page .vres li{
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  column-gap:var(--space-m); row-gap:var(--space-3xs); align-items:baseline;
+  padding-block-start:var(--space-s); border-block-start:1px solid var(--line);
+}
+.case-page .vres b{ font-size:var(--step-0); font-weight:600; color:var(--fg) }
+.case-page .vres i{
+  font-style:normal; justify-self:end; font-family:var(--mono);
+  font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+}
+.case-page .vres li.no i{ color:var(--accent) }
+.case-page .vres span{ grid-column:1 / -1; color:var(--muted); font-size:var(--step--1); line-height:1.5; max-inline-size:66ch; text-wrap:pretty }
+html:not(.rm) .case-page .vres li{ animation:step-in linear both; animation-timeline:view(); animation-range:entry 6% entry 58% }
+html:not(.rm) .case-page .vres li:nth-child(2){ animation-range:entry 12% entry 64% }
+@media (min-width:64rem){  }
+@media (min-width:64rem){
+  .case-page .o3g{ grid-template-rows:auto auto auto; align-items:stretch }
+  .case-page .o3g > li{ grid-row:span 3; grid-template-rows:subgrid; row-gap:var(--space-s) }
+  .case-page .o3g > li > .o3s{ align-self:end }
+}
+
+/* ---------- full bleed: break the page column ---------- */
+.case-page .bleed{
+  inline-size:calc(100vw - 16px);
+  margin-inline:calc(50% - 50vw + 8px);
+  max-inline-size:none;
+}
+
+/* ---------- A/B/C: wide bands ---------- */
+
+@media (min-width:64rem){  }
+
+@media (min-width:64rem){
+  
+}
+
+/* ---------- eleven versions: screen left, reason right ---------- */
+.case-page .psq{ display:grid; gap:var(--space-xl); margin-block:var(--space-l) }
+@media (min-width:64rem){ .case-page .csec > .psq{ grid-column:1 / -1 } }
+.case-page .psq-k{ margin:0; font-family:var(--mono); font-size:.6875rem;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--muted) }
+.case-page .pst{ display:grid; gap:var(--space-s); align-items:start }
+@media (min-width:64rem){
+  .case-page .pst{ grid-template-columns:minmax(0,1fr) 21rem; column-gap:var(--space-xl) }
+}
+.case-page .pst-s{ display:block; border-radius:5px; overflow:hidden;
+  box-shadow:0 1px 2px rgb(0 0 0/.3), 0 14px 32px -16px rgb(0 0 0/.55) }
+.case-page .pst-s img{ display:block; inline-size:100%; block-size:auto }
+.case-page .pst-b{ display:grid; gap:var(--space-xs); align-content:start }
+.case-page .pst-n{ margin:0; display:flex; align-items:baseline; gap:var(--space-2xs);
+  font-family:var(--mono); font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted) }
+.case-page .pst-n b{ color:var(--accent); font-size:1.5rem; letter-spacing:0; line-height:1; font-weight:600 }
+.case-page .pst-n i{ font-style:normal; margin-inline-start:auto; font-size:.625rem; letter-spacing:.14em; color:var(--accent) }
+.case-page .pst-b p{ margin:0; font-size:var(--step--1); line-height:1.55; color:var(--muted); text-wrap:pretty }
+.case-page .pst-b p.out{ color:var(--fg) }
+.case-page .pst-b p em{ font-style:normal; display:block; font-family:var(--mono); font-size:.6875rem;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-block-end:var(--space-3xs) }
+.case-page .pst-b p.out em{ color:var(--accent) }
+.case-page .psq-e{ margin:0; padding-block-start:.9rem; border-block-start:1px solid var(--line);
+  font-size:var(--step-0); line-height:1.5; color:var(--fg); max-inline-size:68ch; text-wrap:pretty }
+html:not(.rm) .case-page .pst-s{ animation:step-in linear both; animation-timeline:view(); animation-range:entry 4% entry 50% }
+
+/* ---------- costs: the same split, twice, at the same width ---------- */
+.case-page .cmp2{ display:grid; gap:var(--space-l); margin-block:var(--space-l) }
+@media (min-width:64rem){ .case-page .csec > .cmp2{ grid-column:1 / -1 } }
+.case-page .cmp2 > figure{ margin:0; display:grid; gap:var(--space-xs) }
+.case-page .cm-k{ margin:0; display:flex; align-items:baseline; gap:var(--space-2xs); flex-wrap:wrap;
+  font-family:var(--mono); font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+  padding-block-end:var(--space-2xs);
+  border-block-end:1px solid color-mix(in srgb, var(--fg) 24%, transparent) }
+.case-page .cm-k b{ color:var(--fg); font-weight:600 }
+.case-page .cmp2 figure.on .cm-k{ border-block-end-color:var(--accent) }
+.case-page .cmp2 figure.on .cm-k b{ color:var(--accent) }
+.case-page .cm-s{ display:block; border-radius:5px; overflow:hidden;
+  box-shadow:0 1px 2px rgb(0 0 0/.3), 0 14px 32px -16px rgb(0 0 0/.55) }
+.case-page .cm-s img{ display:block; inline-size:100%; block-size:auto }
+.case-page .cmp2 figcaption{ margin:0; font-size:var(--step--1); line-height:1.5; color:var(--muted);
+  max-inline-size:68ch; text-wrap:pretty }
+
+/* ---------- what shipped ---------- */
+
+@media (min-width:64rem){  }
+
+/* ---------- bleed sits above the sticky chapter title ---------- */
+.case-page .bleed{ position:relative; z-index:2 }
+/* ---------- the band is a crop: let its bottom edge dissolve ---------- */
+
+/* ---------- three attempts, each shown whole, side by side ---------- */
+.case-page .fam3{ display:grid; row-gap:var(--space-m) }
+@media (min-width:64rem){ .case-page .csec > .fam3{ grid-column:1 / -1 } }
+.case-page .fam-h{ display:grid; row-gap:var(--space-3xs); max-inline-size:60ch }
+.case-page .fam-k{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin:0 }
+.case-page .fam-s,.case-page .fam-e{ color:var(--muted); margin:0; max-inline-size:60ch }
+.case-page .fam-g{ display:grid; grid-template-columns:1fr; gap:var(--space-l) var(--space-s) }
+@media (min-width:64rem){ .case-page .fam-g{ grid-template-columns:repeat(3,1fr) } }
+.case-page .fw{ display:grid; row-gap:var(--space-xs); align-content:start; margin:0 }
+.case-page .fw-k{ font-family:var(--mono); font-size:var(--step--1); color:var(--muted); margin:0; display:flex; gap:.55em; align-items:baseline; flex-wrap:wrap }
+.case-page .fw-k b{ color:var(--fg); font-weight:600 }
+.case-page .fw-k i{ font-style:normal; color:var(--bg); background:var(--accent); border-radius:999px; padding:.08em .6em }
+.case-page .fw-s{ display:block; background:#fff; border-radius:var(--win-r); overflow:hidden }
+.case-page .fw-s img{ display:block; inline-size:100%; block-size:auto }
+.case-page .fw-t{ color:var(--muted); font-size:var(--step--1); margin:0; max-inline-size:46ch }
+@media (min-width:64rem){
+  html:not(.rm) .case-page .fw-s{ animation:step-in linear both; animation-timeline:view(); animation-range:entry 6% entry 40% }
+}
+
+/* ---------- result: the filed group on a field of its own ---------- */
+.case-page .rband{ background:color-mix(in srgb, var(--accent) 16%, var(--bg)); padding-block:var(--space-xl); display:grid; justify-items:center }
+@media (min-width:64rem){ .case-page .csec > .rband{ grid-column:1 / -1 } }
+.case-page .rb-f{ margin:0; display:grid; row-gap:var(--space-s); inline-size:min(1340px, 100% - 3rem) }
+.case-page .rb-k{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.04em; text-transform:uppercase; color:var(--fg); margin:0 }
+.case-page .rb-s{ display:block; background:#fff; border-radius:var(--win-r); overflow:hidden }
+.case-page .rb-s img{ display:block; inline-size:100%; block-size:auto }
+.case-page .rb-f figcaption{ color:color-mix(in srgb, var(--fg) 90%, transparent); font-size:var(--step--1); max-inline-size:62ch; margin:0 }
+
+/* ---------- narration left, what it means right: the column stops running down one side ---------- */
+.case-page .split.nar{ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:start }
+.case-page .split .sp > p:not(.spl){ margin:0 0 var(--space-s); font-size:var(--step-0); line-height:1.55; max-inline-size:44ch; text-wrap:pretty; color:var(--muted) }
+.case-page .split .sp > p:not(.spl):last-child{ margin-block-end:0 }
+.case-page .split .sp.say > p:first-child{ font-size:var(--step-1); line-height:1.3; color:var(--fg); max-inline-size:20ch }
+.case-page .split .sp.say > p:first-child b{ font-weight:600 }
+/* §5.4 · la narración a dos columnas se partía demasiado pronto: entre 768 y 1024
+   cada columna se quedaba en 217px para un cuerpo de 22px —diecisiete caracteres por
+   línea— y la prosa se leía a tiras. Baja a una columna hasta el mismo corte que usa
+   el resto de la página para pasar a dos columnas. */
+@media (max-width:63.999rem){
+  .case-page .split.nar{ grid-template-columns:minmax(0,1fr) }
+  /* y la columna de la cita arrastraba la medida de pull-quote (14ch del cuerpo grande):
+     a 390 se quedaba en 272px dentro de una columna de 356. Es una columna de narración,
+     no una cita suelta; sus párrafos ya traen su propia medida. */
+  .case-page .split .sp.say,
+  .case-page .split .sp.say > p:first-child{ max-inline-size:none }
+}
+
+/* the one whole product screen takes the page column, not the body column */
+@media (min-width:64rem){
+  .case-page .csec > .afig,
+  .case-page .csec > .cfpage-fig{ grid-column:1 / -1 }
+  .case-page .afig figcaption{ max-inline-size:62ch }
+}
+/* the budgets block is the precedent, shown at its own size, not stretched */
+.case-page .cmp2 > figure:first-child .cm-s{ max-inline-size:1116px }
+
+/* ================= FIELD =================
+   A chapter block with a surface of its own. It bleeds to the window, and
+   everything it owns — eyebrow, prose, figures, captions — sits inside it on
+   the one wide edge the page already uses. Two left edges on the page and no
+   others: this one, and the text column. */
+.case-page .field{
+  inline-size:calc(100vw - 16px);
+  margin-inline:calc(50% - 50vw + 8px);
+  max-inline-size:none;
+  background:var(--plate);
+  padding-block:var(--space-xl);
+  display:grid; justify-items:center;
+}
+@media (min-width:64rem){ .case-page .csec > .field{ grid-column:1 / -1 } }
+.case-page .field-in{
+  inline-size:min(var(--fw,82.875rem), 100% - 3rem);
+  min-inline-size:0; display:grid; row-gap:var(--space-l);
+}
+.case-page .fld-k{
+  font-family:var(--mono); font-size:var(--step--1); letter-spacing:.04em;
+  text-transform:uppercase; color:var(--accent); margin:0;
+}
+.case-page .fld-s{ margin:0; max-inline-size:62ch; color:var(--muted) }
+
+/* three attempts: the lead and the verdict belong to the field, not to the page */
+.case-page .famf .fam-h{ display:grid; row-gap:var(--space-2xs); max-inline-size:66ch }
+.case-page .famf .fam-s,.case-page .famf .fam-e{ max-inline-size:54ch; margin:0 }
+.case-page .fw-t{ max-inline-size:none; color:var(--muted) }
+
+/* costs: the two rules, then the structure that satisfies them, one width */
+.case-page .cfield .crit{ margin:0 }
+.case-page .field-in > .cmp2{ margin:0; gap:var(--space-xl) }
+.case-page .cfield .cmp2 > figure:first-child .cm-s{ max-inline-size:none }
+
+@media (min-width:64rem){
+
+.case-page .ofield .nfig{ margin:0 }
+.case-page .ofield .nfig-g{ gap:var(--space-l) }
+.case-page .ofield .nfig .nfig-n{ font-size:var(--step-6) }
+.case-page .ofield .nfig-t{ max-inline-size:30ch }
+}
+
+/* the annotated screen: its legend rides beside it, not a screen away */
+@media (min-width:64rem){
+  .case-page .acomp.split2{ grid-template-columns:minmax(0,1fr) 19rem }
+  .case-page .acomp.split2 > .anno-notes.apn{ grid-template-columns:minmax(0,1fr); gap:var(--space-m) }
+}
+
+/* a field is a surface: like .bleed, it sits above the sticky chapter title */
+.case-page .field{ position:relative; z-index:2 }
+
+/* a caption under a wide figure belongs to the figure, not to the prose measure */
+.case-page .anno-fig figcaption,
+.case-page .afig figcaption,
+.case-page .cfpage-fig figcaption,
+.case-page .cmp2 figcaption,
+.case-page .rb-f figcaption{ max-inline-size:76ch }
+
+/* Overview: cuatro datos = dos filas llenas, no tres y un hueco. */
+@container (min-width:36rem){
+  .case-page .overview .facts{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ============================================================
+   390 — arreglos de movil.  Para integrar al final de craft.css.
+   Verificado contra la pagina real a 390 y a 1440 (26-nov).
+
+   Tres cosas, por orden de dano:
+   1. el esquema 01/02/03 pierde en movil la columna que lleva
+      el argumento (las modalidades, el cable, los perfiles)
+   2. el plan de test es texto puro metido en un arrastre lateral
+   3. los cuatro dibujos que siguen scrollando no avisan de que
+      la mitad que importa esta a la derecha
+   ============================================================ */
+
+
+/* ---------- 1. EL ESQUEMA 01/02/03 ----------
+   Hoy a 390 el SVG se fija a 780px dentro de una ventana de 356:
+   se ve el 46%. Lo que queda fuera no es decoracion, es el
+   argumento entero — las tres modalidades, cual esta elegida, el
+   cable que la baja al 02, y los tres perfiles del 03 — y ademas
+   corta cuatro frases a media palabra.
+   Debajo de 64rem entra la version estrecha: mismo contenido, una
+   columna, sin arrastre. Requiere pegar el <svg class="sch sch-nar">
+   de sch-nar.svg.txt dentro de .sch-plate, justo detras del actual. */
+@media (max-width:63.999rem){
+  .case-page .sch-plate{ overflow-x:visible; overscroll-behavior-x:auto }
+  .case-page .sch-plate .sch:not(.sch-nar){ display:none }
+  .case-page .sch-plate .sch-nar{
+    display:block;
+    inline-size:100%; min-inline-size:0; max-inline-size:none; block-size:auto;
+  }
+  .case-page .sch-fig > .plate::after{ content:none }
+}
+@media (min-width:64rem){
+  .case-page .sch-nar{ display:none }
+}
+
+
+/* ---------- 2. EL PLAN DE TEST ----------
+   .planp ya tiene su maquetacion de una columna a 40rem, pero la
+   regla de 56rem le sigue clavando 720px de ancho minimo. Resultado:
+   texto —trece secciones y cuatro modelos citados— dentro de un
+   arrastre lateral, con la linea del codigo y el check F2 fuera de
+   cuadro. El pin no hace falta: apilado cabe en 356. */
+@media (max-width:40rem){
+  .case-page .planp,
+  .case-page .chain-fig .planp{ min-inline-size:0 }
+}
+
+
+/* ---------- 3. EL BORDE DE LOS DIBUJOS QUE SIGUEN SCROLLANDO ----------
+   Los cuatro .dgm siguen pidiendo arrastre: su geometria es ancha de
+   verdad y rehacerla es trabajo de dibujo, no de CSS. Lo que si se
+   arregla es que el corte parezca un final. Se difumina el borde
+   derecho, y la pista deja de esconderse en la esquina izquierda y
+   dice que es lo que queda fuera. */
+@media (max-width:63.999rem){
+  .case-page .dgm-fig > .plate,
+  .case-page .chain-fig > .plate{
+    -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 48px), rgb(0 0 0 / .3) 100%);
+            mask-image:linear-gradient(to right, #000 calc(100% - 48px), rgb(0 0 0 / .3) 100%);
+  }
+  .case-page .dgm-fig > .plate::after,
+  .case-page .chain-fig > .plate::after{
+    content:var(--t-more,"\2192  the drawing continues");
+    /* El auto-margin de la entrega no empujaba: dentro de un scroller el bloque
+       mide contra el ancho visible, no contra el del dibujo, y el margen se
+       quedaba en 0. Banda del ancho visible + texto a la derecha hace lo mismo
+       y sigue pegada al borde al arrastrar. */
+    inline-size:100%; max-inline-size:100%;
+    text-align:end; padding-inline-end:3rem;  /* fuera del difuminado */
+    color:var(--accent);
+  }
+}
+
+/* ============================================================
+   §5.1 · LA MEDIDA, NO LA FUENTE
+   El campo es ancho; el texto de dentro no tiene por qué serlo. Estos cuatro
+   párrafos heredaban el ancho de su caja (783 · 740 · 718 · 675) y se leían a
+   80–90 caracteres mientras los otros diecinueve se leen a sesenta. Vuelven a
+   la medida de .ctext, que es la medida de la página.
+   ============================================================ */
+.case-page .cfield .fld-s,
+.case-page .psq-e{ max-inline-size:54ch }
+
+/* ============================================================
+   §5.3 · EL TRAMO DE QA SE LEÍA DESCOSIDO
+   Cada maqueta de papel/UI traía su propio padding, así que el texto arrancaba
+   en un sitio distinto en cada una (406 · 416 · 456). El plan de pruebas y la
+   tabla de validación ya coincidían en 28.5; la ficha de Jira iba a 19 por su
+   cuenta. Igualada: dentro de su marco, las tres empiezan en el mismo sitio.
+   El bloque de arriba no se toca — la ficha sigue siendo densa, que es lo suyo.
+   ============================================================ */
+.case-page .catch .doc{ padding-inline:var(--space-m) }
+
+/* ---------- el antes/después del reloj, apilado ------------------------
+   Dos bandas del mismo alto, una encima de otra, separadas por nada más
+   que su etiqueta. Lo único que tiene que cambiar a la vista es la fila
+   de pestañas desapareciendo, así que el hueco entre las dos es pequeño
+   a propósito: si respiran, se leen como dos figuras y no como un par. */
+
+.case-page .cfpair{ display:grid; gap:.5rem }
+.case-page .cfpair .plate{ margin:0 }
+.case-page .cfpair .step{
+  margin:0 0 .35rem;
+  font-family:var(--mono);
+  font-size:.6875rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* ---------- las capturas se abren, y la página nunca lo decía -----------
+   site.css añade " Tap an image to enlarge it." a TODO pie con imagen
+   ampliable. craft.css L162 las calla todas, con la intención escrita de
+   decirlo "una vez, en el primer pie de la página". Esa vez nunca se
+   escribió: medido en la página real, 18 imágenes ampliables, 10 pies,
+   CERO invitaciones.
+
+   A 390 eso no es un detalle. Las quince capturas de producto se dibujan
+   con la UI entre el 19% y el 41% de su tamaño: el texto de 14px cae
+   entre 2,6 y 5,8 px. El diálogo de zoom SÍ resuelve eso —abre la captura
+   a 1:1 dentro de un scroller, comprobado a 390: imagen de 1196 en una
+   ventana de 390, texto a tamaño real— pero nada invita a tocarla.
+
+   Esta pista es el mismo componente que la de los dibujos ("→ the drawing
+   continues"): línea mono, versalita, en accent, pegada al borde derecho,
+   debajo de la lámina y solo en estrecho. Repetida con sentido, no variada
+   por variar.
+
+   Se activa con la clase `tap` en el <a class="zoom">, no sola: ver la
+   lista en cf-shell.md. Sobre el ancla, no sobre el pie, porque a la
+   cuarta figura una frase leída arriba del todo ya no está. */
+
+@media (max-width:48rem){
+  .case-page a.zoom.tap::after{
+    content:var(--t-tap,"\2197  tap to read it");
+    display:block;
+    inline-size:100%;
+    text-align:end;
+    margin-block-start:.45rem;
+    font-family:var(--mono);
+    font-size:.6875rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+}
+
+/* ============================================================
+   RONDA 1 · 01 · ZONA .famf · B "RESPIRA"  (contra el --d2 plano de hoy)
+   Por qué B aquí: tres pantallas en fila en mitad del campo, texto arriba y abajo.
+   El pico al 48% cae justo detrás de la fila; arriba y abajo el texto queda en
+   --d2. Se apila con 02 (A, un pozo bajo la fila). C no: su luz en diagonal
+   iluminaría una sola esquina de una fila que es simétrica.
+   Medido sobre v6 a 1512:
+   - Hoy .famf y .cfield son #1c1c1c sobre una página #141414: 8 puntos de
+     diferencia, tono cero. El campo existe en el CSS pero no se ve como sitio.
+   - La B "respira" de ui/pruebas-old (grad.js) subía a #271F31 (tono ~270°,
+     violeta) y acababa en #141414, el fondo de la página: borraba el borde del
+     campo y metía un tono que no es el de la marca. Por eso no se reutiliza.
+   - Con 7% (primer intento) el degradado no se veía a ojo en la captura; 12% es el mínimo que se lee. Aquí el pico sale del propio acento: 12% de #ff2bd6 sobre --d2 = #371E32,
+     tono ~312°, el mismo que el rosa. Arriba y abajo vuelve a --d2, así el
+     campo conserva su borde.
+   - Escala que queda: prosa 0% · campo con pantallas 12% (pico) · Result 16%
+     (.rfield, que NO se toca). Tres pasos de un mismo tono en vez de dos grises.
+   - .cfield lleva C (ver 01-cfield-luz.css), .rfield nada. .ofield (212/0) no lleva pantalla: se queda plano, regla de
+     DIRECCION-VISUAL §3 (la banda sube solo donde hay producto).
+   ============================================================ */
+.case-page .famf{
+  background:linear-gradient(180deg,
+    var(--plate) 0%,
+    color-mix(in srgb, var(--accent) 12%, var(--plate)) 48%,
+    var(--plate) 100%);
+}
+
+/* ============================================================
+   RONDA 1 · 02 · LA CAPTURA APOYADA  (propuesta única)  — ataca «FLOTA EN EL AIRE SIN NADA»
+   Medido sobre v6 a 1512:
+   - .fw-s lleva background:#fff y nada debajo: las tres pantallas de .famf
+     (429x313 cada una, a x=93/541/990) son tres rectángulos blancos recortados
+     sobre #1c1c1c. Salto de luminancia ~16:1 sin transición.
+   - Veredicto anterior (DIRECCION-VISUAL §3, A·halo): un halo POR captura
+     vuelve a leerse como tres tarjetas. Por eso aquí hay UN solo pozo de luz
+     detrás de la fila entera (.fam-g::before): las tres comparten suelo y se
+     leen como un grupo, que es lo que son (F3 · comparación).
+   - Color del pozo: 14% del acento sobre --d3 (#252525) = #44263E (medido: color(srgb .265 .148 .242)), mismo tono
+     que el campo de 01, se apaga a transparente al 70%: no hay borde, no es caja.
+   - Sombra corta bajo cada pantalla (-28px de spread): la apoya en el pozo sin
+     marco ni repisa (la "casita" de 12px ya se descartó, §2).
+   - Solo en .famf. No se repite en .cmp2 ni en Result: un sitio.
+   ============================================================ */
+.case-page .famf .fam-g{ position:relative; isolation:isolate }
+.case-page .famf .fam-g::before{
+  content:""; position:absolute; inset:-3rem -6rem; z-index:-1; pointer-events:none;
+  background:radial-gradient(64% 72% at 50% 46%,
+    color-mix(in srgb, var(--accent) 24%, var(--surface)) 0%,
+    color-mix(in srgb, var(--accent) 10%, var(--plate)) 50%,
+    transparent 78%);
+}
+.case-page .famf .fw-s{ box-shadow:0 26px 44px -28px rgb(0 0 0/.85), 0 2px 6px rgb(0 0 0/.35) }
+
+/* ============================================================
+   RONDA 1 · 01 · ZONA .cfield · C "LUZ DIRIGIDA"  (contra el --d2 plano de hoy)
+   Medido sobre v6 a 1512 (.cfield: 1496x1859 en y=14781):
+   - Arriba a la izquierda, texto (las dos reglas y el párrafo, ~430 px de alto,
+     columna de 588). Debajo, dos pantallas blancas a 1326 de ancho, es decir,
+     a todo el ancho de contenido del campo: solo quedan 85 px de margen a cada
+     lado y ~110 px de hueco entre ellas.
+   - A (halo) no sirve: la pantalla llena el campo, el halo solo asomaría como
+     una mancha de 85 px por los lados (es el mismo fallo que mató la "casita").
+   - B (respira) tampoco: su pico va al centro, y el centro de este campo es
+     la pantalla grande — el tono quedaría tapado.
+   - C sí: el texto se queda en --d2 (mejor lectura) y el tono sube en diagonal
+     hacia abajo a la derecha, donde está el producto; se ve en los márgenes y
+     en el hueco entre las dos pantallas. Del C viejo (grad.js) se coge solo el
+     lineal y en el tono del acento (~312°), no en violeta; su halo rosa radial
+     se tira («turbio, y su rosa no se ve»).
+   - Pico 12% = el mismo de .famf (01-campo-respira): un solo escalón de campo.
+   ============================================================ */
+.case-page .cfield{
+  background:linear-gradient(168deg,
+    var(--plate) 0%,
+    var(--plate) 28%,
+    color-mix(in srgb, var(--accent) 12%, var(--plate)) 74%,
+    color-mix(in srgb, var(--accent) 8%, var(--plate)) 100%);
+}
+
+/* ============================================================
+   RONDA 1 · 03 · EL ROSA HACE UN TRABAJO  (propuesta única)
+   Medido sobre v6 a 1512 (getComputedStyle sobre todo el DOM):
+   - El rosa #ff2bd6 pinta hoy tres cosas: rótulo (.fld-k, .sub em "Decision 0N",
+     .fam-k), cifra de titular (el 0, 158…) y marcador (pastilla "Its rail
+     shipped", pines y trazos de los diagramas). En la apertura el rótulo rosa
+     "BEFORE THIS PROJECT" está a 60px encima del 0 rosa: dos rosas, dos
+     significados, uno encima de otro.
+   - Reparto: el rosa se queda SOLO para "mira aquí" — la cifra que responde y
+     el marcador sobre la pantalla, que son el mismo trabajo (señalar lo que
+     importa). El rótulo pasa a --fg: ya se reconoce por su forma (Martian Mono,
+     mayúsculas, tracking .04–.1em), no necesita color.
+   - No va a gris (#b4b4b4) a propósito: la crítica es «todo es negro o gris».
+   - Recuento de hojas de texto en rosa en toda la página: 44 → 32 (salen los 4 .fld-k y 8 .sub em).
+   ============================================================ */
+.case-page .fld-k,
+.case-page .sub em,
+.case-page .fam-k{ color:var(--fg) }
+
+/* ============================================================
+   RONDA 1 · 06 · LAS CIFRAS, UN SOLO LENGUAJE  (propuesta única; va con 06-cifras-pares.html)
+   Medido sobre v6 a 1512 (getComputedStyle de cada .nfig-n):
+   - Hoy hay tres filas de cifras y cada una pinta distinto:
+       apertura  212 #b4b4b4 (gris) · 0 #ff2bd6           — step-6
+       QA        13 #ff2bd6 · 4 #eee · 2 #eee              — step-4
+       Result    158 · 133 · 22 todas #eee                 — step-6 (.rfield fuerza --fg)
+     El gris del 212 lo lee como "apagado"; el Result no tiene ninguna encendida,
+     así que la respuesta al 0 rosa de la apertura no se ve.
+   - Regla: en cada fila de cifras, UNA en rosa = la que responde; el resto en --fg.
+     Nunca gris en una cifra. Casa con 03 (el rosa solo dice "mira aquí").
+   - Apertura: 212 pasa de #b4b4b4 a --fg. El 0 sigue rosa.
+   - Result en pares (copy/05 A2): el "antes" va a .42em en --d8 delante de la
+     flecha, el "después" a tamaño completo. Rosa en el 158: es el par que
+     contesta literalmente al «0 filings had ever come out of it» de la apertura.
+   - Costes 260/260/80: hoy no existe como cifra, solo como frase dentro de la
+     regla de .cfield (L598). Montarla sería contenido nuevo → no entra aquí.
+   ============================================================ */
+.case-page .ofield .nfig-n.q{ color:var(--fg) }
+.case-page .nfig.pairs .nfig-n{ display:flex; align-items:baseline; gap:.12em; white-space:nowrap }
+.case-page .nfig.pairs .was{
+  text-decoration:none; font-size:.42em; color:var(--muted); font-weight:inherit;
+}
+.case-page .nfig.pairs .nfig-n .ar{ font-size:.32em; color:var(--muted); margin-inline:.15em .25em; font-family:var(--mono) }
+.case-page .nfig.pairs .fld-k .ar{ color:var(--muted); margin-inline:.4em }
+
+/* ============================================================
+   ACCESIBILIDAD (WCAG AA), medido sobre pixeles en oscuro y claro.
+   Los grises fijos de la rampa oscura (--d2/6/8/11/12) pasan arriba a
+   tokens de tema: en oscuro son el mismo color salvo --d8 (2.4:1, ahora
+   --muted). Aqui, lo que no era un gris:
+   - pin: blanco sobre #ff2bd6 daba 3.2:1
+   - claro: el acento #c2298a sobre #e7e7e7 daba 4.27:1
+   - claro: la modalidad apagada del esquema daba 3.34:1
+   ============================================================ */
+.case-page .anno .pin span{ color:var(--bg) }
+.case-page .lang .sep{ color:var(--muted) }
+:root[data-theme="light"]{ --accent:#b3237f }
+:root[data-theme="light"] .case-page .sch{ --sc-off:var(--muted) }
+:root[data-theme="light"] .case-page .field{ --muted:#454545 }
+:root[data-theme="light"] .case-page .famf .fw-s{ box-shadow:0 18px 32px -24px rgb(0 0 0/.35) }
+
+/* ============================================================
+   RONDA 3 · UI · EL PRODUCTO SE VE, LA MARCA APARECE DOS VECES
+   Va con el HTML que genera ui/pruebas/r3/apply.js. Se pega al final de craft.css.
+   Sustituye a la hoja de la ronda 2 (r2.css): no se aplican las dos.
+
+   La crítica de Jon a la ronda 2: «todo en morado me parece horrible»,
+   «sigue pasando el problema de las fotos», «una sola foto enana como la de
+   mark as communicated con un bg enooorme», «me sigue pareciendo que no
+   hemos visto el producto».
+
+   Lo que cambia frente a la ronda 2:
+   - FUERA LAS LÁMINAS MORADAS. La lámina tintada envolvía cada figura: 13
+     rectángulos morados seguidos. Las pantallas van ahora sin lámina, sobre el
+     fondo de la página, con marco de ventana. Los diagramas vuelven a su
+     lámina neutra de v6 (--d2).
+   - LA MARCA, DOS VECES Y CON SENTIDO: el campo magenta de la portada
+     (#6D125A, medido en el webp) abre el caso con el producto, y el mismo campo
+     lo cierra en el Result. Nada más en toda la página lleva ese tono.
+   - EL PRODUCTO SE VE: la portada pasa a ser la página tal como se envió
+     (antes era el estado con pestañas que el capítulo 3 dice haber
+     abandonado), y las pantallas solas van a todo el ancho de la columna.
+   - NINGÚN RECORTE SOLO EN UN FONDO GRANDE: el diálogo va encima de la
+     página del grupo que lo abre, a la misma escala; el aviso «Download off»
+     ya está en esa página, así que su tira suelta desaparece.
+   ============================================================ */
+
+/* ---------- 1 · una columna para el texto (de la ronda 2) ---------- */
+@media (min-width:64rem){
+  /* cifras alineadas con el texto; el fondo del campo sigue a sangre */
+  .case-page .ofield .field-in{ padding-inline-start:calc(16rem + var(--space-l)) }
+}
+
+/* ---------- 2 · la pantalla es la figura ----------
+   Sin lámina. Marco de ventana: 10 px de radio, filo de 1 px y una sombra
+   larga y baja que la apoya en el fondo (la crítica vieja: «flota en el aire
+   sin nada»). */
+.case-page .fx{ display:grid; gap:var(--space-xs); margin:0 }
+.case-page .fx .fx-s a.zoom{ display:block; border-radius:10px }
+.case-page .fx .fx-s img{
+  display:block; inline-size:100%; block-size:auto; border-radius:10px;
+  box-shadow:0 0 0 1px rgb(255 255 255/.10), 0 2px 4px rgb(0 0 0/.35), 0 36px 64px -32px rgb(0 0 0/.9);
+}
+:root[data-theme=light] .case-page .fx .fx-s img{
+  box-shadow:0 0 0 1px rgb(0 0 0/.10), 0 2px 4px rgb(0 0 0/.06), 0 36px 64px -32px rgb(0 0 0/.35);
+}
+
+/* F-1 · una pantalla: a 0,86× de su ancho real, la escala con la que una
+   pantalla de 1196 llena la columna de 1032. La misma para todas: los costes
+   (1116 y 909) salen más estrechos, pero a la misma escala que el resto, y sin
+   caja alrededor no queda hueco que se lea como vacío. */
+.case-page .fx-1 .fx-s{ inline-size:min(100%, calc(var(--w) * .863px)) }
+
+/* F-M · el diálogo encima de su página. Las dos a 0,86×: página 879 → 758,
+   diálogo 470 → 405. El diálogo se monta abajo a la derecha, montado sobre el
+   borde de la página como una ventana delante de otra; la página se apaga un
+   poco, como en el producto cuando el modal está abierto. */
+.case-page .fx-m .fx-st{
+  position:relative;
+  inline-size:min(100%, calc(var(--pw) * .863px + var(--dw) * .863px * .42));
+  aspect-ratio:calc(var(--pw) + var(--dw) * .42) / calc(var(--ph) + var(--dh) * .62);
+}
+.case-page .fx-m .fx-pg{
+  position:absolute; inset-block-start:0; inset-inline-start:0;
+  inline-size:calc(var(--pw) / (var(--pw) + var(--dw) * .42) * 100%);
+}
+.case-page .fx-m .fx-pg::after{
+  content:""; position:absolute; inset:0; border-radius:10px; pointer-events:none;
+  background:rgb(10 10 10/.38);
+}
+.case-page .fx-m .fx-pg{ isolation:isolate }
+.case-page .fx-m .fx-dl{
+  position:absolute; inset-block-end:0; inset-inline-end:0;
+  inline-size:calc(var(--dw) / (var(--pw) + var(--dw) * .42) * 100%);
+}
+.case-page .fx-m .fx-dl img{
+  box-shadow:0 0 0 1px rgb(255 255 255/.12), 0 24px 60px -12px rgb(0 0 0/.85);
+}
+
+/* F-3 · tres en fila, a todo el ancho de figura (1326, el ancho que PLAN §0
+   reserva a «figura que necesita ancho»): 952 → 418, 0,44×. En la ronda 2 iban
+   a 0,31× dentro de la columna y se leían enanas. */
+@media (min-width:64rem){ .case-page .csec > .fx-3{ grid-column:1 / -1 } }
+.case-page .fx-3 .fx-g{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-l) var(--space-m); align-items:start }
+.case-page .fx-i{ display:grid; gap:var(--space-xs); margin:0; align-content:start }
+.case-page .fx-i figcaption{ margin:0 }
+@media (max-width:48rem){ .case-page .fx-3 .fx-g{ grid-template-columns:minmax(0,1fr) } }
+
+/* ---------- 3 · siete roles, tres letras (de la ronda 2) ---------- */
+.case-page .fx-k,
+.case-page .fx-ik,
+.case-page .fld-k,
+.case-page .nfig-k,
+.case-page .sub em,
+.case-page .chead > .label{
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.1em; text-transform:uppercase; line-height:1.4;
+  color:var(--fg); margin:0;
+}
+.case-page .fx-i.on .fx-ik{ color:var(--accent) }
+
+.case-page .fx figcaption,
+.case-page .fig figcaption,
+.case-page .nfig-t,
+.case-page .nfig-e,
+.case-page .nda{
+  font-size:1rem; line-height:1.5; color:var(--muted); max-inline-size:60ch; text-wrap:pretty;
+}
+.case-page .nfig-t{ color:var(--fg) }
+.case-page .nfig .nfig-n{ font-size:var(--step-6) }
+
+.case-page .say{
+  font-size:var(--step-2); line-height:1.2; letter-spacing:-.01em; text-transform:none;
+  font-weight:400; font-stretch:100%; max-inline-size:28ch; margin-block:0;
+}
+.case-page .say span{ color:var(--fg); font-weight:700 }
+
+.case-page .blist{ margin:0; padding-inline-start:1.1em; display:grid; gap:var(--space-2xs) }
+.case-page .blist li{ padding-inline-start:.2em }
+.case-page .blist li::marker{ color:var(--muted) }
+
+
+/* F-M en móvil: a 390 el montaje deja el texto del diálogo a 7 px. Se apilan:
+   la página a todo el ancho y el diálogo debajo, montado 2rem sobre ella. */
+@media (max-width:48rem){
+  .case-page .fx-m .fx-st{ inline-size:100%; aspect-ratio:auto; display:grid }
+  .case-page .fx-m .fx-pg,
+  .case-page .fx-m .fx-dl{ position:relative; inset:auto; inline-size:100% }
+  .case-page .fx-m .fx-dl{ inline-size:88%; justify-self:end; margin-block-start:-2rem }
+}
+/* ============================================================
+   RONDA 4 · UI · LAS FOTOS RESPIRAN, EL TONO VUELVE DONDE HAY COMPARACIÓN
+   Se pega al final de craft.css, DESPUÉS de borrar las reglas de .rfield
+   que lista RONDA-4.md §Integrar (el campo del Result desaparece del HTML).
+
+   Medido sobre v6 (V23) a 1512, oscuro:
+   - Toda figura de producto (.fx) tiene 38 px por arriba y 38 por abajo
+     (solo el row-gap de .csec; .fx lleva margin:0). Entre el pie de una foto
+     y la siguiente, 38. Los títulos de sección respiran 97–114. Por eso «se
+     pega»: la foto está a la misma distancia que dos párrafos entre sí.
+   - Los trípticos, 423 px por pantalla dentro de 1326.
+   - Fondos: ningún degradado vivo en la página. La ronda 3 quitó las láminas
+     moradas y con ellas los dos campos de la ronda 1 (.famf, .cfield), que
+     eran los únicos degradados. Queda el magenta de portada y el del Result.
+   ============================================================ */
+
+/* ---------- 1 · los dos trípticos llevan banda ----------
+   La banda a sangre, como .field, con el degradado de la ronda 1 bajado de
+   12 % a 9 % de acento (#301D2D en el centro sobre --plate #1c1c1c) y sin el
+   pozo radial del 24 %, que era lo que Jon leyó como «demasiado fuerte».
+   Solo aquí: es donde hay tres pantallas que se comparan. Las fotos sueltas
+   siguen sobre el fondo (DIRECCION-VISUAL §3: el tono sube solo donde hay
+   producto, y si sube en todas deja de significar). Dentro, 1400 de ancho:
+   cada pantalla pasa de 423 a 454 px (+7 %), el aumento que cabe sin que
+   la fila toque el borde de la banda. */
+.case-page .csec > .fx-3{
+  inline-size:calc(100vw - 16px);
+  margin-inline:calc(50% - 50vw + 8px);
+  max-inline-size:none;
+  margin-block:var(--space-m);
+  padding-block:var(--space-xl);
+  padding-inline:max(.5625rem, calc(50vw - 8px - 43.75rem));   /* en móvil, 8 + 9 = el mismo borde de 17 px que el resto de la página */
+  background:linear-gradient(180deg,
+    var(--plate) 0%,
+    color-mix(in srgb, var(--accent) 9%, var(--plate)) 50%,
+    var(--plate) 100%);
+  gap:var(--space-m);
+  position:relative; z-index:2;            /* como .field: por encima del título pegajoso */
+}
+@media (min-width:64rem){ .case-page .csec > .fx-3{ grid-column:1 / -1 } }
+.case-page .csec > .fx-3 .fx-g{ column-gap:var(--space-s) }
+
+/* ---------- 2 · las fotos sueltas respiran ----------
+   38 → 95 px por arriba y por abajo a 1512 (38 del row-gap + 57 de margen),
+   el mismo aire que ya tienen los títulos de sección. Entre dos fotos
+   seguidas, 152: el pie de la de arriba ya no se lee como rótulo de la de
+   abajo. A 390: 32 + 48 = 80. */
+.case-page .csec > .fx:not(.fx-3){ margin-block:var(--space-xl) }
+/* contraste medido en el centro de la banda: oscuro, pie #b4b4b4 sobre #301D2D
+   7,6:1 y rótulo rosa 4,9:1; claro, pie #646464 sobre #EADEE6 4,53:1, demasiado
+   justo: dentro de la banda el gris baja al mismo #454545 que ya usa .field. */
+:root[data-theme="light"] .case-page .csec > .fx-3{ --muted:#454545 }
+
+/* ============================================================
+   RONDA 5 · UI · LO QUE SALIÓ VA DENTRO DE SU BANDA; UNA SOLA CIFRA GRANDE AL FINAL
+   ============================================================ */
+
+/* ---------- 1 · costes: los tres intentos y lo que salió, en una sola banda ----------
+   Hasta la V24 la banda acababa en la versión 10 (pintada en rosa con .on) y lo
+   que salió iba fuera, a 0,86× sobre el fondo. La forma decía «la 10 ganó» y la
+   foto de debajo parecía otra cosa. Ahora lo que salió es el último elemento de
+   la misma banda, separado por una línea y con el único rótulo rosa:
+   tres intentos a 454 px → lo que salió a 784 px (909 × 0,863, la escala de
+   todas las pantallas sueltas). Más grande que los intentos y alineado al borde
+   izquierdo de la fila: se lee como desenlace, no como cuarta opción. */
+.case-page .fx-3 > .fx-out{
+  margin-block-start:var(--space-m);
+  padding-block-start:var(--space-l);
+  border-block-start:1px solid var(--line);
+}
+.case-page .fx-3 > .fx-out .fx-s{ inline-size:min(100%, calc(var(--w) * .863px)) }
+/* A 1512 la pantalla ocupa 784 de los 1400 de la banda: los 616 de la derecha
+   quedaban vacíos. El pie pasa a esa columna, abajo, a la altura del final de
+   la pantalla: el hueco se convierte en el sitio del pie y no en un vacío. */
+@media (min-width:64rem){
+  .case-page .fx-3 > .fx-out{
+    grid-template-columns:min(784px, 62%) minmax(0,1fr);   /* 784 = 909 × 0,863 */
+    column-gap:var(--space-l);
+  }
+  .case-page .fx-3 > .fx-out > .fx-ik{ grid-column:1 / -1 }
+  .case-page .fx-3 > .fx-out > figcaption{ align-self:end; max-inline-size:32ch }
+}
+
+
+/* ES: los avisos que pinta el CSS */
+
+
+/* ES: los avisos que pinta el CSS */
+
+html[lang="es"]{--t-scroll:"desliza \2192";--t-more:"\2192  el dibujo sigue";--t-tap:"\2197  toca para leerlo"}
