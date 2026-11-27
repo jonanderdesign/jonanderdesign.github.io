@@ -25,7 +25,7 @@
 <link rel="preload" href="../../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/site.css?v=202611191223">
-<link rel="stylesheet" href="../../css/case.css?v=202611271342">
+<link rel="stylesheet" href="../../css/case.css?v=202611271420">
 <style>
 :root[data-theme="dark"]{--bg:#141414;--plate:#1c1c1c}
 html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
@@ -420,8 +420,13 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         <figcaption>Every company with its three required costs, and no switch to turn it off. The three totals did not make it.</figcaption>
       </figure>
     </figure>
+  </section>
+  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-ai">
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub"><em>Working with AI</em>The agent runs the checks. What counts as a bug is mine.</h3>
+      <div class="side stack" style="--s:var(--space-m)">
+        <h2 id="h-ai" class="display chap">Working with AI</h2>
+        <h3 class="sub">The agent runs the checks. What counts as a bug is mine.</h3>
+      </div>
       <div class="main stack" style="--s:var(--space-m)">
         <div class="ctext">
           <p>I set my own agent to test the whole feature, with one instruction: check every file it generates against FUNDAE’s official schemas — not the previous export, and not a demo. It wrote its test plan first, worked on the live product with a test company, and filed what it confirmed as tickets in the team’s own format.</p>
