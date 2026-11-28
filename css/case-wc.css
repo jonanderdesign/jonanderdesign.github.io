@@ -1,0 +1,152 @@
+:where(.case-page:has(.cs-wc)) .pmeta{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;font-size:12.5px;color:var(--p-muted)}
+:where(.case-page:has(.cs-wc)) .canvas{position:relative;margin-inline:calc(50% - 50vw);overflow:clip;display:grid;align-content:center;gap:var(--space-xl);padding-block:var(--space-l) var(--space-2xl)}
+:where(.case-page:has(.cs-wc)) .canvas .ctitle{margin:0;font-size:var(--step-5)}
+@media (min-width:90rem){:where(.case-page:has(.cs-wc)) .canvas .ctitle{font-size:var(--step-6)}}
+:where(.case-page:has(.cs-wc)) .canvas>.canvas-foot{inline-size:min(var(--page),100% - var(--gutter)*2)}
+:where(.case-page:has(.cs-wc)) .canvas-foot .sidebar>.main{container-type:inline-size}
+@media (min-width:64rem){:where(.case-page:has(.cs-wc)) .canvas{min-block-size:92svh;padding-block:var(--space-xl) var(--space-2xl)}}
+:where(.case-page:has(.cs-wc)) .fig.full{inline-size:100%}
+:where(.case-page:has(.cs-wc)) .fig.wide{inline-size:min(100%,54rem)}
+:where(.case-page:has(.cs-wc)) .fig.narrow{inline-size:min(100%,30rem)}
+:where(.case-page:has(.cs-wc)) .fig.small{inline-size:min(100%,22rem)}
+:where(.case-page:has(.cs-wc)) .fig.right{margin-inline-start:auto}
+:where(.case-page:has(.cs-wc)) .fig.left{margin-inline-end:auto}
+:where(.case-page:has(.cs-wc)) .fig.detail .plate{background:color-mix(in oklab, var(--plate) 72%, var(--bg)); padding:var(--space-m); display:grid; gap:var(--space-xs); place-items:stretch}
+:where(.case-page:has(.cs-wc)) .fig.detail .plate img{box-shadow:none; border-radius:6px}
+:where(.case-page:has(.cs-wc)) .fig.detail .cap{margin:0; font-family:var(--mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+:where(.case-page:has(.cs-wc)) .say{font-size:var(--step-4); max-inline-size:14ch; margin-block:var(--space-m)}
+:where(.case-page:has(.cs-wc)) .say span{color:var(--accent)}
+:where(.case-page:has(.cs-wc)) .fig .cap,:where(.case-page:has(.cs-wc)) .fig .where{text-wrap:pretty}
+@supports (animation-timeline: view()){@media (prefers-reduced-motion: no-preference){html:not(.rm) :where(.case-page:has(.cs-wc)) .csec .steps .plate{animation:open-up linear both; animation-timeline:view(); animation-range:entry 0% entry 100%; transform-origin:center bottom}}}
+:where(.case-page:has(.cs-wc)) .fig.detail .plate .zoom{display:block}
+:where(:root:has(.cs-wc)) .zoombox:not(.pan) .zoomscroll{max-inline-size:100vw; max-block-size:100dvh; overflow:auto; overscroll-behavior:contain; padding:4.5rem var(--space-s) var(--space-s); display:grid; justify-items:center; align-content:safe center}
+:where(:root:has(.cs-wc)) .zoombox:not(.pan) img{max-block-size:none}
+:where(.case-page:has(.cs-wc)) .fig.detail.exact .plate img{inline-size:auto; max-inline-size:100%}
+:where(.case-page:has(.cs-wc)) .top nav a[aria-current]{background:var(--fg); color:var(--bg)}
+:where(.case-page:has(.cs-wc)) figure:has(a.zoom) > figcaption::after{content:none}
+@media (min-width:64rem){.case-page:where(:has(.cs-wc)) .csec{display:grid; grid-template-columns:16rem minmax(0,1fr); column-gap:var(--space-l); row-gap:var(--s,var(--space-l)); align-items:start}
+.case-page:where(:has(.cs-wc)) .csec > *{grid-column:2}
+.case-page:where(:has(.cs-wc)) .csec > .sidebar{display:contents}
+.case-page:where(:has(.cs-wc)) .csec > .sidebar > .side{grid-column:1}
+.case-page:where(:has(.cs-wc)) .csec > .sidebar > .main{grid-column:2}}
+.case-page:where(:has(.cs-wc)) .sub{margin:0; font-size:var(--step-1); font-weight:600; letter-spacing:-.01em; line-height:1.15; color:var(--fg); text-wrap:pretty}
+.case-page:where(:has(.cs-wc)) .sub em{display:block; font-style:normal; font-family:var(--mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-block-end:var(--space-2xs)}
+.case-page:where(:has(.cs-wc)) .dec{border-block-start:0; padding-block:0}
+.case-page:where(:has(.cs-wc)) .say{font-size:var(--step-4)}
+@media (min-width:64rem){.case-page:where(:has(.cs-wc)) .side.stack > .chap{line-height:.84}}
+@keyframes rule-fill-y{from{ transform:scaleY(0) } to{ transform:none }}
+html:not(.rm) .case-page:where(:has(.cs-wc)) .plate{animation:open-up linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; transform-origin:center bottom}
+.case-page:where(:has(.cs-wc)) .hero-art .heroshot{display:block; inline-size:100%; border-radius:10px; overflow:hidden; box-shadow:0 18px 50px -24px rgba(0,0,0,.45)}
+.case-page:where(:has(.cs-wc)) .hero-art .heroshot picture{display:block}
+.case-page:where(:has(.cs-wc)) .hero-art .heroshot img{display:block; inline-size:100%; height:auto}
+html:not(.rm) .case-page:where(:has(.cs-wc)) .hero-art .heroshot{animation:settle linear both; animation-timeline:view(); animation-range:exit 0% exit 60%; transform-origin:center top}
+html:not(.rm) .case-page:where(:has(.cs-wc)) .sub em{animation:step-in linear both; animation-timeline:view(); animation-range:entry 0% entry 50%}
+.case-page:where(:has(.cs-wc)) .canvas-foot{margin-block-start:var(--space-xl)}
+.case-page:where(:has(.cs-wc)) .canvas-foot::before{content:""; display:block; block-size:1px; background:var(--line); margin-block-end:var(--space-l); transform-origin:left center}
+html:not(.rm) .case-page:where(:has(.cs-wc)) .canvas-foot::before{animation:rule-fill linear both; animation-timeline:view(); animation-range:entry 0% entry 80%; transform:scaleX(0)}
+.case-page:where(:has(.cs-wc)) .canvas-foot .overview .facts{border-block-start:0; padding-block-start:0}
+.case-page:where(:has(.cs-wc)) .split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:var(--space-xl); margin-block-start:var(--space-m); inline-size:100%}
+.case-page:where(:has(.cs-wc)) .split .sp{position:relative; min-inline-size:0}
+.case-page:where(:has(.cs-wc)) .split .sp + .sp{padding-inline-start:var(--space-xl)}
+.case-page:where(:has(.cs-wc)) .split .sp + .sp::before{content:""; position:absolute; inset-block:0; inset-inline-start:0; inline-size:1px; background:var(--line); transform-origin:center top}
+.case-page:where(:has(.cs-wc)) .split ul{list-style:none; margin:0; padding:0; display:grid; gap:var(--space-m)}
+.case-page:where(:has(.cs-wc)) .split li{display:grid; gap:var(--space-3xs)}
+.case-page:where(:has(.cs-wc)) .split b{font-size:var(--step-0); font-weight:600}
+.case-page:where(:has(.cs-wc)) .split span{font-size:var(--step--1); color:var(--muted); line-height:1.45}
+.case-page:where(:has(.cs-wc)) .split .written{justify-self:start; margin-block-start:var(--space-2xs); font-family:var(--mono); font-style:normal; font-size:.75rem; letter-spacing:.04em; color:var(--fg); padding-block-end:.25rem; border-block-end:2px solid var(--accent)}
+@media (max-width:48rem){.case-page:where(:has(.cs-wc)) .split{grid-template-columns:minmax(0,1fr); row-gap:var(--space-l)}
+.case-page:where(:has(.cs-wc)) .split .sp + .sp{padding-inline-start:0; padding-block-start:var(--space-l)}
+.case-page:where(:has(.cs-wc)) .split .sp + .sp::before{inset:0 0 auto 0; inline-size:auto; block-size:1px}
+html:not(.rm) .case-page:where(:has(.cs-wc)) .split .sp + .sp::before{animation-name:rule-fill; transform:scaleX(0); transform-origin:left center}}
+html:not(.rm) .case-page:where(:has(.cs-wc)) .split .sp + .sp::before{animation:rule-fill-y linear both; animation-timeline:view(); animation-range:entry 5% entry 65%; transform:scaleY(0)}
+html:not(.rm) .case-page:where(:has(.cs-wc)) .split li{animation:step-in linear both; animation-timeline:view(); animation-range:entry 10% entry 80%}
+@media (min-width:64rem){.case-page:where(:has(.cs-wc)) .chead + .csec::before{grid-column:1 / -1}
+.case-page:where(:has(.cs-wc)) .hero-art{display:block}
+.case-page:where(:has(.cs-wc)) .hero-art figcaption{max-inline-size:58ch; padding-block-start:var(--space-2xs)}}
+.case-page:where(:has(.cs-wc)) .where{margin:0 0 var(--space-2xs); font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.case-page:where(:has(.cs-wc)) .where b{color:var(--fg); font-weight:400}
+.case-page:where(:has(.cs-wc)) .where.on b{color:var(--accent)}
+.case-page:where(:has(.cs-wc)) img{max-inline-size:100%; block-size:auto}
+.case-page:where(:has(.cs-wc)) .csec{min-inline-size:0}
+@media (min-width:64rem){.case-page:where(:has(.cs-wc)) .csec .main{min-inline-size:0}}
+@keyframes sweep{from{ clip-path:inset(0 100% 0 0) } to{ clip-path:inset(0 0 0 0) }}
+@keyframes draw{to{ stroke-dashoffset:0 }}
+.case-page:where(:has(.cs-wc)) .fn{display:block; font-weight:850; letter-spacing:-.04em; line-height:.78; font-variant-numeric:lining-nums tabular-nums; color:var(--fg)}
+.case-page:where(:has(.cs-wc)) .catch{display:grid; gap:var(--space-s)}
+@keyframes st-off{to{ stroke:var(--line) }}
+@keyframes st-on{to{ stroke:var(--accent) }}
+@keyframes tx-off{to{ fill:var(--muted) }}
+@keyframes tx-on{to{ fill:var(--accent) }}
+@keyframes dot-off{to{ fill:color-mix(in srgb, var(--fg) 0%, transparent); stroke:color-mix(in srgb, var(--fg) 45%, transparent) }}
+@keyframes dot-on{to{ fill:var(--accent); stroke:var(--accent) }}
+@media (min-width:64rem){.case-page:where(:has(.cs-wc)) .csec > .next{grid-column:1 / -1}}
+.case-page:where(:has(.cs-wc)) .split .sp > p:not(.spl){margin:0 0 var(--space-s); font-size:var(--step-0); line-height:1.55; max-inline-size:44ch; text-wrap:pretty; color:var(--muted)}
+.case-page:where(:has(.cs-wc)) .split .sp > p:not(.spl):last-child{margin-block-end:0}
+.case-page:where(:has(.cs-wc)) .split .sp.say > p:first-child{font-size:var(--step-1); line-height:1.3; color:var(--fg); max-inline-size:20ch}
+.case-page:where(:has(.cs-wc)) .split .sp.say > p:first-child b{font-weight:600}
+@media (max-width:63.999rem){.case-page:where(:has(.cs-wc)) .split .sp.say,.case-page:where(:has(.cs-wc)) .split .sp.say > p:first-child{max-inline-size:none}}
+@container (min-width:36rem){.case-page:where(:has(.cs-wc)) .overview .facts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:48rem){.case-page:where(:has(.cs-wc)) a.zoom.tap::after{content:var(--t-tap,"\2197  tap to read it"); display:block; inline-size:100%; text-align:end; margin-block-start:.45rem; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}}
+.case-page:where(:has(.cs-wc)) .sub em{color:var(--fg)}
+.case-page:where(:has(.cs-wc)) .lang .sep{color:var(--muted)}
+:root[data-theme="light"] :where(.case-page:has(.cs-wc)){--accent:#b3237f}
+.case-page:where(:has(.cs-wc)) .fx{display:grid; gap:var(--space-xs); margin:0}
+.case-page:where(:has(.cs-wc)) .fx .fx-s a.zoom{display:block; border-radius:10px}
+.case-page:where(:has(.cs-wc)) .fx .fx-s img{display:block; inline-size:100%; block-size:auto; border-radius:10px; box-shadow:0 0 0 1px rgb(255 255 255/.10), 0 2px 4px rgb(0 0 0/.35), 0 36px 64px -32px rgb(0 0 0/.9)}
+:root[data-theme=light] .case-page:where(:has(.cs-wc)) .fx .fx-s img{box-shadow:0 0 0 1px rgb(0 0 0/.10), 0 2px 4px rgb(0 0 0/.06), 0 36px 64px -32px rgb(0 0 0/.35)}
+.case-page:where(:has(.cs-wc)) .fx-1 .fx-s{inline-size:min(100%, calc(var(--w) * .863px))}
+.case-page:where(:has(.cs-wc)) .sub em,.case-page:where(:has(.cs-wc)) .chead > .label{font-family:var(--mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; line-height:1.4; color:var(--fg); margin:0}
+.case-page:where(:has(.cs-wc)) .fx figcaption,.case-page:where(:has(.cs-wc)) .fig figcaption,.case-page:where(:has(.cs-wc)) .nda{font-size:1rem; line-height:1.5; color:var(--muted); max-inline-size:60ch; text-wrap:pretty}
+.case-page:where(:has(.cs-wc)) .say{font-size:var(--step-2); line-height:1.2; letter-spacing:-.01em; text-transform:none; font-weight:400; font-stretch:100%; max-inline-size:28ch; margin-block:0}
+.case-page:where(:has(.cs-wc)) .say span{color:var(--fg); font-weight:700}
+.case-page:where(:has(.cs-wc)) .csec > .fx:not(.fx-3){margin-block:var(--space-xl)}
+html[lang="es"] :where(.case-page:has(.cs-wc)){--t-scroll:"desliza \2192";--t-more:"\2192  el dibujo sigue";--t-tap:"\2197  toca para leerlo"}
+@media (min-width:64rem){html[lang="es"] .case-page:where(:has(.cs-wc)) .side.stack > .chap{font-size:2.7rem}}
+@media (max-width:40rem){html[lang="es"] .case-page:where(:has(.cs-wc)) .ctitle{font-size:calc((100vw - 3rem) / 5.9)}}
+.case-page:where(:has(.cs-wc)) .conds{display:grid; gap:var(--space-m) var(--space-l); grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+.case-page:where(:has(.cs-wc)) .conds p{margin:0; padding-block-start:var(--space-s); border-block-start:1px solid var(--line); line-height:1.55; max-inline-size:48ch}
+.case-page:where(:has(.cs-wc)) .conds b{display:block; margin-block-end:var(--space-2xs)}
+.case-page:where(:has(.cs-wc)) .room{position:relative; z-index:2; isolation:isolate; padding-block:var(--space-xl)}
+.case-page:where(:has(.cs-wc)) .room::after{content:""; position:absolute; z-index:-1; inset-block:0; inset-inline:calc(50% - 50vw + 8px); background:linear-gradient(180deg, var(--plate) 0%, color-mix(in srgb, var(--accent) 9%, var(--plate)) 50%, var(--plate) 100%)}
+:root[data-theme="light"] .case-page:where(:has(.cs-wc)) .room{--muted:#454545}
+.case-page:where(:has(.cs-wc)) .csec figure.fig.fig{margin-block:var(--space-m) var(--space-xl)}
+.case-page:where(:has(.cs-wc)) .canvas{margin-inline:0; display:grid; gap:var(--space-xs)}
+.case-page:where(:has(.cs-wc)) .canvas a.zoom{display:block; border-radius:10px}
+.case-page:where(:has(.cs-wc)) .canvas img{display:block; inline-size:100%; block-size:auto; border-radius:10px}
+.case-page:where(:has(.cs-wc)) .steps{display:flex; flex-direction:column; gap:var(--space-l)}
+@media (min-width:64rem){.case-page:where(:has(.cs-wc)) .csec > .canvas,.case-page:where(:has(.cs-wc)) .csec > .steps{grid-column:1 / -1}
+.case-page:where(:has(.cs-wc)) .steps{display:grid; grid-template-columns:calc(16rem - var(--space-m) - 1px) minmax(0,1fr); column-gap:var(--space-l); padding-inline-start:var(--space-m)}
+.case-page:where(:has(.cs-wc)) .steps > .sidebar{display:contents}
+.case-page:where(:has(.cs-wc)) .steps > .sidebar > .side{grid-column:1}
+.case-page:where(:has(.cs-wc)) .steps > .sidebar > .main,.case-page:where(:has(.cs-wc)) .steps > .fig{grid-column:2; min-inline-size:0}}
+.case-page:where(:has(.cs-wc)) .steps{counter-reset:paso}
+.case-page:where(:has(.cs-wc)) .steps > .sidebar > .side{counter-increment:paso}
+.case-page:where(:has(.cs-wc)) .steps > .sidebar > .side::before{content:counter(paso); content:counter(paso) / ""; display:inline-grid; place-items:center; inline-size:1.75rem; block-size:1.75rem; margin-inline-end:var(--space-2xs); border-radius:50%; border:2px solid var(--accent); background:var(--plate); color:var(--fg); font:500 var(--step--1)/1 var(--mono); vertical-align:middle}
+@media (min-width:64rem){.case-page:where(:has(.cs-wc)) .steps{position:relative}
+.case-page:where(:has(.cs-wc)) .steps::before{content:""; position:absolute; inset-inline-start:0; inset-block:.75rem 0; border-inline-start:1px solid var(--line)}
+.case-page:where(:has(.cs-wc)) .steps > .sidebar > .side{position:relative}
+.case-page:where(:has(.cs-wc)) .steps > .sidebar > .side::before{position:absolute; inset-inline-start:calc(-1 * var(--space-m)); inset-block-start:.15em; translate:-50% 0; margin:0}}
+.case-page:where(:has(.cs-wc)) .pair-g{display:grid; gap:var(--space-s); align-items:center; justify-items:center}
+.case-page:where(:has(.cs-wc)) .pair-g > .fx-s{inline-size:100%}
+.case-page:where(:has(.cs-wc)) .pair-a{color:var(--muted); font-family:var(--mono); transform:rotate(90deg)}
+@media (min-width:48rem){.case-page:where(:has(.cs-wc)) .pair-g{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.case-page:where(:has(.cs-wc)) .pair-a{transform:none}}
+.case-page:where(:has(.cs-wc)) .fx-o .fx-st{position:relative; inline-size:min(100%, calc(var(--w) * .863px))}
+.case-page:where(:has(.cs-wc)) .fx-o .fx-pg{position:relative; isolation:isolate}
+.case-page:where(:has(.cs-wc)) .fx-o .fx-pg::after{content:""; position:absolute; inset:0; border-radius:10px; pointer-events:none; background:rgb(10 10 10/.38)}
+.case-page:where(:has(.cs-wc)) .fx-o .fx-dl{position:absolute; z-index:1; inset-inline-start:var(--x); inset-block-start:var(--y); inline-size:var(--dl)}
+.case-page:where(:has(.cs-wc)) .fx-o .fx-dl img{box-shadow:0 0 0 1px rgb(128 128 128/.3), 0 24px 60px -12px rgb(0 0 0/.7)}
+@media (max-width:48rem){.case-page:where(:has(.cs-wc)) .fx-o .fx-dl{position:relative; inset:auto; inline-size:88%; margin-inline-start:min(var(--x), 12%); margin-block-start:-2rem}}
+.case-page:where(:has(.cs-wc)) .markbox{display:block; position:relative}
+.case-page:where(:has(.cs-wc)) .markbox img{display:block}
+.case-page:where(:has(.cs-wc)) .fx-s .mark{position:absolute; z-index:1; inset-inline-start:calc(var(--ml) - 9px); inset-block-start:calc(var(--mt) - 9px); inline-size:calc(var(--mw) + 18px); block-size:calc(var(--mh) + 18px); box-sizing:border-box; border:3px solid #ff2bd6; border-radius:14px; box-shadow:0 0 0 4px rgb(255 43 214/.22); pointer-events:none}
+.case-page:where(:has(.cs-wc)) .fx-o .fx-pg:has(.mark)::after{display:none}
+.case-page:where(:has(.cs-wc)) .fx-o .fx-pg .markbox{overflow:hidden; border-radius:10px}
+.case-page:where(:has(.cs-wc)) .fx-o .fx-pg .mark{box-shadow:0 0 0 4px rgb(255 43 214/.22), 0 0 0 100vmax rgb(10 10 10/.38)}
+.case-page:where(:has(.cs-wc)) .wins{list-style:none; margin:var(--space-l) 0; padding:0; display:grid; gap:var(--space-l); grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr))}
+.case-page:where(:has(.cs-wc)) .wins li{padding-block-start:var(--space-s); border-block-start:2px solid var(--accent); line-height:1.5}
+.case-page:where(:has(.cs-wc)) .wins b{display:block; font-size:var(--step-1); margin-block-end:var(--space-3xs)}
+@media (min-width:64rem){.case-page:where(:has(.cs-wc)) .wins{grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-m)}}
+.case-page:where(:has(.cs-wc)) .csec[aria-label="Next project"]::before,.case-page:where(:has(.cs-wc)) .csec[aria-label="Siguiente proyecto"]::before{content:none}
+:where(:root:has(.cs-wc)) .zoombox:not(.pan) img[srcset*="img/wc/canvas-"]{max-inline-size:none}
+:where(:root:has(.cs-wc)) .zoombox:not(.pan) .zoomscroll:has(img[srcset*="img/wc/canvas-"]){inline-size:100vw; justify-content:safe center; justify-items:safe center}

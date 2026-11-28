@@ -10,11 +10,11 @@ const ICON={
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=ICON[e.dataset.icon]);
 const themeBtn=document.getElementById('themeBtn'),fxBtn=document.getElementById('fxBtn');
 let theme='dark';{const q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')theme=q;else{try{const v=localStorage.getItem('theme');if(v==='light')theme='light'}catch(e){}}}
-function applyTheme(){root.dataset.theme=theme;const toDark=theme!=='dark',l=toDark?'Switch to dark':'Switch to light';themeBtn.innerHTML=toDark?ICON.moon:ICON.sun;themeBtn.setAttribute('aria-label',l);themeBtn.title=l}
+function applyTheme(){root.dataset.theme=theme;const toDark=theme!=='dark',l=toDark?(document.documentElement.lang==='es'?'Cambiar a oscuro':'Switch to dark'):(document.documentElement.lang==='es'?'Cambiar a claro':'Switch to light');themeBtn.innerHTML=toDark?ICON.moon:ICON.sun;themeBtn.setAttribute('aria-label',l);themeBtn.title=l}
 themeBtn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyTheme();try{localStorage.setItem('theme',theme)}catch(e){}const u=new URL(location.href);u.searchParams.delete('theme');history.replaceState(history.state,'',u)});
 applyTheme();
 let OFF=matchMedia('(prefers-reduced-motion: reduce)').matches;try{const v=localStorage.getItem('fx');if(v)OFF=v==='off'}catch(e){}
-function applyFx(){root.classList.toggle('rm',OFF);const l=OFF?'Play effects':'Pause effects';fxBtn.innerHTML=OFF?ICON.play:ICON.pause;fxBtn.removeAttribute('aria-pressed');fxBtn.setAttribute('aria-label',l);fxBtn.title=l}
+function applyFx(){root.classList.toggle('rm',OFF);const l=OFF?(document.documentElement.lang==='es'?'Activar efectos':'Play effects'):(document.documentElement.lang==='es'?'Pausar efectos':'Pause effects');fxBtn.innerHTML=OFF?ICON.play:ICON.pause;fxBtn.removeAttribute('aria-pressed');fxBtn.setAttribute('aria-label',l);fxBtn.title=l}
 fxBtn.addEventListener('click',()=>{OFF=!OFF;try{localStorage.setItem('fx',OFF?'off':'on')}catch(e){}applyFx();if(OFF){clearTimeout(schedT);document.querySelectorAll('.gx').forEach(reset)}else charge(.6)});
 applyFx();
 
@@ -205,8 +205,8 @@ window.Nav={go,_test:{frag,rects,cut,blockReveal}};
   if (!links.length || typeof HTMLDialogElement === 'undefined') return;
   var dlg = document.createElement('dialog');
   dlg.className = 'zoombox';
-  dlg.setAttribute('aria-label', 'Enlarged image');
-  dlg.innerHTML = '<button type="button" class="zoomclose" aria-label="Close">×</button><div class="zoomscroll"></div>';
+  dlg.setAttribute('aria-label', (document.documentElement.lang==='es'?'Imagen ampliada':'Enlarged image'));
+  dlg.innerHTML = '<button type="button" class="zoomclose" aria-label="'+(document.documentElement.lang==='es'?'Cerrar':'Close')+'">×</button><div class="zoomscroll"></div>';
   document.body.appendChild(dlg);
   var scroller = dlg.querySelector('.zoomscroll');
   var closeBtn = dlg.querySelector('.zoomclose');

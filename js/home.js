@@ -173,8 +173,8 @@ document.querySelector('.top').addEventListener('click',e=>{if(!isOpen)return;co
  if(h==='#'){e.preventDefault();goHomeTop();return}
  if(h==='#work'){e.preventDefault();requestClose()}});
 addEventListener('popstate',()=>{const s=(location.hash||'').slice(1),r=rows.find(x=>x.dataset.slug===s);if(isOpen&&!r)closeCase();else if(!isOpen&&r)openCase(r,{push:false})});
-const zoomDlg=document.createElement('dialog');zoomDlg.className='zoombox';zoomDlg.setAttribute('aria-label','Enlarged image');
-zoomDlg.innerHTML='<button type="button" class="zoomclose" aria-label="Close">×</button><div class="zoomscroll"></div>';document.body.append(zoomDlg);
+const zoomDlg=document.createElement('dialog');zoomDlg.className='zoombox';zoomDlg.setAttribute('aria-label',(document.documentElement.lang==='es'?'Imagen ampliada':'Enlarged image'));
+zoomDlg.innerHTML='<button type="button" class="zoomclose" aria-label="'+(document.documentElement.lang==='es'?'Cerrar':'Close')+'">×</button><div class="zoomscroll"></div>';document.body.append(zoomDlg);
 zoomDlg.addEventListener('click',e=>{if(zoomDlg.classList.contains('pan')&&e.target.tagName==='IMG')return;zoomDlg.close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen&&!zoomDlg.open){e.preventDefault();requestClose()}});
 caseEl.addEventListener('pointerover',e=>{const a=e.target.closest('#ccontact a.big');if(a&&!a.contains(e.relatedTarget))burst(a.querySelector('.gx'),1)});
