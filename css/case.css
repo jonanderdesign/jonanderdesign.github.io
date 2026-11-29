@@ -264,10 +264,6 @@ html[lang="es"] :where(.case-page:has(.cs-fundae,.cs-wc)){--t-scroll:"desliza \2
 .case-page:where(:has(.cs-wc)) .conds{display:grid; gap:var(--space-m) var(--space-l); grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
 .case-page:where(:has(.cs-wc)) .conds p{margin:0; padding-block-start:var(--space-s); border-block-start:1px solid var(--line); line-height:1.55; max-inline-size:48ch}
 .case-page:where(:has(.cs-wc)) .conds b{display:block; margin-block-end:var(--space-2xs)}
-.case-page:where(:has(.cs-wc)) .room{position:relative; z-index:2; isolation:isolate; padding-block:var(--space-xl)}
-.case-page:where(:has(.cs-wc)) .room::after{content:""; position:absolute; z-index:-1; inset-block:0; inset-inline:calc(50% - 50vw + 8px); background:linear-gradient(180deg, var(--plate) 0%, color-mix(in srgb, var(--accent) 9%, var(--plate)) 50%, var(--plate) 100%)}
-:root[data-theme="light"] .case-page:where(:has(.cs-wc)) .room{--muted:#454545}
-.case-page:where(:has(.cs-wc)) .csec figure.fig.fig{margin-block:var(--space-m) var(--space-xl)}
 .case-page:where(:has(.cs-wc)) .canvas{margin-inline:0; display:grid; gap:var(--space-xs)}
 .case-page:where(:has(.cs-wc)) .canvas a.zoom{display:block; border-radius:10px}
 .case-page:where(:has(.cs-wc)) .canvas img{display:block; inline-size:100%; block-size:auto; border-radius:10px}
@@ -295,9 +291,6 @@ html[lang="es"] :where(.case-page:has(.cs-fundae,.cs-wc)){--t-scroll:"desliza \2
 .case-page:where(:has(.cs-wc)) .fx-o .fx-dl{position:absolute; z-index:1; inset-inline-start:var(--x); inset-block-start:var(--y); inline-size:var(--dl)}
 .case-page:where(:has(.cs-wc)) .fx-o .fx-dl img{box-shadow:0 0 0 1px rgb(128 128 128/.3), 0 24px 60px -12px rgb(0 0 0/.7)}
 @media (max-width:48rem){.case-page:where(:has(.cs-wc)) .fx-o .fx-dl{position:relative; inset:auto; inline-size:88%; margin-inline-start:min(var(--x), 12%); margin-block-start:-2rem}}
-.case-page:where(:has(.cs-wc)) .markbox{display:block; position:relative}
-.case-page:where(:has(.cs-wc)) .markbox img{display:block}
-.case-page:where(:has(.cs-wc)) .fx-s .mark{position:absolute; z-index:1; inset-inline-start:calc(var(--ml) - 9px); inset-block-start:calc(var(--mt) - 9px); inline-size:calc(var(--mw) + 18px); block-size:calc(var(--mh) + 18px); box-sizing:border-box; border:3px solid #ff2bd6; border-radius:14px; box-shadow:0 0 0 4px rgb(255 43 214/.22); pointer-events:none}
 .case-page:where(:has(.cs-wc)) .fx-o .fx-pg:has(.mark)::after{display:none}
 .case-page:where(:has(.cs-wc)) .fx-o .fx-pg .markbox{overflow:hidden; border-radius:10px}
 .case-page:where(:has(.cs-wc)) .fx-o .fx-pg .mark{box-shadow:0 0 0 4px rgb(255 43 214/.22), 0 0 0 100vmax rgb(10 10 10/.38)}
@@ -308,6 +301,16 @@ html[lang="es"] :where(.case-page:has(.cs-fundae,.cs-wc)){--t-scroll:"desliza \2
 .case-page:where(:has(.cs-wc)) .csec[aria-label="Next project"]::before,.case-page:where(:has(.cs-wc)) .csec[aria-label="Siguiente proyecto"]::before{content:none}
 html[lang="en"] .case-page:where(:has(.cs-wc)) .ctitle{font-size:min(var(--step-8), calc((100vw - 2rem) / 4.45))}
 @media (min-width:64rem){html[lang="en"] .case-page:where(:has(.cs-wc)) .side.stack > .chap{font-size:min(var(--step-4), 3.55rem)}}
-.case-page:where(:has(.cs-wc)) .fx-s .mark{max-inline-size:calc(100% - var(--ml) + 9px)}
 :where(:root:has(.cs-wc)) .zoombox:not(.pan) img[srcset*="img/wc/canvas-"]{max-inline-size:none}
 :where(:root:has(.cs-wc)) .zoombox:not(.pan) .zoomscroll:has(img[srcset*="img/wc/canvas-"]){inline-size:100vw; justify-content:safe center; justify-items:safe center}
+@supports (animation-timeline: view()){@media (prefers-reduced-motion: no-preference){html:not(.rm) .case-page:where(:has(.cs-wc)) .fx .fx-s{animation:open-up linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; transform-origin:center bottom}
+html:not(.rm) .case-page:where(:has(.cs-wc)) .fx.fx-o .fx-pg{animation:none}
+html:not(.rm) .case-page:where(:has(.cs-wc)) .fx.fx-o .fx-dl{animation:step-in linear both; animation-timeline:view(); animation-range:entry 20% cover 18%}}}
+.case-page:where(:has(.cs-wc,.cs-tpr)) .room{position:relative; z-index:2; isolation:isolate; padding-block:var(--space-xl)}
+.case-page:where(:has(.cs-wc,.cs-tpr)) .room::after{content:""; position:absolute; z-index:-1; inset-block:0; inset-inline:calc(50% - 50vw + 8px); background:linear-gradient(180deg, var(--plate) 0%, color-mix(in srgb, var(--accent) 9%, var(--plate)) 50%, var(--plate) 100%)}
+:root[data-theme="light"] .case-page:where(:has(.cs-wc,.cs-tpr)) .room{--muted:#454545}
+.case-page:where(:has(.cs-wc,.cs-tpr)) .csec figure.fig.fig{margin-block:var(--space-m) var(--space-xl)}
+.case-page:where(:has(.cs-wc,.cs-tpr)) .markbox{display:block; position:relative}
+.case-page:where(:has(.cs-wc,.cs-tpr)) .markbox img{display:block}
+.case-page:where(:has(.cs-wc,.cs-tpr)) .fx-s .mark{position:absolute; z-index:1; inset-inline-start:calc(var(--ml) - 9px); inset-block-start:calc(var(--mt) - 9px); inline-size:calc(var(--mw) + 18px); block-size:calc(var(--mh) + 18px); box-sizing:border-box; border:3px solid #ff2bd6; border-radius:14px; box-shadow:0 0 0 4px rgb(255 43 214/.22); pointer-events:none}
+.case-page:where(:has(.cs-wc,.cs-tpr)) .fx-s .mark{max-inline-size:calc(100% - var(--ml) + 9px)}
