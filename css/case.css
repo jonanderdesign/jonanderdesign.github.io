@@ -314,3 +314,11 @@ html:not(.rm) .case-page:where(:has(.cs-wc)) .fx.fx-o .fx-dl{animation:step-in l
 .case-page:where(:has(.cs-wc,.cs-tpr)) .markbox img{display:block}
 .case-page:where(:has(.cs-wc,.cs-tpr)) .fx-s .mark{position:absolute; z-index:1; inset-inline-start:calc(var(--ml) - 9px); inset-block-start:calc(var(--mt) - 9px); inline-size:calc(var(--mw) + 18px); block-size:calc(var(--mh) + 18px); box-sizing:border-box; border:3px solid #ff2bd6; border-radius:14px; box-shadow:0 0 0 4px rgb(255 43 214/.22); pointer-events:none}
 .case-page:where(:has(.cs-wc,.cs-tpr)) .fx-s .mark{max-inline-size:calc(100% - var(--ml) + 9px)}
+@media (min-width:40.01rem){html[lang="es"] .case-page:where(:has(.cs-fundae)) h1.display.ctitle{font-size:min(calc(var(--step-8) * .76), calc((100vw - 4rem) / 10.4))}}
+.case-page:where(:has(.cs-fundae)) a.zoom.tap::after{color:var(--muted)}
+.case-page:where(:has(.cs-fundae)) .statement.cstory{font-size:var(--step-1); line-height:1.35; max-inline-size:52ch}
+.case-page:where(:has(.cs-fundae)) .csec > .fx-3{padding-inline:max(.5625rem, calc((100vw - 16px - min(var(--page), 100vw - var(--gutter) * 2)) / 2))}
+@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .csec > .sidebar > .side.chap{z-index:3}}
+.case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out{grid-template-columns:minmax(0,784px)}
+.case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out > figcaption{max-inline-size:60ch; align-self:start; margin-block-start:var(--space-2xs)}
+.case-page:where(:has(.cs-fundae)) .csec > :last-child,.case-page:where(:has(.cs-fundae)) .csec > .sidebar:last-child > .main > :last-child,.case-page:where(:has(.cs-fundae)) .csec .main:last-child > figure.fig.fig:last-child,.case-page:where(:has(.cs-fundae)) .csec > figure.fig.fig:last-child{margin-block-end:0}

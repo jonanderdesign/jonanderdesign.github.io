@@ -25,7 +25,7 @@
 <link rel="preload" href="../../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/site.css?v=202611191223">
-<link rel="stylesheet" href="../../css/case.css?v=202611290134">
+<link rel="stylesheet" href="../../css/case.css?v=202611300000">
 <style>
 :root[data-theme="dark"]{--bg:#141414;--plate:#1c1c1c}
 html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
@@ -51,7 +51,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
   <header class="chead cs-fundae center stack" style="--s:var(--space-m)">
     <span class="label">Case · Factorial</span>
     <h1 class="display ctitle"><span class="gl gx" data-text="Subsidy Filings." data-land>Subsidy Filings<span class="dot" aria-hidden="true">.</span></span></h1>
-    <p class="statement cstory">Factorial ran the course. <b>The filings that recover its cost happened outside it.</b> I designed the page where they are made — for the person who has to get every one right, each on a clock of its own.</p>
+    <p class="statement cstory">Spanish companies claim back part of their training costs from the state. <b>Factorial ran the training, not the filings.</b> I designed the page that brought them in.</p>
     <figure class="fig hero-art">
       <a class="zoom heroshot tap" href="../../img/fundae/cf-hero-2392.webp" data-zoom="../../img/fundae/cf-hero-1196.webp 1x, ../../img/fundae/cf-hero-2392.webp 2x" data-w="1196" aria-label="Open the whole screen at full size">
         <picture>
@@ -71,6 +71,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
             <div><dt>Company</dt><dd>Factorial, HR software</dd></div>
             <div><dt>Team</dt><dd>The product manager, the engineering manager and the training team’s engineers</dd></div>
             <div><dt>When</dt><dd>June to August 2026, <b>live on 27&nbsp;August</b></dd></div>
+      <div><dt>Result</dt><dd><b>158 filings marked as sent</b> in the first eleven weeks, by 22 companies on their own</dd></div>
           </dl>
           <p class="nda">Screens on this page use invented data; the prototype ones are in Spanish.</p>
         </div>
@@ -82,7 +83,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <h2 id="h-context" class="side display chap">The problem</h2>
       <div class="main stack" style="--s:var(--space-m)">
         <div class="ctext">
-          <p>FUNDAE credit is money a Spanish company has already paid in, and it expires every year. Getting it back means filing for it — three filings for every course, each an XML file checked against FUNDAE’s own schemas — and a company that hands this to an agency pays it around a tenth of what it recovers. Factorial already held the data those filings are made of.</p>
+          <p>Training costs are claimed back through FUNDAE, a state foundation. Its credit is money the company has already paid in, and whatever is still unclaimed on 31 December is gone for the year. Getting it back takes three filings for every course, each an XML file checked against FUNDAE’s own schemas. <b>Factorial already stored every value those filings ask for, and produced only one of the three files.</b> The rest were typed again into a form on the administration’s own site, or handed to an agency that keeps around a tenth of what the company recovers.</p>
         </div>
       </div>
     </div>
@@ -103,12 +104,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </figure>
       </div>
     </div>
-    <div class="ccol stack" style="--s:var(--space-m)">
-      <div class="ctext">
-        <p><b>Miss the date and the money is gone.</b> A group has to be communicated at the latest two days before it starts; if it is not, FUNDAE treats the training as never held and the company cannot claim it. The end of the group has its own window, and once that closes the figures are fixed. Every group runs its own clock, and whatever credit is left unclaimed on 31 December is gone for the year.</p>
-        <p><b>The three are not one form filed three times, and each difference is a way to lose the file.</b> A modality that stops matching, a field out of order, the wrong schema of the three: FUNDAE does not take it, and nobody finds out until it comes back.</p>
-      </div>
-    </div>
+    
     <figure class="fig full sch-fig" aria-label="What each of the three filings demands, taken from the published schemas">
       <div class="plate dgm-plate sch-plate">
         <svg class="sch" viewBox="0 0 952 462" role="img" aria-labelledby="scht">
@@ -202,12 +198,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
     </figure>
     <div class="ccol stack" style="--s:var(--space-m)">
       <div class="ctext">
-        <p><b>The fields were in the product. The file was not.</b> Factorial already stored every value these filings ask for. The companies that had it switched on were still typing those same values a second time into a form on the administration’s own site.</p>
-        <ul class="blist">
-          <li><b>Produce the first two filings.</b> The export built on that data made the last one and stopped. The other two it could not produce at all, against schemas that reject a file for a single wrong field.</li>
-          <li><b>Remember what had gone.</b> Nothing recorded which filings had been sent and which were still owed. The answer lived in whatever the person in charge remembered or kept on the side.</li>
-          <li><b>Watch the clock.</b> Each of those nine has a deadline of its own, and nothing in the company’s software counts any of them down.</li>
-        </ul>
+        <p><b>Each of the nine can be lost two ways.</b></p><ul class="blist"><li><b>On time.</b> A group has to be communicated at the latest two days before it starts, or FUNDAE treats the training as never held. Its end has a window of its own; once it closes, the figures are fixed.</li><li><b>On form.</b> The three are not one form sent three times. A modality that stops matching, a field out of order or the wrong schema gets the file rejected, and nobody finds out until it comes back.</li></ul><p>Nothing in Factorial recorded which filings had gone, or counted any of them down.</p>
       </div>
     </div>
   </section>
@@ -217,7 +208,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <div class="main stack" style="--s:var(--space-s)">
         <p class="display say">Factorial cannot send a filing. <span>It is the only thing that knows when one is due.</span></p>
         <div class="ctext">
-          <p>There is no integration to build. FUNDAE is a state foundation, not a vendor: the file is prepared outside, carried to its own site by a person, and accepted or rejected there. So the design stops trying to reach FUNDAE, and takes instead the two things a person cannot hold at once: keeping every filing on time, and getting every one right.</p>
+          <p>FUNDAE is not a vendor: there is no integration to build. A person carries the file to its site, where it is accepted or rejected. So the design stops trying to reach FUNDAE and takes the two things a person cannot hold at once: every filing on time, and every filing right.</p>
         </div>
       </div>
     </div>
@@ -271,9 +262,8 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       </div>
       <div class="main stack" style="--s:var(--space-m)">
         <div class="ctext">
-          <p>The course page already had its own tabs, and the first three attempts all made FUNDAE one more, in the space left under the course header. They went out as one prototype behind a URL switch, so the product manager and a designer from another team could open all three on the same data and tell me which one they could read.</p>
-          <p>None of them failed on its own layout. They failed on the space: a filing that runs on its own calendar and repeats for every group, months apart, does not fit under the tabs of the course it belongs to. Put there, it arrives as a second navigation inside the first, and stops being read as a sequence.</p>
-          <p>So FUNDAE became a page of its own, on the layout the product was then designing for another module, Policies: the global bar collapses, the course stays behind it, and the page belongs to the filing. Anywhere deeper in the course its entrance went unnoticed, so it sits in the course header, next to the revert-to-draft control.</p>
+          <p>The course page already had its tabs, and the first three attempts made FUNDAE one more. They went out as one prototype behind a URL switch, so the product manager and a designer from another team could compare all three on the same data.</p>
+          <p>None failed on its layout; they failed on the space. A filing that repeats for every group, months apart, arrives under the course tabs as a second navigation inside the first, and stops reading as a sequence. So FUNDAE became a page of its own, on the layout the product was then designing for another module, Policies: the global bar collapses, the course stays behind, and the page belongs to the filing. Its entrance sits in the course header, next to revert-to-draft, because anywhere deeper it went unnoticed.</p>
         </div>
       </div>
     </div>
@@ -305,8 +295,8 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <h3 class="side sub"><em>Decision 02</em>Every group in one list, led by the time it has left.</h3>
       <div class="main stack" style="--s:var(--space-m)">
         <div class="ctext">
-          <p><b>The order inside it was inverted.</b> All three discarded attempts asked for the group first and then the step. But the course is filed once, while the other two filings repeat for every group months apart, so asking for the group first buries the question the person actually arrives with: which groups are running out of time. The page asks for the step first and lists every group of the course under it as a row, led by how long that group has left.</p>
-          <p>Rows, because a course can hold many groups and rows scale where stacked cards do not. Opening a group goes one level deeper rather than unfolding in place, because the work happens inside one group at a time.</p>
+          <p><b>The order inside it was inverted.</b> All three attempts asked for the group first and the step second. But the course is filed once while the other two filings repeat for every group, so asking for the group first buries the question the person arrives with: which groups are running out of time. The page asks for the step first and lists every group under it as a row, led by the time it has left.</p>
+          <p>Rows, because they scale to many groups where stacked cards do not. Opening one goes a level deeper, because the work happens inside one group at a time.</p>
         </div>
       </div>
     </div>
@@ -377,7 +367,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <h3 class="side sub"><em>Decision 04</em>The form shows FUNDAE’s rules before the file can fail.</h3>
       <div class="main stack" style="--s:var(--space-m)">
         <div class="ctext">
-          <p>Under every field sits the rule FUNDAE applies to it — the course code takes up to five digits, the action group is searched in FUNDAE’s own catalogue, the workers are checked against the participating companies’ tax IDs. And Download stays off until every participant carries the data FUNDAE requires, with the missing fields named on screen.</p>
+          <p>Under every field sits the rule FUNDAE applies to it: the course code takes up to five digits, the action group is searched in FUNDAE’s own catalogue, the workers are checked against the participating companies’ tax IDs.</p>
         </div>
       </div>
     </div>
@@ -390,8 +380,8 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <div class="main stack" style="--s:var(--space-s)">
         <article class="dec stack" style="--s:var(--space-s)">
           <p class="ctext">Not every course belongs to one company. When several legal entities share one, FUNDAE does not see one claim: it sees one per company, each recovering up to its own limit, calculated from its own participants.</p>
-          <p class="ctext">Three required figures per company is a small form, and it took eleven versions to get it to read as one block. The premise was wrong from the first. Three inputs kept getting a container built around them — a grid, then a header, then a framed box — and the objection came back the same every time: the frame weighed more than the thing inside it.</p>
-          <p class="ctext">Two rules came out of the eleven. A figure nobody can explain gets read as a mistake, so a row that says 260 claimable, 260 recovered and 80 not recoverable says why on the spot; and the number you cannot act on goes last. Both were already solved one tab away, behind a feature flag in the ordinary training budgets, and porting that structure, minus its switch, ended the eleven versions.</p>
+          <p class="ctext">Three required figures per company took eleven versions to read as one block. Again and again a container went up around them, and the objection came back the same: the frame weighed more than the thing inside it.</p>
+          <p class="ctext">Two rules came out of the eleven. A figure nobody can explain gets read as a mistake, so a row that says 260 claimable, 260 recovered and 80 not recoverable says why on the spot; and the number you cannot act on goes last. Both were already solved one tab away, behind a feature flag in the ordinary training budgets. Porting that structure, minus its switch, ended the eleven versions.</p>
         </article>
       </div>
     </div>
@@ -439,25 +429,25 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         <svg class="dgm chain" viewBox="0 0 952 150" role="img" aria-labelledby="chaint" preserveAspectRatio="xMidYMid meet">
           <title id="chaint">The chain: FUNDAE’s official schemas, built in the real design system, run on the real product with a test company, my QA agent, every file validated against the schemas, thirteen confirmed bugs filed as tickets.</title>
           <text class="k" x="36" y="22">How it was built and checked</text>
-          <text class="t s" x="36" y="48">FUNDAE’s official</text>
-          <text class="t s" x="36" y="66">schemas</text>
-          <text class="t s" x="214" y="48" text-anchor="middle">Built in the real</text>
-          <text class="t s" x="214" y="66" text-anchor="middle">design system</text>
-          <text class="t s" x="388" y="48" text-anchor="middle">Run on the real</text>
-          <text class="t s" x="388" y="66" text-anchor="middle">product</text>
-          <text class="t s ta" x="562" y="48" text-anchor="middle">My QA agent</text>
-          <text class="t s ta" x="562" y="66" text-anchor="middle">writes its own plan</text>
-          <text class="t s" x="736" y="48" text-anchor="middle">Every file checked</text>
-          <text class="t s" x="736" y="66" text-anchor="middle">against the schemas</text>
-          <text class="t s" x="916" y="48" text-anchor="end">Thirteen bugs</text>
-          <text class="t s" x="916" y="66" text-anchor="end">confirmed and filed</text>
-          <line class="rail" x1="40" y1="110" x2="912" y2="110"/>
-          <circle class="dot" cx="40" cy="110" r="6"/>
-          <circle class="dot" cx="214" cy="110" r="6"/>
-          <circle class="dot" cx="388" cy="110" r="6"/>
-          <circle class="dot on" cx="562" cy="110" r="7"/>
-          <circle class="dot" cx="736" cy="110" r="6"/>
-          <circle class="dot" cx="912" cy="110" r="6"/>
+          <text class="t s" x="76" y="48" text-anchor="middle">FUNDAE’s official</text>
+          <text class="t s" x="76" y="66" text-anchor="middle">schemas</text>
+          <text class="t s" x="236" y="48" text-anchor="middle">Built in the real</text>
+          <text class="t s" x="236" y="66" text-anchor="middle">design system</text>
+          <text class="t s" x="396" y="48" text-anchor="middle">Run on the real</text>
+          <text class="t s" x="396" y="66" text-anchor="middle">product</text>
+          <text class="t s ta" x="556" y="48" text-anchor="middle">My QA agent</text>
+          <text class="t s ta" x="556" y="66" text-anchor="middle">writes its own plan</text>
+          <text class="t s" x="716" y="48" text-anchor="middle">Every file checked</text>
+          <text class="t s" x="716" y="66" text-anchor="middle">against the schemas</text>
+          <text class="t s" x="876" y="48" text-anchor="middle">Thirteen bugs</text>
+          <text class="t s" x="876" y="66" text-anchor="middle">confirmed and filed</text>
+          <line class="rail" x1="76" y1="110" x2="876" y2="110"/>
+          <circle class="dot" cx="76" cy="110" r="6"/>
+          <circle class="dot" cx="236" cy="110" r="6"/>
+          <circle class="dot" cx="396" cy="110" r="6"/>
+          <circle class="dot on" cx="556" cy="110" r="7"/>
+          <circle class="dot" cx="716" cy="110" r="6"/>
+          <circle class="dot" cx="876" cy="110" r="6"/>
         </svg>
       </div>
       <figcaption>Every stop is a real one. From the fourth on, the passes are my QA agent’s.</figcaption>
@@ -495,7 +485,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <h3 class="side sub"><em>The rule I got wrong</em>An agent only finds what you let it call a bug.</h3>
       <div class="main stack" style="--s:var(--space-m)">
         <div class="ctext">
-          <p>The rule I handed it first was too wide — anything a user could read as a claim the product is making — and under it the agent filed criticals against a control whose own dialog says it only records the filing in Factorial. <b>The rule was wrong, not the product.</b></p>
+          <p>The rule I handed it first was too wide (anything a user could read as a claim the product is making), and under it the agent filed criticals against <i>Mark as communicated</i>, whose own dialog says it only records the filing in Factorial. <b>The rule was wrong, not the product.</b></p>
         </div>
         <p class="ctext">So I narrowed it to the three things the product can actually get wrong:</p>
         <ul class="blist" aria-label="The three things that count as a bug">
@@ -503,7 +493,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
           <li>It writes an incorrect value into the file.</li>
           <li>It states something that is not true.</li>
         </ul>
-        <p class="ctext">Everything else — what it does not warn you about, what it could do better — went onto a separate list of design issues, which is mine to judge and not the agent’s. That one rewrite moved a whole class of findings off the bug list.</p>
+        <p class="ctext">Everything else, what it does not warn you about or could do better, went onto a separate list of design issues: mine to judge, not the agent’s. That one rewrite moved a whole class of findings off the bug list.</p>
       </div>
     </div>
     <figure class="nfig three" aria-label="What the QA agent confirmed: thirteen bugs, four of which write a wrong value into the file">
@@ -544,14 +534,14 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
           </div>
         </div>
       </div>
-      <figcaption>The check, and the ticket it produced. Recreated from the agent’s QA log and the ticket it filed, translated from Spanish and without names or ticket keys.</figcaption>
+      <figcaption>Recreated from the agent’s QA log and the ticket it filed, translated from Spanish, without names or ticket keys.</figcaption>
     </figure>
   </section>
   <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-result">
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <h2 id="h-result" class="side display chap">Result</h2>
       <div class="main stack" style="--s:var(--space-m)">
-        <p class="ctext">The training team retired the previous export in October, and has since added a salary-cost calculator to the completion costs.</p>
+        <p class="ctext">In October the training team retired the old export, the one that made only the last file, and has since added a salary-cost calculator to the completion costs.</p>
       </div>
     </div>
     <figure class="nfig three pairs rnfig" aria-label="Before this project and eleven weeks after launch, in figures">

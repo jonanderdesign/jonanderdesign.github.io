@@ -25,7 +25,7 @@
 <link rel="preload" href="../../../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../css/site.css?v=202611191223">
-<link rel="stylesheet" href="../../../css/case.css?v=202611290134">
+<link rel="stylesheet" href="../../../css/case.css?v=202611300000">
 <style>
 :root[data-theme="dark"]{--bg:#141414;--plate:#1c1c1c}
 html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
@@ -51,7 +51,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
   <header class="chead cs-fundae center stack" style="--s:var(--space-m)">
     <span class="label">Caso · Factorial</span>
     <h1 class="display ctitle"><span class="gl gx" data-text="Bonificaciones FUNDAE." data-land>Bonificaciones FUNDAE<span class="dot" aria-hidden="true">.</span></span></h1>
-    <p class="statement cstory">El curso vivía en Factorial. <b>Las comunicaciones que recuperan su coste se hacían fuera.</b> Diseñé la página donde se hacen, para quien no puede fallar ni una, cada una con su propio plazo.</p>
+    <p class="statement cstory">Las empresas en España recuperan del Estado parte de lo que gastan en formación. <b>Factorial gestionaba la formación, no las comunicaciones.</b> Diseñé la página que las trajo dentro.</p>
     <figure class="fig hero-art">
       <a class="zoom heroshot tap" href="../../../img/fundae/cf-hero-2392.webp" data-zoom="../../../img/fundae/cf-hero-1196.webp 1x, ../../../img/fundae/cf-hero-2392.webp 2x" data-w="1196" aria-label="Abrir la pantalla entera a tamaño completo">
         <picture>
@@ -71,6 +71,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
             <div><dt>Empresa</dt><dd>Factorial, software de RR.&nbsp;HH.</dd></div>
             <div><dt>Equipo</dt><dd>El product manager, el engineering manager y los ingenieros del equipo de formación</dd></div>
             <div><dt>Cuándo</dt><dd>De junio a agosto de 2026, <b>en producción el 27&nbsp;de agosto</b></dd></div>
+      <div><dt>Resultado</dt><dd><b>158 comunicaciones marcadas como enviadas</b> en las once primeras semanas, de 22 empresas por su cuenta</dd></div>
           </dl>
           <p class="nda">Las pantallas de esta página usan datos inventados.</p>
         </div>
@@ -82,7 +83,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <h2 id="h-context" class="side display chap">El problema</h2>
       <div class="main stack" style="--s:var(--space-m)">
         <div class="ctext">
-          <p>El crédito de FUNDAE es dinero que la empresa ya ha pagado, y caduca cada año. Recuperarlo pasa por comunicarlo: tres comunicaciones por curso, cada una un archivo XML que se valida contra los esquemas de la propia FUNDAE. Una empresa que le deja esto a una gestoría le paga alrededor de la décima parte de lo que recupera. Factorial ya guardaba los datos con los que se hacen esas comunicaciones.</p>
+          <p>Lo gastado en formación se recupera a través de FUNDAE, una fundación estatal. Su crédito es dinero que la empresa ya ha pagado, y el que siga sin reclamar el 31 de diciembre se pierde para ese año. Recuperarlo pasa por tres comunicaciones por curso, cada una un archivo XML que se valida contra los esquemas de la propia FUNDAE. <b>Factorial ya guardaba todos los valores que piden esas comunicaciones, y solo generaba uno de los tres archivos.</b> El resto se volvía a teclear en un formulario de la web de la Administración, o se dejaba a una gestoría que se queda alrededor de la décima parte de lo que recupera la empresa.</p>
         </div>
       </div>
     </div>
@@ -103,12 +104,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         </figure>
       </div>
     </div>
-    <div class="ccol stack" style="--s:var(--space-m)">
-      <div class="ctext">
-        <p><b>Si se pasa la fecha, el dinero se pierde.</b> Un grupo hay que comunicarlo como tarde dos días antes de que empiece; si no se hace, para FUNDAE esa formación no se ha dado y la empresa no puede bonificarla. El fin del grupo tiene su propio plazo, y cuando se cierra, las cifras quedan fijadas. Cada grupo tiene su propio reloj, y el crédito que siga sin reclamar el 31 de diciembre se pierde para ese año.</p>
-        <p><b>Las tres no son el mismo formulario enviado tres veces, y en cualquiera de ellas se pierde el archivo.</b> Una modalidad que deja de coincidir, un campo fuera de orden, equivocarse de esquema entre los tres: FUNDAE no lo admite, y nadie se entera hasta que vuelve rechazado.</p>
-      </div>
-    </div>
+    
     <figure class="fig full sch-fig" aria-label="Lo que exige cada una de las tres comunicaciones, según los esquemas publicados">
       <div class="plate dgm-plate sch-plate">
         <svg class="sch" viewBox="0 0 952 462" role="img" aria-labelledby="scht">
@@ -202,12 +198,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
     </figure>
     <div class="ccol stack" style="--s:var(--space-m)">
       <div class="ctext">
-        <p><b>Los campos estaban en el producto. El archivo no.</b> Factorial ya guardaba todos los valores que piden estas comunicaciones. Las empresas que lo tenían activado seguían escribiendo esos mismos valores por segunda vez en un formulario de la web de la Administración.</p>
-        <ul class="blist">
-          <li><b>Generar las dos primeras comunicaciones.</b> La exportación que existía sobre esos datos hacía la última y ahí se paraba. Las otras dos no sabía generarlas, y enfrente tiene esquemas que rechazan un archivo por un solo campo mal.</li>
-          <li><b>Recordar qué había salido.</b> Nada registraba qué comunicaciones se habían enviado y cuáles seguían pendientes. La respuesta vivía en lo que recordara la persona a cargo, o en lo que llevara apuntado aparte.</li>
-          <li><b>Vigilar el plazo.</b> Cada una de esas nueve tiene su propia fecha límite, y nada en el software de la empresa lleva la cuenta atrás.</li>
-        </ul>
+        <p><b>Cada una de las nueve se puede perder de dos maneras.</b></p><ul class="blist"><li><b>Por plazo.</b> Un grupo hay que comunicarlo como tarde dos días antes de que empiece, o para FUNDAE esa formación no se ha dado. Su fin tiene su propio plazo; cuando se cierra, las cifras quedan fijadas.</li><li><b>Por forma.</b> Las tres no son el mismo formulario enviado tres veces. Una modalidad que deja de coincidir, un campo fuera de orden o equivocarse de esquema hacen que FUNDAE rechace el archivo, y nadie se entera hasta que vuelve.</li></ul><p>Nada en Factorial registraba qué comunicaciones habían salido, ni llevaba la cuenta atrás de ninguna.</p>
       </div>
     </div>
   </section>
@@ -217,7 +208,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <div class="main stack" style="--s:var(--space-s)">
         <p class="display say">Factorial no puede enviar una comunicación. <span>Y es lo único que sabe cuándo toca hacerla.</span></p>
         <div class="ctext">
-          <p>No hay integración que construir. FUNDAE es una fundación estatal, no un proveedor: el archivo se prepara fuera, lo lleva una persona a su web y allí se acepta o se rechaza. Así que el diseño deja de intentar llegar hasta FUNDAE y se queda con las dos cosas que una persona no puede sostener a la vez: que ninguna comunicación se pase de plazo y que ninguna salga mal.</p>
+          <p>FUNDAE no es un proveedor: no hay integración que construir. Una persona lleva el archivo a su web, y allí se acepta o se rechaza. Así que el diseño deja de intentar llegar hasta FUNDAE y se queda con las dos cosas que una persona no puede sostener a la vez: cada comunicación, a tiempo, y cada comunicación, bien.</p>
         </div>
       </div>
     </div>
@@ -271,9 +262,8 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       </div>
       <div class="main stack" style="--s:var(--space-m)">
         <div class="ctext">
-          <p>La página del curso ya tenía sus pestañas, y los tres primeros intentos hacían de FUNDAE una más, en el hueco que quedaba bajo la cabecera del curso. Salieron como un único prototipo con un conmutador en la URL, para que el product manager y una persona de diseño de otro equipo pudieran abrir los tres con los mismos datos y decirme cuál se leía.</p>
-          <p>Ninguno fallaba por su maqueta. Fallaban por el sitio: una comunicación que va por su propio calendario y se repite por cada grupo, con meses de diferencia, no cabe bajo las pestañas del curso al que pertenece. Puesta ahí, llega como una segunda navegación dentro de la primera, y deja de leerse como una secuencia.</p>
-          <p>Así que FUNDAE pasó a ser una página propia, sobre el layout que el producto estaba diseñando entonces para otro módulo, Políticas: la barra global se pliega, el curso se queda detrás y la página es de la comunicación. Más adentro del curso su entrada pasaba desapercibida, así que está en la cabecera del curso, al lado del control para volver a borrador.</p>
+          <p>La página del curso ya tenía sus pestañas, y los tres primeros intentos hacían de FUNDAE una más. Salieron como un único prototipo con un conmutador en la URL, para que el product manager y una persona de diseño de otro equipo pudieran comparar los tres con los mismos datos.</p>
+          <p>Ninguno fallaba por su maqueta; fallaban por el sitio. Una comunicación que se repite por cada grupo, con meses de diferencia, llega bajo las pestañas del curso como una segunda navegación dentro de la primera, y deja de leerse como una secuencia. Así que FUNDAE pasó a ser una página propia, sobre el layout que el producto estaba diseñando entonces para otro módulo, Políticas: la barra global se pliega, el curso se queda detrás y la página es de la comunicación. Su entrada está en la cabecera del curso, al lado de volver a borrador, porque más adentro pasaba desapercibida.</p>
         </div>
       </div>
     </div>
@@ -305,8 +295,8 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <h3 class="side sub"><em>Decisión 02</em>Todos los grupos en una lista, y delante el tiempo que le queda a cada uno.</h3>
       <div class="main stack" style="--s:var(--space-m)">
         <div class="ctext">
-          <p><b>El orden de dentro se invirtió.</b> Los tres intentos descartados pedían primero el grupo y luego el paso. Pero el curso se comunica una vez, mientras que las otras dos comunicaciones se repiten por cada grupo con meses de diferencia, así que pedir primero el grupo entierra la pregunta con la que la persona llega de verdad: a qué grupos se les está acabando el tiempo. La página pide primero el paso, y debajo lista como filas todos los grupos del curso, y lo primero de cada fila es el tiempo que le queda.</p>
-          <p>Filas, porque un curso puede tener muchos grupos y una lista de filas aguanta eso; unas tarjetas apiladas, no. Abrir un grupo lleva un nivel más abajo en vez de desplegarlo ahí mismo, porque se trabaja dentro de un grupo cada vez.</p>
+          <p><b>El orden de dentro se invirtió.</b> Los tres intentos pedían primero el grupo y después el paso. Pero el curso se comunica una vez y las otras dos comunicaciones se repiten por cada grupo, así que pedir primero el grupo entierra la pregunta con la que llega la persona: a qué grupos se les está acabando el tiempo. La página pide primero el paso y lista debajo todos los grupos como filas, con el tiempo que le queda a cada uno por delante.</p>
+          <p>Filas, porque aguantan muchos grupos y unas tarjetas apiladas no. Abrir uno lleva un nivel más abajo, porque se trabaja dentro de un grupo cada vez.</p>
         </div>
       </div>
     </div>
@@ -377,7 +367,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <h3 class="side sub"><em>Decisión 04</em>El formulario enseña las reglas de FUNDAE antes de que el archivo pueda fallar.</h3>
       <div class="main stack" style="--s:var(--space-m)">
         <div class="ctext">
-          <p>Debajo de cada campo está la regla que le aplica FUNDAE: el código del curso admite hasta cinco dígitos, el grupo de acción se busca en el catálogo de la propia FUNDAE, los trabajadores se comprueban contra los CIF de las empresas participantes. Y Descargar sigue desactivado hasta que todos los participantes llevan los datos que exige FUNDAE, y los campos que faltan salen en pantalla.</p>
+          <p>Debajo de cada campo está la regla que le aplica FUNDAE: el código del curso admite hasta cinco dígitos, el grupo de acción se busca en el catálogo de la propia FUNDAE, los trabajadores se comprueban contra los CIF de las empresas participantes.</p>
         </div>
       </div>
     </div>
@@ -390,8 +380,8 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <div class="main stack" style="--s:var(--space-s)">
         <article class="dec stack" style="--s:var(--space-s)">
           <p class="ctext">No todos los cursos son de una sola empresa. Cuando varias sociedades comparten uno, FUNDAE no ve una bonificación: ve una por empresa, cada una recuperando hasta su propio límite, calculado con sus propios participantes.</p>
-          <p class="ctext">Tres cifras obligatorias por empresa es un formulario pequeño, y costó once versiones que se leyera como un solo bloque. La premisa estaba mal desde la primera versión. A tres campos se les seguía poniendo un contenedor alrededor —una cuadrícula, luego una cabecera, luego una caja con marco— y la objeción volvía igual cada vez: el marco pesaba más que lo que había dentro.</p>
-          <p class="ctext">De las once salieron dos reglas. Una cifra que nadie sabe explicar se lee como un error, así que una fila que dice 260 bonificables, 260 recuperados y 80 no recuperables dice por qué ahí mismo; y el número con el que no puedes hacer nada va el último. Las dos estaban resueltas a una pestaña de distancia, detrás de un feature flag en los presupuestos de formación normales, y portar esa estructura, sin su interruptor, acabó con las once versiones.</p>
+          <p class="ctext">Tres cifras obligatorias por empresa costaron once versiones hasta leerse como un solo bloque. Una y otra vez se les ponía un contenedor alrededor, y la objeción volvía igual: el marco pesaba más que lo que había dentro.</p>
+          <p class="ctext">De las once salieron dos reglas. Una cifra que nadie sabe explicar se lee como un error, así que una fila que dice 260 bonificables, 260 recuperados y 80 no recuperables dice por qué ahí mismo; y el número con el que no puedes hacer nada va el último. Las dos estaban resueltas a una pestaña de distancia, detrás de un feature flag en los presupuestos de formación normales. Portar esa estructura, sin su interruptor, acabó con las once versiones.</p>
         </article>
       </div>
     </div>
@@ -439,25 +429,25 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
         <svg class="dgm chain" viewBox="0 0 952 150" role="img" aria-labelledby="chaint" preserveAspectRatio="xMidYMid meet">
           <title id="chaint">La cadena: los esquemas oficiales de FUNDAE, construido en el design system real, ejecutado sobre el producto real con una empresa de prueba, mi agente de QA, cada archivo validado contra los esquemas, trece bugs confirmados abiertos como tickets.</title>
           <text class="k" x="36" y="22">Cómo se construyó y se comprobó</text>
-          <text class="t s" x="36" y="48">Los esquemas</text>
-          <text class="t s" x="36" y="66">oficiales de FUNDAE</text>
-          <text class="t s" x="214" y="48" text-anchor="middle">Construido en el</text>
-          <text class="t s" x="214" y="66" text-anchor="middle">design system real</text>
-          <text class="t s" x="388" y="48" text-anchor="middle">Ejecutado sobre</text>
-          <text class="t s" x="388" y="66" text-anchor="middle">el producto real</text>
-          <text class="t s ta" x="562" y="48" text-anchor="middle">Mi agente de QA</text>
-          <text class="t s ta" x="562" y="66" text-anchor="middle">escribe su propio plan</text>
-          <text class="t s" x="736" y="48" text-anchor="middle">Cada archivo</text>
-          <text class="t s" x="736" y="66" text-anchor="middle">contra los esquemas</text>
-          <text class="t s" x="916" y="48" text-anchor="end">Trece bugs</text>
-          <text class="t s" x="916" y="66" text-anchor="end">confirmados</text>
-          <line class="rail" x1="40" y1="110" x2="912" y2="110"/>
-          <circle class="dot" cx="40" cy="110" r="6"/>
-          <circle class="dot" cx="214" cy="110" r="6"/>
-          <circle class="dot" cx="388" cy="110" r="6"/>
-          <circle class="dot on" cx="562" cy="110" r="7"/>
-          <circle class="dot" cx="736" cy="110" r="6"/>
-          <circle class="dot" cx="912" cy="110" r="6"/>
+          <text class="t s" x="76" y="48" text-anchor="middle">Los esquemas</text>
+          <text class="t s" x="76" y="66" text-anchor="middle">oficiales de FUNDAE</text>
+          <text class="t s" x="236" y="48" text-anchor="middle">Construido en el</text>
+          <text class="t s" x="236" y="66" text-anchor="middle">design system real</text>
+          <text class="t s" x="396" y="48" text-anchor="middle">Ejecutado sobre</text>
+          <text class="t s" x="396" y="66" text-anchor="middle">el producto real</text>
+          <text class="t s ta" x="556" y="48" text-anchor="middle">Mi agente de QA</text>
+          <text class="t s ta" x="556" y="66" text-anchor="middle">escribe su propio plan</text>
+          <text class="t s" x="716" y="48" text-anchor="middle">Cada archivo</text>
+          <text class="t s" x="716" y="66" text-anchor="middle">contra los esquemas</text>
+          <text class="t s" x="876" y="48" text-anchor="middle">Trece bugs</text>
+          <text class="t s" x="876" y="66" text-anchor="middle">confirmados</text>
+          <line class="rail" x1="76" y1="110" x2="876" y2="110"/>
+          <circle class="dot" cx="76" cy="110" r="6"/>
+          <circle class="dot" cx="236" cy="110" r="6"/>
+          <circle class="dot" cx="396" cy="110" r="6"/>
+          <circle class="dot on" cx="556" cy="110" r="7"/>
+          <circle class="dot" cx="716" cy="110" r="6"/>
+          <circle class="dot" cx="876" cy="110" r="6"/>
         </svg>
       </div>
       <figcaption>Cada parada es real. De la cuarta en adelante, las hace mi agente de QA.</figcaption>
@@ -495,7 +485,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
       <h3 class="side sub"><em>La regla que tenía mal</em>Un agente solo encuentra lo que le dejas llamar bug.</h3>
       <div class="main stack" style="--s:var(--space-m)">
         <div class="ctext">
-          <p>La regla que le di primero era demasiado ancha —cualquier cosa que un usuario pudiera leer como una afirmación del producto— y con ella el agente abrió críticos contra un control cuyo propio diálogo dice que solo registra la comunicación en Factorial. <b>La regla estaba mal, no el producto.</b></p>
+          <p>La regla que le di primero era demasiado ancha (cualquier cosa que un usuario pudiera leer como una afirmación del producto), y con ella el agente abrió críticos contra <i>Marcar como comunicado</i>, cuyo propio diálogo dice que solo registra la comunicación en Factorial. <b>La regla estaba mal, no el producto.</b></p>
         </div>
         <p class="ctext">Así que la estreché a las tres cosas que el producto sí puede hacer mal:</p>
         <ul class="blist" aria-label="Las tres cosas que cuentan como bug">
@@ -503,7 +493,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
           <li>Escribe un valor incorrecto en el archivo.</li>
           <li>Afirma algo que no es verdad.</li>
         </ul>
-        <p class="ctext">Todo lo demás —de qué no te avisa, qué podría hacer mejor— se fue a una lista aparte de asuntos de diseño, que me toca juzgar a mí y no al agente. Solo con reescribirla, una categoría entera de hallazgos salió de la lista de bugs.</p>
+        <p class="ctext">Todo lo demás, de qué no te avisa o qué podría hacer mejor, se fue a una lista aparte de asuntos de diseño: me toca juzgarla a mí, no al agente. Solo con reescribirla, una categoría entera de hallazgos salió de la lista de bugs.</p>
       </div>
     </div>
     <figure class="nfig three" aria-label="Lo que confirmó el agente de QA: trece bugs, cuatro de ellos escriben un valor equivocado en el archivo">
@@ -544,14 +534,14 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
           </div>
         </div>
       </div>
-      <figcaption>La comprobación y el ticket que salió de ella. Recreados a partir del registro de QA del agente y del ticket que abrió, sin nombres ni claves de ticket.</figcaption>
+      <figcaption>Recreados a partir del registro de QA del agente y del ticket que abrió, sin nombres ni claves de ticket.</figcaption>
     </figure>
   </section>
   <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-result">
     <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
       <h2 id="h-result" class="side display chap">Resultado</h2>
       <div class="main stack" style="--s:var(--space-m)">
-        <p class="ctext">El equipo de formación retiró la exportación anterior en octubre, y desde entonces ha añadido una calculadora de costes salariales a los costes de finalización.</p>
+        <p class="ctext">En octubre, el equipo de formación retiró la exportación antigua, la que solo hacía el último archivo, y desde entonces ha añadido una calculadora de costes salariales a los costes de finalización.</p>
       </div>
     </div>
     <figure class="nfig three pairs rnfig" aria-label="Antes de este proyecto y once semanas después del lanzamiento, en cifras">
