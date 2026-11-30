@@ -185,7 +185,7 @@ html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .vres li:nth-child(2){an
 .case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp.say > p:first-child{font-size:var(--step-1); line-height:1.3; color:var(--fg); max-inline-size:20ch}
 .case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp.say > p:first-child b{font-weight:600}
 @media (max-width:63.999rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp.say,.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp.say > p:first-child{max-inline-size:none}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .field{inline-size:calc(100vw - 16px); margin-inline:calc(50% - 50vw + 8px); max-inline-size:none; background:var(--plate); padding-block:var(--space-xl); display:grid; justify-items:center}
+.case-page:where(:has(.cs-fundae,.cs-wc)) .field{inline-size:100vw; margin-inline:calc(50% - 50vw); max-inline-size:none; background:var(--plate); padding-block:var(--space-xl); display:grid; justify-items:center}
 @media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .field{grid-column:1 / -1}}
 .case-page:where(:has(.cs-fundae,.cs-wc)) .field-in{inline-size:min(var(--fw,82.875rem), 100% - 3rem); min-inline-size:0; display:grid; row-gap:var(--space-l)}
 .case-page:where(:has(.cs-fundae,.cs-wc)) .fld-k{font-family:var(--mono); font-size:var(--step--1); letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin:0}
@@ -244,7 +244,7 @@ html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .vres li:nth-child(2){an
 @media (max-width:48rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-st{inline-size:100%; aspect-ratio:auto; display:grid}
 .case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-pg,.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-dl{position:relative; inset:auto; inline-size:100%}
 .case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-dl{inline-size:88%; justify-self:end; margin-block-start:-2rem}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .fx-3{inline-size:calc(100vw - 16px); margin-inline:calc(50% - 50vw + 8px); max-inline-size:none; margin-block:var(--space-m); padding-block:var(--space-xl); padding-inline:max(.5625rem, calc(50vw - 8px - 43.75rem)); background:linear-gradient(180deg, var(--plate) 0%, color-mix(in srgb, var(--accent) 9%, var(--plate)) 50%, var(--plate) 100%); gap:var(--space-m); position:relative; z-index:2}
+.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .fx-3{inline-size:100vw; margin-inline:calc(50% - 50vw); max-inline-size:none; margin-block:var(--space-m); padding-block:var(--space-xl); padding-inline:max(.5625rem, calc(50vw - 43.75rem)); background:linear-gradient(180deg, var(--plate) 0%, color-mix(in srgb, var(--accent) 9%, var(--plate)) 50%, var(--plate) 100%); gap:var(--space-m); position:relative; z-index:2}
 @media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .fx-3{grid-column:1 / -1}}
 .case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .fx-3 .fx-g{column-gap:var(--space-s)}
 .case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .fx:not(.fx-3){margin-block:var(--space-xl)}
@@ -307,7 +307,7 @@ html[lang="en"] .case-page:where(:has(.cs-wc)) .ctitle{font-size:min(var(--step-
 html:not(.rm) .case-page:where(:has(.cs-wc)) .fx.fx-o .fx-pg{animation:none}
 html:not(.rm) .case-page:where(:has(.cs-wc)) .fx.fx-o .fx-dl{animation:step-in linear both; animation-timeline:view(); animation-range:entry 20% cover 18%}}}
 .case-page:where(:has(.cs-wc,.cs-tpr)) .room{position:relative; z-index:2; isolation:isolate; padding-block:var(--space-xl)}
-.case-page:where(:has(.cs-wc,.cs-tpr)) .room::after{content:""; position:absolute; z-index:-1; inset-block:0; inset-inline:calc(50% - 50vw + 8px); background:linear-gradient(180deg, var(--plate) 0%, color-mix(in srgb, var(--accent) 9%, var(--plate)) 50%, var(--plate) 100%)}
+.case-page:where(:has(.cs-wc,.cs-tpr)) .room::after{content:""; position:absolute; z-index:-1; inset-block:0; inset-inline:calc(50% - 50vw); background:linear-gradient(180deg, var(--plate) 0%, color-mix(in srgb, var(--accent) 9%, var(--plate)) 50%, var(--plate) 100%)}
 :root[data-theme="light"] .case-page:where(:has(.cs-wc,.cs-tpr)) .room{--muted:#454545}
 .case-page:where(:has(.cs-wc,.cs-tpr)) .csec figure.fig.fig{margin-block:var(--space-m) var(--space-xl)}
 .case-page:where(:has(.cs-wc,.cs-tpr)) .markbox{display:block; position:relative}
@@ -316,9 +316,15 @@ html:not(.rm) .case-page:where(:has(.cs-wc)) .fx.fx-o .fx-dl{animation:step-in l
 .case-page:where(:has(.cs-wc,.cs-tpr)) .fx-s .mark{max-inline-size:calc(100% - var(--ml) + 9px)}
 @media (min-width:40.01rem){html[lang="es"] .case-page:where(:has(.cs-fundae)) h1.display.ctitle{font-size:min(calc(var(--step-8) * .76), calc((100vw - 4rem) / 10.4))}}
 .case-page:where(:has(.cs-fundae)) a.zoom.tap::after{color:var(--muted)}
-.case-page:where(:has(.cs-fundae)) .statement.cstory{font-size:var(--step-1); line-height:1.35; max-inline-size:52ch}
-.case-page:where(:has(.cs-fundae)) .csec > .fx-3{padding-inline:max(.5625rem, calc((100vw - 16px - min(var(--page), 100vw - var(--gutter) * 2)) / 2))}
+.case-page:where(:has(.cs-fundae,.cs-wc)) .statement.cstory{font-size:var(--step-1); line-height:1.35; max-inline-size:52ch}
+.case-page:where(:has(.cs-fundae)) .csec > .fx-3{padding-inline:max(.5625rem, calc((100vw - min(var(--page), 100vw - var(--gutter) * 2)) / 2))}
 @media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .csec > .sidebar > .side.chap{z-index:3}}
 .case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out{grid-template-columns:minmax(0,784px)}
 .case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out > figcaption{max-inline-size:60ch; align-self:start; margin-block-start:var(--space-2xs)}
 .case-page:where(:has(.cs-fundae)) .csec > :last-child,.case-page:where(:has(.cs-fundae)) .csec > .sidebar:last-child > .main > :last-child,.case-page:where(:has(.cs-fundae)) .csec .main:last-child > figure.fig.fig:last-child,.case-page:where(:has(.cs-fundae)) .csec > figure.fig.fig:last-child{margin-block-end:0}
+.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav{display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--space-s)}
+.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav > .label{font-family:var(--mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; line-height:1.4; color:var(--fg); margin:0}
+.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav > span.label::before{content:"·"; content:"·" / ""; margin-inline-end:var(--space-s)}
+@media (max-width:30rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav{justify-content:space-between; column-gap:var(--space-xs)}
+.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav > .label{letter-spacing:.02em}
+.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav > span.label::before{content:none}}
