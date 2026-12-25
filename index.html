@@ -1,113 +1,107 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jon Ander · Product designer · B2B and AI products</title>
-<meta name="description" content="Jon Ander, product designer with 6+ years in B2B software (payments, early-stage startups, HR software at Factorial), focused on AI and agent-driven products, and designing the same way: real-code prototypes with Claude Code, agents that test and review, and the team’s specs and tickets connected through MCP. Portfolio and case studies.">
-<meta name="author" content="Jon Ander">
+<meta name="description" content="Jon Ander, product designer with 6+ years in B2B: payments infrastructure, early-stage startups and SaaS at scale. Now at Factorial, designing HR software with AI in it. Portfolio and case studies.">
 <link rel="canonical" href="https://jonanderdesign.github.io/">
 <link rel="alternate" hreflang="en" href="https://jonanderdesign.github.io/">
 <link rel="alternate" hreflang="es" href="https://jonanderdesign.github.io/es/">
 <link rel="alternate" hreflang="x-default" href="https://jonanderdesign.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Jon Ander">
 <meta property="og:title" content="Jon Ander · Product designer · B2B and AI products">
-<meta property="og:description" content="Jon Ander, product designer with 6+ years in B2B software (payments, early-stage startups, HR software at Factorial), focused on AI and agent-driven products, and designing the same way: real-code prototypes with Claude Code, agents that test and review, and the team’s specs and tickets connected through MCP. Portfolio and case studies.">
+<meta property="og:description" content="Product designer with 6+ years in B2B. Now at Factorial, designing HR software with AI in it.">
 <meta property="og:url" content="https://jonanderdesign.github.io/">
-<meta property="og:image" content="https://jonanderdesign.github.io/img/og-home.webp">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://jonanderdesign.github.io/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#141414">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ctext x='13' y='24' font-family='Arial,sans-serif' font-weight='700' font-size='21' text-anchor='middle' fill='%23eee'%3EJ%3C/text%3E%3Crect x='21' y='19' width='5' height='5' fill='%23ff2bd6'/%3E%3C/svg%3E">
-<script>try{if(sessionStorage.getItem('arriveB')==='1')document.documentElement.dataset.arrived='blocks'}catch(e){}</script>
-<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=202611191223">
-<link rel="stylesheet" href="css/home.css?v=202611292347">
-<link rel="stylesheet" href="css/case.css?v=202611301038">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Jon Ander", "jobTitle": "Product designer", "url": "https://jonanderdesign.github.io/", "sameAs": ["https://www.linkedin.com/in/jon-ander-saenz/"], "address": {"@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES"}, "worksFor": {"@type": "Organization", "name": "Factorial"}, "knowsAbout": ["Product design", "B2B software", "HR software", "AI products", "Agentic workflows", "Prototyping in code", "Design systems"], "@id": "https://jonanderdesign.github.io/#person"}, {"@type": "WebSite", "url": "https://jonanderdesign.github.io/", "name": "Jon Ander · Product designer", "inLanguage": "en", "author": {"@id": "https://jonanderdesign.github.io/#person"}}]}</script>
+<meta name="theme-color" content="#050706">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050706'/%3E%3Ctext x='16' y='24' font-family='Arial,sans-serif' font-weight='700' font-size='22' text-anchor='middle' fill='%23e9efe6'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<script>{ const c = document.documentElement.classList; matchMedia('(forced-colors: active), (max-width: 500px) and (max-height: 330px)').matches || c.add('js'); try { if (localStorage.theme === 'light') c.add('light') } catch {}
+  /* if the script does not arrive or breaks, the page is read as a plain document */
+  const plain = () => c.remove('js', 'live');
+  addEventListener('error', e => { if (e.target.tagName === 'SCRIPT' || (e.filename || '').startsWith(location.origin)) plain(); }, true);
+  setTimeout(() => c.contains('live') || plain(), 8000);
+}</script>
 </head>
-<body id="top">
-<div class="page">
+<body>
+<canvas id="fog" aria-hidden="true"></canvas>
+<div id="stage"></div>
 
 <header class="top">
-  <div class="center bar">
-    <a class="brand strong" href="#">Jon Ander<span class="dot" aria-hidden="true">.</span></a>
-    <div class="tools" id="sitemenu">
-      <nav class="cluster" style="--c:var(--space-s)" aria-label="Main"><a class="nav-home" href="./#top">Home</a><a href="#work" id="nWork"><span class="gl gx" data-text="Work">Work</span></a><a href="about.html" data-nav><span class="gl gx" data-text="About">About</span></a><a href="#contact" id="nContact"><span class="gl gx" data-text="Contact">Contact</span></a></nav>
-      <div class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><span class="sep" aria-hidden="true">/</span><a href="es/" lang="es" hreflang="es" title="Versión en español">ES</a></div>
-      <div class="cluster" style="--c:var(--space-3xs)">
-      <button class="ib" id="themeBtn" type="button"></button>
-      <button class="ib" id="fxBtn" type="button"></button>
-      </div>
-    <button class="menu-btn ib" id="menuBtn" type="button" aria-expanded="false" aria-controls="sitemenu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div>
-  </div>
+  <a href="#top">Jon Ander</a>
+  <nav>
+    <a href="#work" id="to-work">Work</a>
+    <a href="#about" id="to-me">About</a>
+    <a href="https://jonanderdesign.github.io/Jon-Ander-Saenz-Vega-CV.pdf">CV</a>
+    <div class="tools"><button id="theme" aria-label="Light theme" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2"/><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z"/></svg></button><button id="motion" aria-label="Pause the effects" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="pause" d="M6 3v12M12 3v12"/><path class="play" d="M5 2.8 15 9 5 15.2z"/></svg></button></div>
+    <div class="lang"><a href="es/" lang="es" hreflang="es" aria-label="Español">es</a><span aria-label="English">en</span></div>
+  </nav>
 </header>
 
 <main>
-<section class="intro center stack" style="--s:var(--space-m-l)" aria-label="Intro">
-  <h1 class="names" id="names">
-    <span class="line"><span class="gl gx display nw cutx" id="rl" data-text="Product">Product</span></span>
-    <span class="line"><span class="gl gx display nw cutx" id="rl2" data-text="designer">designer</span></span>
-    <span class="line sign"><span class="gl gx nw display" id="nm" data-text="Jon Ander.">Jon Ander.</span></span>
-  </h1>
-  <div class="bottom">
-    <div class="sidebar band" style="--side:var(--photo);--min:65%;--g:var(--space-m-l)"><div class="side"><canvas class="photo" id="pcv" aria-hidden="true"></canvas></div><div class="main stack" style="--s:var(--space-2xs)"><span class="label">What I do</span><p class="statement">6+ years in B2B, from payments infrastructure and early-stage startups to SaaS at scale. Now focused on designing products with AI and agentic&nbsp;experiences.</p></div></div>
-    <a class="cue" href="#work" aria-label="View projects"><span class="cue-t"><b>View projects</b></span><span class="arr" aria-hidden="true"><i>↓</i></span></a>
+<section>
+  <h1 class="sr">Jon Ander, product designer</h1>
+  <p class="intro">6+ years in B2B, from payments infrastructure and <span class="nowrap">early-stage</span> startups to SaaS at scale. Now at Factorial, designing HR software with AI in it.</p>
+  <p class="down" aria-hidden="true">Scroll</p>
+  <a class="next" id="to-first" href="#work" tabindex="-1" aria-hidden="true"></a>
+  <div class="social">
+    <a href="https://www.linkedin.com/in/jon-ander-saenz/" aria-label="LinkedIn"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="4"/><path d="M5.5 8v5M5.5 5v.6M8.5 13V8M8.5 10.2c0-1.3.9-2.2 2.1-2.2s1.9.9 1.9 2.2V13"/></svg></a>
+    <a href="mailto:jasve90@gmail.com" aria-label="Email"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="3" width="16" height="12" rx="2.5"/><path d="M1.5 5 9 10l7.5-5"/></svg></a>
   </div>
 </section>
-<section class="work center stack" id="work" style="--s:var(--space-s)" aria-labelledby="h-work">
-  <div class="work-head"><h2 id="h-work" class="display wk"><span class="gl gx" data-text="Work">Work</span></h2></div>
 
-  <div class="kx kb">
-    <a class="proj kbr" href="work/subsidy-filings/" data-slug="subsidy-filings" aria-labelledby="h-0" aria-describedby="s-0 r-0" style="--tone:#6D125A">
-      <div class="kbhead"><h3 class="display kxt" id="h-0"><span class="gl gx cutx" data-text="Subsidy Filings">Subsidy Filings</span></h3><span class="kxa" aria-hidden="true">→</span></div>
-      <p class="pmeta">2026 · Factorial, HR software · Product designer</p>
-      <p class="pstory lead" id="s-0">Spanish companies lose training money they have already paid if a filing misses its date. I designed the page in Factorial where every filing is made, and <b>set my own AI agent to check each file against the state’s official schemas.</b></p>
-      <p class="kbresult" id="r-0"><b>158 filings marked as sent</b> in the first eleven weeks, by 22 companies on their own</p>
-      <div class="kbmore"><div class="kbclip"><div class="kbinfo">
-        <dl><div><dt>What I did</dt><dd>Prototypes built as running code on the production design system.</dd></div><div><dt>Team</dt><dd>The product manager, the engineering manager and the training team’s engineers</dd></div><div><dt>When</dt><dd>June to August 2026, <b>live on 27&nbsp;August</b></dd></div></dl>
-        <span class="kbview"><b>View project</b> <i aria-hidden="true">→</i></span>
-      </div></div></div>
-      <div class="kbstrip" aria-hidden="true"><picture class="kbshot"><source media="(max-width:46rem)" srcset="img/fundae/cf-coverm4-700.webp 700w, img/fundae/cf-coverm4-1400.webp 1400w" sizes="100vw" width="700" height="280"><img src="img/fundae/cf-hero4-1326.webp" srcset="img/fundae/cf-hero4-1326.webp 1326w, img/fundae/cf-hero4-2652.webp 2652w" sizes="(min-width:64rem) 1326px, 100vw" width="1326" height="506" alt=""></picture><i class="kxscan"></i></div>
-    </a>
-    <a class="proj kbr" href="work/workforce-culture/" data-slug="workforce-culture" aria-labelledby="h-1" aria-describedby="s-1 r-1" style="--tone:#9C1C3E">
-      <div class="kbhead"><h3 class="display kxt" id="h-1"><span class="gl gx cutx" data-text="Workforce Culture">Workforce Culture</span></h3><span class="kxa" aria-hidden="true">→</span></div>
-      <p class="pmeta">2026 · Factorial, HR software · Product designer</p>
-      <p class="pstory lead" id="s-1">Factorial bought a culture survey that ran as a product of its own. I made it part of Factorial, <b>with no answer traceable to the person who gave it, however the results are filtered.</b></p>
-      <p class="kbresult" id="r-1"><b>Sales used the prototype from October</b>, before the product was built; engineering built from it</p>
-      <div class="kbmore"><div class="kbclip"><div class="kbinfo">
-        <dl><div><dt>What I did</dt><dd>A working prototype on Factorial’s own components, where the survey and its results sit in the product, filters that never reveal who answered, and the survey in hiring: what the candidate answers and what the recruiter sees</dd></div><div><dt>Team</dt><dd>Two engineers and me day to day, with my manager, the product design director</dd></div><div><dt>When</dt><dd>September to November 2026, <b>live on 17&nbsp;November</b></dd></div></dl>
-        <span class="kbview"><b>View project</b> <i aria-hidden="true">→</i></span>
-      </div></div></div>
-      <div class="kbstrip" aria-hidden="true"><picture class="kbshot"><source media="(max-width:46rem)" srcset="img/wc/coverm-700.webp?v=carmin 700w, img/wc/coverm-1400.webp?v=carmin 1400w" sizes="100vw" width="700" height="280"><img src="img/wc/hero-1326.webp?v=carmin" srcset="img/wc/hero-1326.webp?v=carmin 1326w, img/wc/hero-2652.webp?v=carmin 2652w" sizes="(min-width:64rem) 1326px, 100vw" width="1326" height="506" alt=""></picture><i class="kxscan"></i></div>
-    </a>
+<section id="work">
+  <h2 class="sr">Work</h2>
+  <a class="project" id="p1" href="work/subsidy-filings/" aria-labelledby="p1-name">
+    <span class="num" aria-hidden="true">01</span>
+    <h3 class="name" id="p1-name">Subsidy Filings</h3>
+    <p class="what">Spanish companies pay into a state training fund, and lose that money if a filing misses its date. I designed the page where Factorial prepares each filing, checks it before HR sends it and tracks what is still to send.</p>
+    <p class="proof">308 filings marked as sent in the first 17&nbsp;weeks, by 34&nbsp;companies</p>
+    <span class="open">View project</span>
+    <picture><source media="(max-width: 1099px)" srcset="img/cf-hero-1196.webp"><img class="shot" src="img/cf-hero-2392.webp" width="2392" height="1192" alt=""></picture>
+  </a>
+  <a class="next" id="to-second" href="#second" tabindex="-1" aria-hidden="true"></a>
+  <a class="project" id="p2" href="work/workforce-culture/" aria-labelledby="p2-name">
+    <span class="num" aria-hidden="true">02</span>
+    <h3 class="name" id="p2-name">Workforce Culture</h3>
+    <p class="what">Factorial bought a culture survey that ran as a product of its own. I made it part of Factorial, with results no one can trace to a person and an AI assistant that explains them.</p>
+    <p class="proof">Live since 17&nbsp;November, and in hiring since 4&nbsp;December; engineering built it from the prototype</p>
+    <span class="open">View project</span>
+    <picture><source media="(max-width: 1099px)" srcset="img/wc-hero-1198.webp"><img class="shot" src="img/wc-hero-2396.webp" width="2396" height="1194" alt=""></picture>
+  </a>
+  <a class="next" id="to-about" href="#about" tabindex="-1" aria-hidden="true"></a>
+</section>
+
+<section class="about" id="about">
+  <h2 class="title">About</h2>
+  <p class="bio">I’m Jon Ander, a product designer. I started in graphic design in 2015 and I’ve designed digital products since 2020, mostly B2B: payments on Android card terminals, a startup that pivoted several times, <span class="nowrap">third-party risk</span>, and now HR software at Factorial.<span class="more"> Outside work you’ll find me on a long road trip on my Harley, or lost in a fantasy world, usually an MMO.</span></p>
+  <div class="jobs">
+    <h3 class="sr">Where I’ve worked</h3>
+    <ol>
+      <li><b>Factorial</b><span>Product designer</span><span>Feb 2026 – now</span></li>
+      <li><b>Riskallay</b><span>Product designer</span><span>May 2024 – Feb 2026</span></li>
+      <li><b>Kokono</b><span>Product designer</span><span>Jan 2022 – Feb 2024</span></li>
+      <li><b>Redsys</b><span>UX/UI designer</span><span>Jan 2020 – Dec 2021</span></li>
+      <li><b>Before</b><span>Graphic and web design, illustration</span><span>2015 – 2019</span></li>
+    </ol>
+  </div>
+  <img class="portrait" src="img/jon-about.webp" width="800" height="1000" alt="Jon Ander">
+  <div class="contact">
+    <h3 class="sr">Contact</h3>
+    <a href="https://www.linkedin.com/in/jon-ander-saenz/">LinkedIn</a>
+    <a href="mailto:jasve90@gmail.com">Email</a>
+    <a href="https://jonanderdesign.github.io/Jon-Ander-Saenz-Vega-CV.pdf">CV</a>
   </div>
 </section>
 </main>
-<footer class="contact center stack" id="contact" style="--s:var(--space-m)">
-  <p class="label strong">Contact</p>
-  <div class="cluster" style="--c:var(--space-xs) var(--space-xl)">
-    <a class="big display t6" href="https://www.linkedin.com/in/jon-ander-saenz/" target="_blank" rel="noopener"><span class="gl gx" data-text="LinkedIn">LinkedIn</span> <span class="arr">↗</span><span class="addr">linkedin.com/in/jon-ander-saenz</span></a>
-    <a class="big display t6" href="mailto:jasve90@gmail.com"><span class="gl gx" data-text="Email">Email</span> <span>↗</span><span class="addr">jasve90@gmail.com</span></a>
-    <a class="big display t6" href="Jon-Ander-Saenz-Vega-CV.pdf" target="_blank" rel="noopener"><span class="gl gx" data-text="CV">CV</span> <span>↗</span><span class="addr">PDF</span></a>
-  </div>
-  <div class="foot label"><span>© 2026 Jon Ander · Product designer</span></div>
-</footer>
-</div>
-<div class="case inv case-page" id="case" role="dialog" aria-modal="true" aria-label="Project" hidden>
-  <main id="cmain"></main>
-</div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="goo" x="-50%" y="-50%" width="200%" height="200%">
-    <feTurbulence id="gt" type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4"/>
-    <feDisplacementMap in="SourceGraphic" scale="90" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-<script src="js/site.js?v=202611281653"></script>
-<script src="js/home.js?v=202611292347"></script>
+<div id="track"></div>
+<script src="js/fog.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

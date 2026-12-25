@@ -1,577 +1,412 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonificaciones FUNDAE · Caso de diseño de producto · Jon Ander</title>
-<meta name="description" content="Caso: las comunicaciones a FUNDAE dentro de Factorial, el software de RR. HH. De los trámites preparados a mano a un flujo en el producto: 158 comunicaciones de 22 empresas en las primeras 11 semanas, sin contar la beta.">
-<meta name="author" content="Jon Ander">
+<meta name="description" content="Caso: las comunicaciones a FUNDAE dentro de Factorial, el software de RR. HH. De los trámites preparados a mano a un flujo en el producto: 308 comunicaciones de 34 empresas en las primeras 17 semanas, sin contar la beta.">
 <link rel="canonical" href="https://jonanderdesign.github.io/es/work/subsidy-filings/">
 <link rel="alternate" hreflang="en" href="https://jonanderdesign.github.io/work/subsidy-filings/">
 <link rel="alternate" hreflang="es" href="https://jonanderdesign.github.io/es/work/subsidy-filings/">
 <link rel="alternate" hreflang="x-default" href="https://jonanderdesign.github.io/work/subsidy-filings/">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Jon Ander">
 <meta property="og:title" content="Bonificaciones FUNDAE · Caso de diseño de producto · Jon Ander">
-<meta property="og:description" content="Caso: las comunicaciones a FUNDAE dentro de Factorial, el software de RR. HH. De los trámites preparados a mano a un flujo en el producto: 158 comunicaciones de 22 empresas en las primeras 11 semanas, sin contar la beta.">
+<meta property="og:description" content="Caso: las comunicaciones a FUNDAE dentro de Factorial, el software de RR. HH. De los trámites preparados a mano a un flujo en el producto: 308 comunicaciones de 34 empresas en las primeras 17 semanas, sin contar la beta.">
 <meta property="og:url" content="https://jonanderdesign.github.io/es/work/subsidy-filings/">
-<meta property="og:image" content="https://jonanderdesign.github.io/img/fundae/hero-1246.webp">
-<meta property="og:locale" content="es_ES">
-<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://jonanderdesign.github.io/img/og-subsidy-filings.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#141414">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ctext x='13' y='24' font-family='Arial,sans-serif' font-weight='700' font-size='21' text-anchor='middle' fill='%23eee'%3EJ%3C/text%3E%3Crect x='21' y='19' width='5' height='5' fill='%23ff2bd6'/%3E%3C/svg%3E">
-<script>try{if(sessionStorage.getItem('arriveB')==='1')document.documentElement.dataset.arrived='blocks'}catch(e){}</script>
-<link rel="preload" href="../../../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../../fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../css/site.css?v=202611191223">
-<link rel="stylesheet" href="../../../css/case.css?v=202611301038">
-<style>
-:root[data-theme="dark"]{--bg:#141414;--plate:#1c1c1c}
-html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
-</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bonificaciones FUNDAE", "description": "Caso: las comunicaciones a FUNDAE dentro de Factorial, el software de RR. HH. De los trámites preparados a mano a un flujo en el producto: 158 comunicaciones de 22 empresas en las primeras 11 semanas, sin contar la beta.", "inLanguage": "es", "url": "https://jonanderdesign.github.io/es/work/subsidy-filings/", "mainEntityOfPage": "https://jonanderdesign.github.io/es/work/subsidy-filings/", "image": "https://jonanderdesign.github.io/img/fundae/hero-1246.webp", "author": {"@type": "Person", "name": "Jon Ander", "jobTitle": "Product designer", "url": "https://jonanderdesign.github.io/", "sameAs": ["https://www.linkedin.com/in/jon-ander-saenz/"], "address": {"@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES"}, "worksFor": {"@type": "Organization", "name": "Factorial"}, "knowsAbout": ["Product design", "B2B software", "HR software", "AI products", "Agentic workflows", "Prototyping in code", "Design systems"]}, "publisher": {"@type": "Person", "name": "Jon Ander", "jobTitle": "Product designer", "url": "https://jonanderdesign.github.io/", "sameAs": ["https://www.linkedin.com/in/jon-ander-saenz/"], "address": {"@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES"}, "worksFor": {"@type": "Organization", "name": "Factorial"}, "knowsAbout": ["Product design", "B2B software", "HR software", "AI products", "Agentic workflows", "Prototyping in code", "Design systems"]}}</script>
+<meta name="theme-color" content="#050706">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050706'/%3E%3Ctext x='16' y='24' font-family='Arial,sans-serif' font-weight='700' font-size='22' text-anchor='middle' fill='%23e9efe6'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="../../../css/base.css">
+<link rel="stylesheet" href="../../../css/case.css">
+<script>{ const c = document.documentElement.classList; c.add('js'); try { if (localStorage.theme === 'light') c.add('light'); if (sessionStorage.landing) c.add('landing'); sessionStorage.removeItem('landing') } catch {} }</script>
 </head>
 <body>
-<div class="page inv case-page">
+<canvas id="fog" aria-hidden="true"></canvas>
+<canvas id="veil" aria-hidden="true"></canvas>
+<svg hidden aria-hidden="true"><symbol id="arrow" viewBox="0 0 34 12"><path d="M0 6h33M27.5.8 33 6l-5.5 5.2"/></symbol></svg>
+
 <header class="top">
-  <div class="center bar">
-    <a class="brand strong" href="../../#top">Jon Ander<span class="dot" aria-hidden="true">.</span></a>
-    <div class="tools" id="sitemenu">
-      <nav class="cluster" style="--c:var(--space-s)" aria-label="Principal"><a class="nav-home" href="../../#top">Inicio</a><a class="nav-work" href="../../#work" data-nav aria-current="true">Trabajo</a><a href="../../about.html" data-nav>Sobre mí</a><a href="#contact">Contacto</a></nav>
-      <div class="lang" role="group" aria-label="Idioma"><a href="../../../work/subsidy-filings/" lang="en" hreflang="en" title="English version">EN</a><span class="sep" aria-hidden="true">/</span><span aria-current="true" lang="es">ES</span></div>
-      <div class="cluster" style="--c:var(--space-3xs)">
-      <button class="ib" id="themeBtn" type="button"></button>
-      <button class="ib" id="fxBtn" type="button"></button>
-      </div>
-    <button class="menu-btn ib" id="menuBtn" type="button" aria-expanded="false" aria-controls="sitemenu" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div>
-  </div>
+  <a href="../../">Jon Ander</a>
+  <nav>
+    <a href="../../#work" aria-current="true">Trabajo</a>
+    <a href="../../#about">Sobre mí</a>
+    <a href="https://jonanderdesign.github.io/Jon-Ander-Saenz-Vega-CV.pdf">CV</a>
+    <div class="tools"><button id="theme" aria-label="Tema claro" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2"/><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z"/></svg></button><button id="motion" aria-label="Pausar los efectos" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="pause" d="M6 3v12M12 3v12"/><path class="play" d="M5 2.8 15 9 5 15.2z"/></svg></button></div>
+    <div class="lang"><span aria-label="Español">es</span><a href="../../../work/subsidy-filings/" lang="en" hreflang="en" aria-label="English">en</a></div>
+  </nav>
 </header>
-<main id="top">
-  <header class="chead cs-fundae center stack" style="--s:var(--space-m)">
-    <div class="chead-nav"><a class="label back" href="../../#work"><i aria-hidden="true">←</i> Todos los trabajos</a><span class="label">Caso · Factorial</span></div>
-    <h1 class="display ctitle"><span class="gl gx" data-text="Bonificaciones FUNDAE." data-land>Bonificaciones FUNDAE<span class="dot" aria-hidden="true">.</span></span></h1>
-    <p class="statement cstory">Las empresas en España recuperan del Estado parte de lo que gastan en formación. <b>Factorial gestionaba la formación, no las comunicaciones.</b> Diseñé la página que las trajo dentro.</p>
-    <figure class="fig hero-art">
-      <a class="zoom heroshot tap" href="../../../img/fundae/cf-hero-2392.webp" data-zoom="../../../img/fundae/cf-hero-1196.webp 1x, ../../../img/fundae/cf-hero-2392.webp 2x" data-w="1196" aria-label="Abrir la pantalla entera a tamaño completo">
-        <picture>
-          <source media="(max-width:46rem)" srcset="../../../img/fundae/cf-coverm4-700.webp 700w, ../../../img/fundae/cf-coverm4-1400.webp 1400w" sizes="100vw" width="700" height="280">
-          <img src="../../../img/fundae/cf-hero4-1326.webp" srcset="../../../img/fundae/cf-hero4-1326.webp 1326w, ../../../img/fundae/cf-hero4-2652.webp 2652w" sizes="(min-width:64rem) 1326px, 100vw" width="1326" height="506" alt="Gestión de FUNDAE, la página tal como salió: la cabecera cuenta inicios comunicados 4 de 4 y finalizaciones 2 de 4, las tres comunicaciones bajan por la izquierda como pasos, y el paso de Finalización lista cuatro grupos de formación, dos comunicados a FUNDAE con su fecha y dos todavía sin comunicar." fetchpriority="high">
-        </picture>
-      </a>
-      <figcaption>La página tal como salió: un curso, cuatro grupos, cada uno con su comunicación. Dos ya enviadas, dos pendientes.</figcaption>
-    </figure>
-    <div class="canvas-foot">
-      <div class="sidebar overview" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-        <p class="side label strong">Resumen</p>
-        <div class="main stack" style="--s:var(--space-s)">
-          <dl class="facts">
-            <div><dt>Rol</dt><dd>Product designer</dd></div>
-            <div><dt>Qué hice</dt><dd>La estructura de la página, prototipos construidos como código que funciona sobre el design system de producción, y un agente de QA propio que comprobó cada archivo generado contra los esquemas oficiales de FUNDAE.</dd></div>
-            <div><dt>Empresa</dt><dd>Factorial, software de RR.&nbsp;HH.</dd></div>
-            <div><dt>Equipo</dt><dd>El product manager, el engineering manager y los ingenieros del equipo de formación</dd></div>
-            <div><dt>Cuándo</dt><dd>De junio a agosto de 2026, <b>en producción el 27&nbsp;de agosto</b></dd></div>
-      <div><dt>Resultado</dt><dd><b>158 comunicaciones marcadas como enviadas</b> en las once primeras semanas, de 22 empresas por su cuenta</dd></div>
-          </dl>
-          <p class="nda">Las pantallas de esta página usan datos inventados.</p>
-        </div>
-      </div>
-    </div>
-  </header>
-  <section class="csec center stack" style="--s:var(--space-xl)" aria-labelledby="h-context">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h2 id="h-context" class="side display chap">El problema</h2>
-      <div class="main stack" style="--s:var(--space-m)">
-        <div class="ctext">
-          <p>Lo gastado en formación se recupera a través de FUNDAE, una fundación estatal. Su crédito es dinero que la empresa ya ha pagado, y el que siga sin reclamar el 31 de diciembre se pierde para ese año. Recuperarlo pasa por tres comunicaciones por curso, cada una un archivo XML que se valida contra los esquemas de la propia FUNDAE. <b>Factorial ya guardaba todos los valores que piden esas comunicaciones, y solo generaba uno de los tres archivos.</b> El resto se volvía a teclear en un formulario de la web de la Administración, o se dejaba a una gestoría que se queda alrededor de la décima parte de lo que recupera la empresa. Los clientes enterprise de Factorial pedían las tres.</p>
-        </div>
-      </div>
-    </div>
-    <div class="field ofield" role="group" aria-label="Antes de este proyecto: 212 empresas tenían FUNDAE configurado en Factorial y ninguna había comunicado nunca desde ahí">
-      <div class="field-in">
-        <figure class="nfig two">
-          <p class="fld-k">Antes de este proyecto</p>
-          <div class="nfig-g">
-            <div class="nfig-c">
-              <b class="fn nfig-n q">212</b>
-              <p class="nfig-t">empresas tenían FUNDAE configurado en Factorial</p>
-            </div>
-            <div class="nfig-c on">
-              <b class="fn nfig-n">0</b>
-              <p class="nfig-t">ninguna había comunicado nunca desde ahí</p>
-            </div>
-          </div>
-        </figure>
-      </div>
-    </div>
-    
-    <figure class="fig full sch-fig" aria-label="Lo que exige cada una de las tres comunicaciones, según los esquemas publicados">
-      <div class="plate dgm-plate sch-plate">
-        <svg class="sch" viewBox="0 0 952 462" role="img" aria-labelledby="scht">
-          <title id="scht">Un curso, tres comunicaciones a FUNDAE. La del curso se envía una sola vez y elige una modalidad de las tres. La de inicio de grupo se repite por cada grupo y lleva esa misma modalidad, ya decidida. La de finalización se repite después de cada grupo y mantiene el mismo cuerpo bajo cualquiera de los tres perfiles de empresa.</title>
-          <text class="s-num" x="0" y="32">01</text>
-          <text class="s-h" x="76" y="22">El curso en sí</text>
-          <text class="s-scope" x="76" y="46">UNA VEZ, POR CURSO</text>
-          <text class="s-body" x="76" y="78">Cinco campos obligatorios, y la única decisión de la que</text>
-          <text class="s-body" x="76" y="102">depende el curso entero: su modalidad, elegida una vez.</text>
-          <line class="s-hair" x1="0" y1="126" x2="952" y2="126"/>
-          <rect class="s-pill-on-b" x="600" y="4" width="352" height="26" rx="13"/>
-          <circle class="s-pill-on-d" cx="618" cy="17" r="3.5"/>
-          <text class="s-pill-on-t" x="634" y="21.5">modalidadPresencial</text>
-          <rect class="s-pill-off-b" x="600" y="38" width="352" height="26" rx="13"/>
-          <circle class="s-pill-off-d" cx="618" cy="51" r="3.5"/>
-          <text class="s-pill-off-t" x="634" y="55.5">modalidadTeleformacion</text>
-          <rect class="s-pill-off-b" x="600" y="72" width="352" height="26" rx="13"/>
-          <circle class="s-pill-off-d" cx="618" cy="85" r="3.5"/>
-          <text class="s-pill-off-t" x="634" y="89.5">modalidadMixta</text>
-          <text class="s-num" x="0" y="220">02</text>
-          <text class="s-h" x="76" y="210">El inicio de cada grupo</text>
-          <text class="s-scope" x="76" y="234">POR GRUPO, ANTES DE QUE EMPIECE</text>
-          <text class="s-body" x="76" y="266">Ocho campos obligatorios, en el orden que fija el esquema.</text>
-          <text class="s-body" x="76" y="290">Se repite por cada grupo que tenga el curso.</text>
-          <line class="s-hair" x1="0" y1="314" x2="952" y2="314"/>
-          <rect class="s-pill-on-b" x="600" y="192" width="352" height="26" rx="13"/>
-          <circle class="s-pill-on-d" cx="618" cy="205" r="3.5"/>
-          <text class="s-pill-on-t" x="634" y="209.5">modalidadPresencial</text>
-          <text class="s-num" x="0" y="368">03</text>
-          <text class="s-h" x="76" y="358">El fin de cada grupo</text>
-          <text class="s-scope" x="76" y="382">POR GRUPO, DESPUÉS DE QUE TERMINE</text>
-          <text class="s-body" x="76" y="414">El mismo cuerpo para todas las empresas. El perfil bajo el que</text>
-          <text class="s-body" x="76" y="438">se comunica cambia qué campos son obligatorios.</text>
-          <rect class="s-chip-b" x="600" y="340" width="352" height="26" rx="4"/>
-          <text class="s-chip-t" x="618" y="357.5">Bonificada</text>
-          <rect class="s-chip-b" x="600" y="374" width="352" height="26" rx="4"/>
-          <text class="s-chip-t" x="618" y="391.5">Grupo de empresas</text>
-          <rect class="s-chip-b" x="600" y="408" width="352" height="26" rx="4"/>
-          <text class="s-chip-t" x="618" y="425.5">Organizadora</text>
-          <text class="s-wirelab" x="76" y="162">LA MODALIDAD BAJA DECIDIDA DESDE ARRIBA</text>
-          <path class="s-wire" d="M 600 17 H 568 V 205 H 592"/>
-          <path class="s-wire-cap" d="M 600 205 l -9 -5 v 10 z"/>
-        </svg>
-    <svg class="sch sch-nar" viewBox="0 0 390 800" role="img" aria-labelledby="schtn">
-      <title id="schtn">Un curso, tres comunicaciones a FUNDAE. La del curso se envía una sola vez y elige una modalidad de las tres. La de inicio de grupo se repite por cada grupo y lleva esa misma modalidad, ya decidida. La de finalización se repite después de cada grupo y mantiene el mismo cuerpo bajo cualquiera de los tres perfiles de empresa.</title>
-      <text class="s-num" x="0" y="30">01</text>
-      <text class="s-h" x="48" y="22">El curso en sí</text>
-      <text class="s-scope" x="48" y="46">UNA VEZ, POR CURSO</text>
-      <text class="s-body" x="48" y="78">Cinco campos obligatorios, y la</text>
-      <text class="s-body" x="48" y="102">única decisión de la que depende el curso</text>
-      <text class="s-body" x="48" y="126">entero: su modalidad, elegida una vez.</text>
-      <rect class="s-pill-on-b" x="48" y="148" width="328" height="26" rx="13"/>
-      <circle class="s-pill-on-d" cx="66" cy="161" r="3.5"/>
-      <text class="s-pill-on-t" x="82" y="165.5">modalidadPresencial</text>
-      <rect class="s-pill-off-b" x="48" y="182" width="328" height="26" rx="13"/>
-      <circle class="s-pill-off-d" cx="66" cy="195" r="3.5"/>
-      <text class="s-pill-off-t" x="82" y="199.5">modalidadTeleformacion</text>
-      <rect class="s-pill-off-b" x="48" y="216" width="328" height="26" rx="13"/>
-      <circle class="s-pill-off-d" cx="66" cy="229" r="3.5"/>
-      <text class="s-pill-off-t" x="82" y="233.5">modalidadMixta</text>
-      <line class="s-hair" x1="0" y1="262" x2="390" y2="262"/>
-      <text class="s-wirelab" x="48" y="296">LA MODALIDAD BAJA</text>
-      <text class="s-wirelab" x="48" y="314">DECIDIDA DESDE ARRIBA</text>
-      <text class="s-num" x="0" y="372">02</text>
-      <text class="s-h" x="48" y="364">El inicio de cada grupo</text>
-      <text class="s-scope" x="48" y="388">POR GRUPO, ANTES DE QUE EMPIECE</text>
-      <text class="s-body" x="48" y="420">Ocho campos obligatorios, en el</text>
-      <text class="s-body" x="48" y="444">orden que fija el esquema. Se repite</text>
-      <text class="s-body" x="48" y="468">por cada grupo que tenga el curso.</text>
-      <rect class="s-pill-on-b" x="48" y="490" width="328" height="26" rx="13"/>
-      <circle class="s-pill-on-d" cx="66" cy="503" r="3.5"/>
-      <text class="s-pill-on-t" x="82" y="507.5">modalidadPresencial</text>
-      <path class="s-wire" d="M 376 161 H 384 V 503 H 376"/>
-      <path class="s-wire-cap" d="M 376 503 l 9 -5 v 10 z"/>
-      <line class="s-hair" x1="0" y1="536" x2="390" y2="536"/>
-      <text class="s-num" x="0" y="582">03</text>
-      <text class="s-h" x="48" y="574">El fin de cada grupo</text>
-      <text class="s-scope" x="48" y="598">POR GRUPO, DESPUÉS DE QUE TERMINE</text>
-      <text class="s-body" x="48" y="630">El mismo cuerpo para todas las empresas.</text>
-      <text class="s-body" x="48" y="654">El perfil bajo el que se comunica cambia</text>
-      <text class="s-body" x="48" y="678">qué campos son obligatorios.</text>
-      <rect class="s-chip-b" x="48" y="700" width="328" height="26" rx="4"/>
-      <text class="s-chip-t" x="66" y="717.5">Bonificada</text>
-      <rect class="s-chip-b" x="48" y="734" width="328" height="26" rx="4"/>
-      <text class="s-chip-t" x="66" y="751.5">Grupo de empresas</text>
-      <rect class="s-chip-b" x="48" y="768" width="328" height="26" rx="4"/>
-      <text class="s-chip-t" x="66" y="785.5">Organizadora</text>
-    </svg>
-      </div>
-      <figcaption>Un curso, tres comunicaciones, cada una contra su propio esquema. Las dos últimas se repiten por cada grupo, con meses de diferencia: un curso con cuatro grupos son nueve comunicaciones.</figcaption>
-    </figure>
-    <div class="ccol stack" style="--s:var(--space-m)">
-      <div class="ctext">
-        <p><b>Cada una de las nueve se puede perder de dos maneras.</b></p><ul class="blist"><li><b>Por plazo.</b> Un grupo hay que comunicarlo como tarde dos días antes de que empiece, o para FUNDAE esa formación no se ha dado. Su fin tiene su propio plazo; cuando se cierra, las cifras quedan fijadas.</li><li><b>Por forma.</b> Las tres no son el mismo formulario enviado tres veces. Una modalidad que deja de coincidir, un campo fuera de orden o equivocarse de esquema hacen que FUNDAE rechace el archivo, y nadie se entera hasta que vuelve.</li></ul><p>Nada en Factorial registraba qué comunicaciones habían salido, ni llevaba la cuenta atrás de ninguna.</p>
-      </div>
-    </div>
-  </section>
-  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-cost">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h2 id="h-cost" class="side display chap">Hasta dónde llega el producto</h2>
-      <div class="main stack" style="--s:var(--space-s)">
-        <p class="display say">Factorial no puede enviar una comunicación. <span>Y es lo único que sabe cuándo toca hacerla.</span></p>
-        <div class="ctext">
-          <p>FUNDAE no es un proveedor: no hay integración que construir. Una persona lleva el archivo a su web, y allí se acepta o se rechaza. Así que el diseño deja de intentar llegar hasta FUNDAE y se queda con las dos cosas que una persona no puede sostener a la vez: cada comunicación, a tiempo, y cada comunicación, bien.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full dgm-fig" aria-label="El archivo se genera dentro de Factorial; se comunica fuera, y solo la persona que lo hizo puede decirle a Factorial que está hecho">
-      <div class="plate dgm-plate" role="group" tabindex="0" aria-label="Diagrama, se desplaza en horizontal en pantallas estrechas">
-        <svg class="dgm" viewBox="0 0 952 812" role="img" aria-labelledby="dgm1t" preserveAspectRatio="xMidYMid meet">
-          <title id="dgm1t">El flujo sale de Factorial y vuelve. Dentro de Factorial: los datos ya están guardados, se construye el archivo, valida contra el esquema, el archivo existe. Fuera: una persona lo sube al portal y FUNDAE lo acepta. Después esa persona vuelve y registra la fecha en Factorial.</title>
-          <defs>
-            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker>
-            <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="afill" d="M0 0 L10 5 L0 10 z"/></marker>
-          </defs>
-          <line class="div" x1="472" y1="40" x2="472" y2="700"/>
-          <text class="k" x="36" y="26">Dentro de Factorial</text>
-          <text class="k" x="508" y="26">En el portal de FUNDAE</text>
-          <rect class="n" x="36" y="64" width="400" height="62" rx="8"/>
-          <text class="t" x="60" y="101">Todo lo que pide la comunicación está guardado</text>
-          <rect class="n" x="36" y="158" width="400" height="62" rx="8"/>
-          <text class="t" x="60" y="195">Factorial construye el archivo</text>
-          <rect class="n" x="36" y="252" width="400" height="62" rx="8"/>
-          <text class="t" x="60" y="289">Valida contra el esquema de FUNDAE</text>
-          <rect class="n on" x="36" y="346" width="400" height="62" rx="8"/>
-          <text class="t ta" x="60" y="383">El archivo existe</text>
-          <line class="c" x1="100" y1="126" x2="100" y2="152" marker-end="url(#ar)"/>
-          <line class="c" x1="100" y1="220" x2="100" y2="246" marker-end="url(#ar)"/>
-          <line class="c" x1="100" y1="314" x2="100" y2="340" marker-end="url(#ar)"/>
-          <path class="x" d="M436 377 C 474 377, 470 471, 502 471" marker-end="url(#aa)"/>
-          <rect class="mask" x="356" y="404" width="232" height="22" rx="4"/>
-          <text class="k ka" x="472" y="420" text-anchor="middle">el archivo sale del producto</text>
-          <rect class="n" x="508" y="440" width="408" height="62" rx="8"/>
-          <text class="t" x="532" y="477">Una persona lo sube al portal</text>
-          <rect class="n" x="508" y="534" width="408" height="62" rx="8"/>
-          <text class="t" x="532" y="571">FUNDAE acepta la comunicación</text>
-          <line class="c" x1="572" y1="502" x2="572" y2="528" marker-end="url(#ar)"/>
-          <path class="x" d="M508 565 C 470 565, 474 659, 442 659" marker-end="url(#aa)"/>
-          <rect class="mask" x="346" y="592" width="252" height="22" rx="4"/>
-          <text class="k ka" x="472" y="608" text-anchor="middle">solo esa persona sabe que salió</text>
-          <rect class="n on" x="36" y="628" width="400" height="62" rx="8"/>
-          <text class="t ta" x="60" y="665">Esa persona registra aquí la fecha</text>
-          <rect class="box" x="36" y="724" width="880" height="66" rx="8"/>
-          <text class="t big" x="60" y="764">El producto puede demostrar que el archivo está bien. No puede demostrar que se haya enviado.</text>
-        </svg>
-      </div>
-      <figcaption>Cuatro pasos que el producto puede dar solo, dos que no puede dar de ninguna manera, y uno del que solo se entera si se lo cuentan.</figcaption>
-    </figure>
-  </section>
-  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-clock">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <div class="side stack" style="--s:var(--space-m)">
-        <h2 id="h-clock" class="display chap">Cada comunicación, a tiempo</h2>
-        <h3 class="sub"><em>Decisión 01</em>Una página propia, no una pestaña.</h3>
-      </div>
-      <div class="main stack" style="--s:var(--space-m)">
-        <div class="ctext">
-          <p>La página del curso ya tenía sus pestañas, y los tres primeros intentos hacían de FUNDAE una más. Salieron como un único prototipo con un conmutador en la URL, para que el product manager y una persona de diseño de otro equipo pudieran comparar los tres con los mismos datos.</p>
-          <p>Ninguno fallaba por su maqueta; fallaban por el sitio. Una comunicación que se repite por cada grupo, con meses de diferencia, llega bajo las pestañas del curso como una segunda navegación dentro de la primera, y deja de leerse como una secuencia. Así que FUNDAE pasó a ser una página propia, sobre el layout que el producto estaba diseñando entonces para otro módulo, Políticas: la barra global se pliega, el curso se queda detrás y la página es de la comunicación. Su entrada está en la cabecera del curso, al lado de volver a borrador, porque más adentro pasaba desapercibida.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx fx-3" aria-label="Tres intentos de meter FUNDAE bajo las pestañas del curso, cada uno entero">
-      <p class="fx-k">Tres intentos, un prototipo</p>
-      <div class="fx-g">
-        <figure class="fx-i">
-          <p class="fx-ik">A · Pasos en horizontal</p>
-          <div class="fx-s"><a class="zoom tap" href="../../../img/fundae/tvx-a-1575.webp" data-zoom="../../../img/fundae/tvx-a-788.webp 1x, ../../../img/fundae/tvx-a-1575.webp 2x" data-w="788" aria-label="Abrir el intento A a tamaño completo"><img src="../../../img/fundae/tvx-a-788.webp" srcset="../../../img/fundae/tvx-a-788.webp 952w, ../../../img/fundae/tvx-a-1575.webp 1904w" sizes="(min-width:64rem) 420px, calc(100vw - 4rem)" width="788" height="575" alt="Intento A: la página del curso con sus pestañas y, debajo, un selector de grupo y las tres comunicaciones puestas como una barra de pasos a lo ancho." loading="lazy"></a></div>
-          <figcaption>Los pasos en una barra arriba. Bajo una página que ya abre con una fila de pestañas, el dos y el tres pasaban desapercibidos.</figcaption>
-        </figure>
-        <figure class="fx-i on">
-          <p class="fx-ik">B · Pasos en vertical</p>
-          <div class="fx-s"><a class="zoom tap" href="../../../img/fundae/tvx-b-1575.webp" data-zoom="../../../img/fundae/tvx-b-788.webp 1x, ../../../img/fundae/tvx-b-1575.webp 2x" data-w="788" aria-label="Abrir el intento B a tamaño completo"><img src="../../../img/fundae/tvx-b-788.webp" srcset="../../../img/fundae/tvx-b-788.webp 952w, ../../../img/fundae/tvx-b-1575.webp 1904w" sizes="(min-width:64rem) 420px, calc(100vw - 4rem)" width="788" height="575" alt="Intento B: la misma página del curso con las tres comunicaciones convertidas en un raíl vertical a la izquierda y la seleccionada ocupando el panel de al lado." loading="lazy"></a></div>
-          <figcaption>Un raíl a la izquierda. La única pieza que se volvió a pedir cuando cambió el marco, y la que salió a producción.</figcaption>
-        </figure>
-        <figure class="fx-i">
-          <p class="fx-ik">C · Fila compacta</p>
-          <div class="fx-s"><a class="zoom tap" href="../../../img/fundae/tvx-c-1575.webp" data-zoom="../../../img/fundae/tvx-c-788.webp 1x, ../../../img/fundae/tvx-c-1575.webp 2x" data-w="788" aria-label="Abrir el intento C a tamaño completo"><img src="../../../img/fundae/tvx-c-788.webp" srcset="../../../img/fundae/tvx-c-788.webp 952w, ../../../img/fundae/tvx-c-1575.webp 1904w" sizes="(min-width:64rem) 420px, calc(100vw - 4rem)" width="788" height="575" alt="Intento C: la misma página del curso con las tres comunicaciones comprimidas en una sola fila fina bajo las pestañas y el formulario del grupo ocupando el resto." loading="lazy"></a></div>
-          <figcaption>Una fila fina bajo las pestañas. Una persona de diseño de otro equipo la leyó como navegación, no como pasos.</figcaption>
-        </figure>
-      </div>
-    </figure>
-    <figure class="fig full fx fx-1">
-      <div class="fx-s" style="--w:1196"><a class="zoom tap" href="../../../img/fundae/cf-shell-page-2392.webp" data-zoom="../../../img/fundae/cf-shell-page-1196.webp 1x, ../../../img/fundae/cf-shell-page-2392.webp 2x" data-w="1196"><picture><source media="(max-width:48rem)" srcset="../../../img/fundae/cf-shell-page-nar-816.webp 816w, ../../../img/fundae/cf-shell-page-nar-1632.webp 1632w" sizes="calc(100vw - 4rem)"><img src="../../../img/fundae/cf-shell-page-1196.webp" srcset="../../../img/fundae/cf-shell-page-1196.webp 1196w, ../../../img/fundae/cf-shell-page-2392.webp 2392w" sizes="(min-width:64rem) 1326px, calc(100vw - 4rem)" width="1196" height="374" alt="El mismo curso sin fila de pestañas: la miga de pan termina en Gestión de FUNDAE, la cabecera cuenta inicios 4 de 4 y finalizaciones 2 de 4, y las tres comunicaciones bajan por la izquierda como pasos." loading="lazy"></picture></a></div>
-      <figcaption>Tal como salió: antes de abrir un grupo, la página ya ha contado lo que queda por comunicar.</figcaption>
-    </figure>
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub"><em>Decisión 02</em>Todos los grupos en una lista, y delante el tiempo que le queda a cada uno.</h3>
-      <div class="main stack" style="--s:var(--space-m)">
-        <div class="ctext">
-          <p><b>El orden de dentro se invirtió.</b> Los tres intentos pedían primero el grupo y después el paso. Pero el curso se comunica una vez y las otras dos comunicaciones se repiten por cada grupo, así que pedir primero el grupo entierra la pregunta con la que llega la persona: a qué grupos se les está acabando el tiempo. La página pide primero el paso y lista debajo todos los grupos como filas, con el tiempo que le queda a cada uno por delante.</p>
-          <p>Filas, porque aguantan muchos grupos y unas tarjetas apiladas no. Abrir uno lleva un nivel más abajo, porque se trabaja dentro de un grupo cada vez.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full dgm-fig" aria-label="El orden de la página, invertido: primero el paso y después cada grupo del curso como una fila">
-      <div class="plate dgm-plate" role="group" tabindex="0" aria-label="Diagrama, se desplaza en horizontal en pantallas estrechas">
-        <svg class="dgm" viewBox="0 0 952 268" role="img" aria-labelledby="invt" preserveAspectRatio="xMidYMid meet">
-          <title id="invt">Primero el grupo, descartado: eliges un grupo y dentro ves las tres comunicaciones, así que la del curso aparece en todos los grupos y nada te dice qué grupos siguen pendientes. Primero el paso, publicado: eliges una de las tres comunicaciones y debajo se listan como filas todos los grupos del curso, y lo primero de cada fila es el tiempo que le queda.</title>
-          <defs><marker id="arrInv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="afill" d="M0 0 L10 5 L0 10 z"/></marker></defs>
-          <text class="k" x="36" y="22">Primero el grupo · descartado</text>
-          <text class="t s off" x="36" y="69">Grupo 1</text>
-          <rect class="box" x="120" y="47" width="96" height="30" rx="6"/><text class="t s off" x="168" y="67" text-anchor="middle">Curso</text>
-          <rect class="box" x="228" y="47" width="96" height="30" rx="6"/><text class="t s off" x="276" y="67" text-anchor="middle">Inicio</text>
-          <rect class="box" x="336" y="47" width="96" height="30" rx="6"/><text class="t s off" x="384" y="67" text-anchor="middle">Fin</text>
-          <text class="t s off" x="36" y="123">Grupo 2</text>
-          <rect class="box" x="120" y="101" width="96" height="30" rx="6"/><text class="t s off" x="168" y="121" text-anchor="middle">Curso</text>
-          <rect class="box" x="228" y="101" width="96" height="30" rx="6"/><text class="t s off" x="276" y="121" text-anchor="middle">Inicio</text>
-          <rect class="box" x="336" y="101" width="96" height="30" rx="6"/><text class="t s off" x="384" y="121" text-anchor="middle">Fin</text>
-          <text class="t s off" x="36" y="177">Grupo 3</text>
-          <rect class="box" x="120" y="155" width="96" height="30" rx="6"/><text class="t s off" x="168" y="175" text-anchor="middle">Curso</text>
-          <rect class="box" x="228" y="155" width="96" height="30" rx="6"/><text class="t s off" x="276" y="175" text-anchor="middle">Inicio</text>
-          <rect class="box" x="336" y="155" width="96" height="30" rx="6"/><text class="t s off" x="384" y="175" text-anchor="middle">Fin</text>
-          <text class="t s off" x="36" y="226">El curso se comunica una vez y aun así aparece</text>
-          <text class="t s off" x="36" y="246">en todos los grupos, y nada dice quién va tarde.</text>
-          <line class="div" x1="466" y1="10" x2="466" y2="258"/>
-          <text class="k ka" x="500" y="22">Primero el paso · publicado</text>
-          <rect class="n" x="500" y="42" width="130" height="36" rx="6"/><text class="t s" x="565" y="65" text-anchor="middle">Curso</text>
-          <rect class="n on" x="643" y="42" width="130" height="36" rx="6"/><text class="t s ta" x="708" y="65" text-anchor="middle">Inicio</text>
-          <rect class="n" x="786" y="42" width="130" height="36" rx="6"/><text class="t s" x="851" y="65" text-anchor="middle">Fin</text>
-          <line class="st" x1="708" y1="86" x2="708" y2="104" marker-end="url(#arrInv)"/>
-          <text class="t s" x="500" y="134">Grupo 1</text><text class="t s ta" x="916" y="134" text-anchor="end">Quedan 2 días</text>
-          <line class="div" x1="500" y1="146" x2="916" y2="146"/>
-          <text class="t s" x="500" y="172">Grupo 2</text><text class="t s" x="916" y="172" text-anchor="end">Quedan 9 días</text>
-          <line class="div" x1="500" y1="184" x2="916" y2="184"/>
-          <text class="t s" x="500" y="210">Grupo 3</text><text class="t s off" x="916" y="210" text-anchor="end">Comunicado</text>
-          <line class="div" x1="500" y1="222" x2="916" y2="222"/>
-          <text class="t s" x="500" y="246">Un paso, todos los grupos del curso, el plazo por delante.</text>
-        </svg>
-      </div>
-      <figcaption>Primero el grupo, como lo tenían los tres intentos. Primero el paso, como salió.</figcaption>
-    </figure>
-    <figure class="fig full fx fx-1">
-      <div class="fx-s" style="--w:1440"><a class="zoom tap" href="../../../img/fundae/proto-fin-2880.webp" data-zoom="../../../img/fundae/proto-fin-1440.webp 1x, ../../../img/fundae/proto-fin-2880.webp 2x" data-w="1440"><img src="../../../img/fundae/proto-fin-1440.webp" srcset="../../../img/fundae/proto-fin-1440.webp 1440w, ../../../img/fundae/proto-fin-2880.webp 2880w" sizes="(min-width:64rem) 1032px, calc(100vw - 2rem)" width="1440" height="430" alt="El prototipo de la página de gestión de FUNDAE, en el paso de Finalización: dos grupos del curso, cada fila con su cuenta atrás, quedan 51 y 41 días, y su estado, todavía sin comunicar." loading="lazy"></a></div>
-      <figcaption>En el prototipo: cada grupo con su propia cuenta atrás y su propio estado.</figcaption>
-    </figure>
-  </section>
-  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-corr">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <div class="side stack" style="--s:var(--space-m)">
-        <h2 id="h-corr" class="display chap">Cada comunicación, bien</h2>
-        <h3 class="sub"><em>Decisión 03</em>Solo una persona puede marcarla como comunicada.</h3>
-      </div>
-      <div class="main stack" style="--s:var(--space-m)">
-        <article class="dec stack" style="--s:var(--space-s)">
-          <p class="ctext">El producto genera el archivo y sigue el proceso; RR.&nbsp;HH. confirma la comunicación con <i>Marcar como comunicado</i> una vez que se ha presentado de verdad. El coste es que el estado es tan fiable como el registro que lleve RR.&nbsp;HH., y la interfaz lo dice.</p>
-        </article>
-      </div>
-    </div>
-    <figure class="fig full fx fx-m" style="--pw:879;--ph:270;--dw:470;--dh:253">
-      <div class="fx-st">
-        <div class="fx-s fx-pg"><a class="zoom tap" href="../../../img/fundae/cf-blocked-1758.webp" data-zoom="../../../img/fundae/cf-blocked-879.webp 1x, ../../../img/fundae/cf-blocked-1758.webp 2x" data-w="879"><img src="../../../img/fundae/cf-blocked-879.webp" srcset="../../../img/fundae/cf-blocked-879.webp 879w, ../../../img/fundae/cf-blocked-1758.webp 1758w" sizes="(min-width:64rem) 1032px, calc(100vw - 2rem)" width="879" height="270" alt="La página de un grupo, Edición - abril 2026, sin comunicar: Descargar está desactivado y un aviso dice que el grupo no se puede comunicar todavía porque hay participantes con datos incompletos." loading="lazy"></a></div>
-        <div class="fx-s fx-dl"><a class="zoom tap" href="../../../img/fundae/cf-dialog-940.webp" data-zoom="../../../img/fundae/cf-dialog-470.webp 1x, ../../../img/fundae/cf-dialog-940.webp 2x" data-w="470" aria-label="Abrir el diálogo a tamaño completo">
-              <img src="../../../img/fundae/cf-dialog-470.webp" srcset="../../../img/fundae/cf-dialog-470.webp 470w, ../../../img/fundae/cf-dialog-940.webp 940w" sizes="(min-width:64rem) 470px, 100vw" width="470" height="253" alt="El diálogo de Marcar como comunicado: Edición - abril 2026 se marcará como comunicada a FUNDAE. Esto solo lo registra en Factorial. Debajo, un campo Fecha de comunicación con 24 nov 2026, y los botones Cancelar y Marcar como comunicado." loading="lazy">
-            </a></div>
-      </div>
-      <figcaption>Lo dice el propio diálogo: registra la comunicación y no envía nada. Detrás, Descargar sigue desactivado hasta que todos los participantes están completos.</figcaption>
-    </figure>
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub"><em>Decisión 04</em>El formulario enseña las reglas de FUNDAE antes de que el archivo pueda fallar.</h3>
-      <div class="main stack" style="--s:var(--space-m)">
-        <div class="ctext">
-          <p>Debajo de cada campo está la regla que le aplica FUNDAE: el código del curso admite hasta cinco dígitos, el grupo de acción se busca en el catálogo de la propia FUNDAE, los trabajadores se comprueban contra los CIF de las empresas participantes.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx fx-1">
-      <div class="fx-s" style="--w:750"><a class="zoom tap" href="../../../img/fundae/cf-action-top-2392.webp" data-zoom="../../../img/fundae/cf-action-top-1196.webp 1x, ../../../img/fundae/cf-action-top-2392.webp 2x" data-w="1196" aria-label="Abrir el formulario entero"><img src="../../../img/fundae/cf-action-id-750.webp" srcset="../../../img/fundae/cf-action-id-750.webp 750w, ../../../img/fundae/cf-action-id-1500.webp 1500w" sizes="(min-width:64rem) 648px, calc(100vw - 2rem)" width="750" height="482" alt="El bloque de Identificación de la comunicación del curso: bajo Código FUNDAE, «Hasta 5 dígitos»; bajo Grupo de acción, «Obligatorio. Busca en el catálogo de FUNDAE por código o palabras clave»." loading="lazy"></a></div>
-      <figcaption>Bajo cada campo, la regla con la que FUNDAE lo va a comprobar.</figcaption>
-    </figure>
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub"><em>Decisión 05</em>Los costes repartidos por sociedad, sin opción a saltárselo.</h3>
-      <div class="main stack" style="--s:var(--space-s)">
-        <article class="dec stack" style="--s:var(--space-s)">
-          <p class="ctext">No todos los cursos son de una sola empresa. Cuando varias sociedades comparten uno, FUNDAE no ve una bonificación: ve una por empresa, cada una recuperando hasta su propio límite, calculado con sus propios participantes.</p>
-          <p class="ctext">Tres cifras obligatorias por empresa costaron once versiones hasta leerse como un solo bloque. Una y otra vez se les ponía un contenedor alrededor, y la objeción volvía igual: el marco pesaba más que lo que había dentro.</p>
-          <p class="ctext">De las once salieron dos reglas. Una cifra que nadie sabe explicar se lee como un error, así que una fila que dice 260 bonificables, 260 recuperados y 80 no recuperables dice por qué ahí mismo; y el número con el que no puedes hacer nada va el último. Las dos estaban resueltas a una pestaña de distancia, detrás de un feature flag en los presupuestos de formación normales. Portar esa estructura, sin su interruptor, acabó con las once versiones.</p>
-        </article>
-      </div>
-    </div>
-    <figure class="fig full fx fx-3" aria-label="Tres de las once versiones del bloque de costes, y lo que salió">
-      <p class="fx-k">Tres de las once. Ninguna es la que salió</p>
-      <div class="fx-g">
-        <figure class="fx-i">
-          <p class="fx-ik">06 · Una cuadrícula</p>
-          <div class="fx-s"><a class="zoom tap" href="../../../img/fundae/pass-06-1904.webp" data-zoom="../../../img/fundae/pass-06-952.webp 1x, ../../../img/fundae/pass-06-1904.webp 2x" data-w="952" aria-label="Abrir la versión 06 a tamaño completo"><img src="../../../img/fundae/pass-06-952.webp" srcset="../../../img/fundae/pass-06-952.webp 952w, ../../../img/fundae/pass-06-1904.webp 1904w" sizes="(min-width:64rem) 933px, calc(100vw - 4rem)" width="952" height="348" alt="Una cuadrícula de campos: una fila por empresa, los tipos de coste escritos una sola vez arriba." loading="lazy"></a></div>
-          <figcaption>Las empresas en el lateral, los tipos de coste arriba, un campo por celda. Un Excel metido en la página, y lo parecía.</figcaption>
-        </figure>
-        <figure class="fx-i">
-          <p class="fx-ik">08 · Tarjetas en una caja</p>
-          <div class="fx-s"><a class="zoom tap" href="../../../img/fundae/pass-08-1904.webp" data-zoom="../../../img/fundae/pass-08-952.webp 1x, ../../../img/fundae/pass-08-1904.webp 2x" data-w="952" aria-label="Abrir la versión 08 a tamaño completo"><img src="../../../img/fundae/pass-08-952.webp" srcset="../../../img/fundae/pass-08-952.webp 952w, ../../../img/fundae/pass-08-1904.webp 1904w" sizes="(min-width:64rem) 933px, calc(100vw - 4rem)" width="952" height="436" alt="Los tres totales como tarjetas con descripción dentro de una caja contenedora, con las empresas plegadas debajo." loading="lazy"></a></div>
-          <figcaption>Los totales como tarjetas con marco. Bloques grandes arriba; las cifras que de verdad se piden, todavía por rellenar debajo.</figcaption>
-        </figure>
-        <figure class="fx-i">
-          <p class="fx-ik">10 · Filas, un primer sí</p>
-          <div class="fx-s"><a class="zoom tap" href="../../../img/fundae/pass-10-1904.webp" data-zoom="../../../img/fundae/pass-10-952.webp 1x, ../../../img/fundae/pass-10-1904.webp 2x" data-w="952" aria-label="Abrir la versión 10 a tamaño completo"><img src="../../../img/fundae/pass-10-952.webp" srcset="../../../img/fundae/pass-10-952.webp 952w, ../../../img/fundae/pass-10-1904.webp 1904w" sizes="(min-width:64rem) 933px, calc(100vw - 4rem)" width="952" height="411" alt="Versión 10: tres totales arriba, una fila por empresa, y la fila abierta sosteniendo sus tres campos en su sitio." loading="lazy"></a></div>
-          <figcaption>Tres totales arriba, una fila por empresa. Aprobada con una condición: enséñame cómo escala.</figcaption>
-        </figure>
-      </div>
-      <figure class="fx-i fx-out on">
-        <p class="fx-ik">Lo que salió: la estructura de los presupuestos de formación, portada</p>
-        <div class="fx-s" style="--w:909"><a class="zoom tap" href="../../../img/fundae/cf-costs-all-1818.webp" data-zoom="../../../img/fundae/cf-costs-all-909.webp 1x, ../../../img/fundae/cf-costs-all-1818.webp 2x" data-w="909" aria-label="Abrir el bloque de costes de FUNDAE a tamaño completo"><img src="../../../img/fundae/cf-costs-all-909.webp" srcset="../../../img/fundae/cf-costs-all-909.webp 909w, ../../../img/fundae/cf-costs-all-1818.webp 1818w" sizes="(min-width:64rem) 785px, calc(100vw - 2.25rem)" width="909" height="588" alt="Las dos empresas del grupo, cada una con sus tres campos de coste obligatorios —directo, indirecto y salarial—, y cada campo con el rango que admite FUNDAE." loading="lazy"></a></div>
-        <figcaption>Cada empresa con sus tres costes obligatorios, y sin interruptor que lo apague. Los tres totales no sobrevivieron.</figcaption>
-      </figure>
-    </figure>
-  </section>
-  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-ai">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <div class="side stack" style="--s:var(--space-m)">
-        <h2 id="h-ai" class="display chap">Trabajar con&nbsp;IA</h2>
-        <h3 class="sub">El agente hace las comprobaciones. Qué cuenta como bug lo decido yo.</h3>
-      </div>
-      <div class="main stack" style="--s:var(--space-m)">
-        <div class="ctext">
-          <p>Puse un agente mío a probar la funcionalidad entera, con una instrucción: comprobar cada archivo que genera contra los esquemas oficiales de FUNDAE, no contra la exportación anterior ni contra una demo. Escribió primero su plan de pruebas, trabajó sobre el producto real con una empresa de prueba, y lo que confirmó lo abrió como tickets en el formato del propio equipo.</p>
-          <p>Los prototipos salieron del mismo montaje. Los tres intentos de más arriba son builds que funcionan sobre el design system de producción, así que lo que recibió ingeniería fue la pantalla misma y no una foto de ella.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full chain-fig" aria-label="Cómo se construyó y se comprobó el trabajo, de los esquemas oficiales de FUNDAE a los tickets">
-      <div class="plate chain-plate" role="group" tabindex="0" aria-label="Diagrama, se desplaza en horizontal en pantallas estrechas">
-        <svg class="dgm chain" viewBox="0 0 952 150" role="img" aria-labelledby="chaint" preserveAspectRatio="xMidYMid meet">
-          <title id="chaint">La cadena: los esquemas oficiales de FUNDAE, construido en el design system real, ejecutado sobre el producto real con una empresa de prueba, mi agente de QA, cada archivo validado contra los esquemas, trece bugs confirmados abiertos como tickets.</title>
-          <text class="k" x="36" y="22">Cómo se construyó y se comprobó</text>
-          <text class="t s" x="76" y="48" text-anchor="middle">Los esquemas</text>
-          <text class="t s" x="76" y="66" text-anchor="middle">oficiales de FUNDAE</text>
-          <text class="t s" x="236" y="48" text-anchor="middle">Construido en el</text>
-          <text class="t s" x="236" y="66" text-anchor="middle">design system real</text>
-          <text class="t s" x="396" y="48" text-anchor="middle">Ejecutado sobre</text>
-          <text class="t s" x="396" y="66" text-anchor="middle">el producto real</text>
-          <text class="t s ta" x="556" y="48" text-anchor="middle">Mi agente de QA</text>
-          <text class="t s ta" x="556" y="66" text-anchor="middle">escribe su propio plan</text>
-          <text class="t s" x="716" y="48" text-anchor="middle">Cada archivo</text>
-          <text class="t s" x="716" y="66" text-anchor="middle">contra los esquemas</text>
-          <text class="t s" x="876" y="48" text-anchor="middle">Trece bugs</text>
-          <text class="t s" x="876" y="66" text-anchor="middle">confirmados</text>
-          <line class="rail" x1="76" y1="110" x2="876" y2="110"/>
-          <circle class="dot" cx="76" cy="110" r="6"/>
-          <circle class="dot" cx="236" cy="110" r="6"/>
-          <circle class="dot" cx="396" cy="110" r="6"/>
-          <circle class="dot on" cx="556" cy="110" r="7"/>
-          <circle class="dot" cx="716" cy="110" r="6"/>
-          <circle class="dot" cx="876" cy="110" r="6"/>
-        </svg>
-      </div>
-      <figcaption>Cada parada es real. De la cuarta en adelante, las hace mi agente de QA.</figcaption>
-    </figure>
-    <figure class="fig full plan-fig" aria-label="El plan de pruebas que el agente escribió antes de tocar el producto">
-      <div class="plate">
-        <div class="planp">
-          <p class="pk">Plan de pruebas <span>13 apartados</span></p>
-          <ol class="plan-sec">
-            <li>Modelo de cobertura</li>
-            <li>Oráculos: qué decide cada comprobación</li>
-            <li>Máquina de estados: comunicado y revertido</li>
-            <li>Tabla de decisión: criterios de finalización</li>
-            <li>Clases de campo y límites</li>
-            <li>Matriz de exportación: cada archivo para cada perfil</li>
-            <li>Casos límite</li>
-            <li>Hipótesis de bug</li>
-            <li>Ataques a lo que no está restringido</li>
-            <li>Comprobaciones de consistencia</li>
-            <li>Permisos</li>
-            <li>Regresión de las 10 pull requests en vuelo</li>
-            <li>Pasada final con seis empresas</li>
-          </ol>
-          <ul class="checks">
-            <li><i role="img" aria-label="superada">&#10003;</i><span>E6 Revertir la comunicación funciona</span></li>
-            <li><i role="img" aria-label="superada">&#10003;</i><span>E7 Los contadores cuadran en todo el flujo</span></li>
-            <li><i role="img" aria-label="bloqueada">~</i><span>F2 Un bloque de costes por empresa: bloqueado, todavía no hay archivo de fin que comprobar</span></li>
-            <li><i role="img" aria-label="abierta">&#9675;</i><span>B7 El XML no valida: la hipótesis principal</span></li>
-          </ul>
-        </div>
-      </div>
-      <figcaption>Escrito antes de abrir nada en el navegador, sobre cuatro modelos de testing publicados. Cuatro de sus comprobaciones, tal y como las escribió el agente.</figcaption>
-    </figure>
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub"><em>La regla que tenía mal</em>Un agente solo encuentra lo que le dejas llamar bug.</h3>
-      <div class="main stack" style="--s:var(--space-m)">
-        <div class="ctext">
-          <p>La regla que le di primero era demasiado ancha (cualquier cosa que un usuario pudiera leer como una afirmación del producto), y con ella el agente abrió críticos contra <i>Marcar como comunicado</i>, cuyo propio diálogo dice que solo registra la comunicación en Factorial. <b>La regla estaba mal, no el producto.</b></p>
-        </div>
-        <p class="ctext">Así que la estreché a las tres cosas que el producto sí puede hacer mal:</p>
-        <ul class="blist" aria-label="Las tres cosas que cuentan como bug">
-          <li>Pierde datos.</li>
-          <li>Escribe un valor incorrecto en el archivo.</li>
-          <li>Afirma algo que no es verdad.</li>
-        </ul>
-        <p class="ctext">Todo lo demás, de qué no te avisa o qué podría hacer mejor, se fue a una lista aparte de asuntos de diseño: me toca juzgarla a mí, no al agente. Solo con reescribirla, una categoría entera de hallazgos salió de la lista de bugs.</p>
-      </div>
-    </div>
-    <figure class="nfig three" aria-label="Lo que confirmó el agente de QA: trece bugs, cuatro de ellos escriben un valor equivocado en el archivo">
-      <p class="nfig-k">Lo que confirmó el agente</p>
-      <div class="nfig-g">
-        <div class="nfig-c on"><b class="fn nfig-n">13</b><p class="nfig-t">bugs confirmados, cada uno abierto con los pasos que lo reproducen.</p></div>
-        <div class="nfig-c"><b class="fn nfig-n">4</b><p class="nfig-t">escriben un valor equivocado en el archivo.</p></div>
-        <div class="nfig-c"><b class="fn nfig-n">2</b><p class="nfig-t">impiden la comunicación por completo, los dos solo con grupos de empresas.</p></div>
-      </div>
-      <p class="nfig-e">Los cuatro que escriben un valor equivocado: céntimos que se caen al exportar, siete horas y media guardadas como setenta y cinco, un identificador que no llega a guardarse y no avisa, y todo documento no español declarado como NIE.</p>
-    </figure>
-    <figure class="fig full catch-fig" aria-label="La validación contra el esquema que cazó el bug bloqueante, y el ticket que salió de ella">
-      <div class="catch">
-        <div class="cstep">
-          <p class="ck">Lo que devolvió la comprobación</p>
-          <div class="vres">
-            <p class="vrk">Dos archivos, medidos contra los esquemas de la propia FUNDAE</p>
-            <ul>
-              <li class="ok"><b>La comunicación del curso</b><i>Válido</i><span>Aceptada exactamente como la generó el producto.</span></li>
-              <li class="no"><b>El inicio de un grupo</b><i>Rechazado</i><span>Faltaba el bloque con las empresas participantes y sus CIF. La propia aplicación de FUNDAE valida el archivo contra el esquema antes que nada, así que uno sin ese bloque no llega nunca a una persona: vuelve como error, y el grupo se queda sin comunicar.</span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="carrow" aria-hidden="true">
-          <svg viewBox="0 0 24 48" width="24" height="48"><path class="afill2" d="M11 0 H13 V34 H18 L12 48 L6 34 H11 Z"/></svg>
-        </div>
-        <div class="cstep">
-          <p class="ck">Lo que abrió, en el formato del propio equipo</p>
-          <div class="doc paper ticket">
-            <p class="pk">Subtarea <span>Por hacer</span></p>
-            <p class="tt">El archivo de inicio de grupo se genera sin la lista de empresas participantes, así que FUNDAE lo rechaza</p>
-            <dl>
-              <dt>Entorno</dt><dd>Empresa de prueba; un curso comunicado bajo el perfil de grupo de empresas; el inicio de un grupo.</dd>
-              <dt>Pasos</dt><dd>Rellenar entero el formulario de inicio de grupo, guardar y descargar el archivo.</dd>
-              <dt>Resultado</dt><dd>El archivo termina sin el bloque con las empresas del grupo y sus CIF, y no pasa la validación contra el esquema oficial de FUNDAE.</dd>
-              <dt>Esperado</dt><dd>El archivo lleva el bloque, pasa la validación y FUNDAE lo acepta.</dd>
-            </dl>
-          </div>
-        </div>
-      </div>
-      <figcaption>Recreados a partir del registro de QA del agente y del ticket que abrió, sin nombres ni claves de ticket.</figcaption>
-    </figure>
-  </section>
-  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-result">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h2 id="h-result" class="side display chap">Resultado</h2>
-      <div class="main stack" style="--s:var(--space-m)">
-        <p class="ctext">En octubre, el equipo de formación retiró la exportación antigua, la que solo hacía el último archivo, y desde entonces ha añadido una calculadora de costes salariales a los costes de finalización.</p>
-      </div>
-    </div>
-    <figure class="nfig three pairs rnfig" aria-label="Antes de este proyecto y once semanas después del lanzamiento, en cifras">
-          <p class="fld-k">Antes de este proyecto <span class="ar" aria-hidden="true">→</span><span class="sr"> a </span> Once semanas después del lanzamiento</p>
-          <div class="nfig-g">
-            <div class="nfig-c on"><b class="fn nfig-n"><s class="was">0</s><span class="ar" aria-hidden="true">→</span><span class="sr"> a </span>158</b><p class="nfig-t">comunicaciones marcadas como enviadas en Factorial, donde antes no se registraba ninguna.</p></div>
-            <div class="nfig-c"><b class="fn nfig-n"><s class="was">0</s><span class="ar" aria-hidden="true">→</span><span class="sr"> a </span>131</b><p class="nfig-t">de ellas, de las dos comunicaciones que el producto no sabía generar.</p></div>
-            <div class="nfig-c"><b class="fn nfig-n"><s class="was">0</s><span class="ar" aria-hidden="true">→</span><span class="sr"> a </span>22</b><p class="nfig-t">empresas haciéndolo por su cuenta, sin contar la beta.</p></div>
-          </div>
-          <p class="nfig-e">Factorial solo sabe lo que una persona marca. Que FUNDAE acepte cada comunicación se decide fuera.</p>
-    </figure>
-  </section>
-  <section class="csec center stack" style="--s:var(--space-s)" aria-label="Siguiente proyecto">
-    <a class="next stack" href="../../work/workforce-culture/" data-nav style="--s:var(--space-2xs)">
-      <span class="label">Siguiente proyecto</span>
-      <span class="display nt"><span class="gl gx" data-text="Cultura de empresa">Cultura de empresa</span></span>
-      <span class="go">Ver proyecto <i aria-hidden="true">→</i></span>
-    </a>
-  </section>
-</main>
-<footer class="contact center stack" id="contact" style="--s:var(--space-m)">
-  <p class="label strong">Contacto</p>
-  <div class="cluster" style="--c:var(--space-xs) var(--space-xl)">
-    <a class="big display t6" href="https://www.linkedin.com/in/jon-ander-saenz/" target="_blank" rel="noopener"><span class="gl gx" data-text="LinkedIn">LinkedIn</span> <span>↗</span></a>
-    <a class="big display t6" href="mailto:jasve90@gmail.com"><span class="gl gx" data-text="Email">Email</span> <span>↗</span></a>
-    <a class="big display t6" href="../../../Jon-Ander-Saenz-Vega-CV.pdf" target="_blank" rel="noopener"><span class="gl gx" data-text="CV">CV</span> <span>↗</span></a>
+
+<main>
+<header class="opening">
+  <p class="crumb"><a href="../../#work"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> Todos los trabajos</a><span>Caso · Factorial</span></p>
+  <div class="lead">
+    <svg class="num" aria-hidden="true"><mask id="inside-01"><rect x="-10%" y="-10%" width="120%" height="120%" fill="#fff"/><text y=".85em">01</text></mask><text y=".85em" mask="url(#inside-01)">01</text></svg>
+    <h1 class="name">Bonificaciones FUNDAE</h1>
+    <p class="what">Las empresas en España recuperan del Estado parte de lo que gastan en formación. <b>Factorial gestionaba la formación, no las comunicaciones.</b> Diseñé la página donde ahora se preparan y se registran.</p>
   </div>
-  <div class="foot label"><span>© 2026 Jon Ander · Product designer</span></div>
-</footer>
-</div>
-<script src="../../../js/site.js?v=202611281653"></script>
+  <figure class="hero">
+    <a class="solid zoom lines" href="../../../img/cf-hero-2392.webp" aria-label="Abrir la pantalla entera a tamaño completo" data-width="1196">
+      <img src="../../../img/cf-hero-2392.webp" width="2392" height="1192" srcset="../../../img/cf-hero-1196.webp 1196w, ../../../img/cf-hero-2392.webp 2392w" sizes="(max-width: 1099px) 92vw, 64vw" alt="Gestión de FUNDAE, la página tal como se lanzó: la cabecera cuenta inicios comunicados 4 de 4 y finalizaciones 2 de 4, las tres comunicaciones bajan por la izquierda como pasos, y el paso de Finalización lista cuatro grupos de formación, dos comunicados a FUNDAE con su fecha y dos todavía sin comunicar." fetchpriority="high">
+    </a>
+    <figcaption>La página tal como se lanzó, en la última comunicación de un curso: cuatro grupos, dos ya comunicados y dos pendientes.</figcaption>
+  </figure>
+  <script>
+  /* coming from Work, the screen still fills the window: here it goes back to its place */
+  if (document.documentElement.classList.contains('landing')) {
+    const a = document.querySelector('.hero .solid'), b = a.getBoundingClientRect();
+    if (innerWidth > 1099) a.firstElementChild.removeAttribute('srcset'); /* the file that Work has already loaded */
+    a.animate([{ transform: `translate(${-b.left}px, ${-b.top}px) scale(${Math.max(innerWidth / b.width, innerHeight / b.height)})` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.5, 0, .1, 1)' })
+      .finished.finally(() => document.documentElement.classList.remove('landing'));
+  }
+  </script>
+  <p class="down" aria-hidden="true">Scroll</p>
+</header>
+
+<section class="part overview">
+  <div class="row">
+    <div class="head">
+      <h2>Resumen</h2>
+    </div>
+    <div class="body">
+      <dl class="facts">
+        <div>
+          <dt>Rol</dt>
+          <dd>Product designer</dd>
+        </div>
+        <div>
+          <dt>Qué hice</dt>
+          <dd>La estructura de la página, llamadas con grandes empresas que ya bonificaban su formación, y los prototipos, construidos con IA como código que funciona sobre el design system de producción</dd>
+        </div>
+        <div>
+          <dt>Empresa</dt>
+          <dd>Factorial, software de RR.&nbsp;HH.</dd>
+        </div>
+        <div>
+          <dt>Equipo</dt>
+          <dd>El product manager, el engineering manager y los ingenieros del equipo de formación</dd>
+        </div>
+        <div>
+          <dt>Cuándo</dt>
+          <dd>De junio a agosto de 2026, <b>en producción el 27&nbsp;de agosto</b></dd>
+        </div>
+        <div>
+          <dt>Resultado</dt>
+          <dd><b>308 comunicaciones marcadas como enviadas</b> en las 17 primeras semanas, de 34 empresas</dd>
+        </div>
+      </dl>
+      <p class="note">Por confidencialidad, las pantallas usan datos inventados y algunas se enseñan solo en parte. Las del producto están en inglés. <span class="tap">Toca una para ampliarla.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="problem">
+  <div class="row">
+    <div class="head">
+      <h2 id="problem">El problema</h2>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>Lo gastado en formación se recupera a través de FUNDAE, una fundación estatal. Es dinero que la empresa ya ha cotizado, y lo que siga sin reclamar el 31 de diciembre se pierde. Cada curso lleva tres comunicaciones, cada una un archivo XML que se valida contra los esquemas de FUNDAE. <b>Factorial guardaba todos los valores que piden, pero solo generaba uno de los tres archivos y no registraba qué se había comunicado.</b> El resto se volvía a teclear en la web de FUNDAE, o se dejaba a una gestoría que se queda con cerca de una décima parte de lo que recupera la empresa. Los clientes enterprise pedían las tres.</p>
+      </div>
+      <figure class="figures two" aria-label="Antes de este proyecto: 41 de las 272 empresas con FUNDAE configurado en Factorial habían exportado algún archivo en catorce meses, y Factorial sabía generar uno de los tres">
+        <p class="label">Antes de este proyecto</p>
+        <div class="grid">
+          <div>
+            <strong class="number">41 de 272</strong>
+            <p>empresas con FUNDAE configurado en Factorial habían exportado algún archivo en&nbsp;catorce&nbsp;meses</p>
+          </div>
+          <div class="key">
+            <strong class="number">1 de 3</strong>
+            <p>archivos era todo lo que Factorial sabía generar</p>
+          </div>
+        </div>
+      </figure>
+      <figure aria-label="Lo que exige cada una de las tres comunicaciones, según los esquemas publicados" class="diagram">
+<svg class="chart wide" viewBox="0 0 920 438" role="img" aria-labelledby="filings-wide">
+<title id="filings-wide">Un curso, tres comunicaciones a FUNDAE. La del curso se envía una sola vez y elige una modalidad de las tres. La de inicio de grupo se repite por cada grupo y lleva esa misma modalidad, ya decidida. La de finalización se repite después de cada grupo y pide unos campos u otros según el perfil de la empresa, de los tres que hay.</title>
+<path class="rule" d="M0 136.5H920"/><path class="rule" d="M0 300.5H920"/><path class="wire drawn" pathLength="1" d="M600 17H572V189H596"/><path class="wire" d="M590 184L596 189L590 194"/>
+<text x="0" y="25" class="num">01</text><text x="76" y="22" class="title">El curso en sí</text><text x="76" y="47" class="dim">Una vez, por curso</text><text x="76" y="80">Cinco campos obligatorios, y la única decisión de la que</text><text x="76" y="104">depende el curso entero: su modalidad, elegida una vez.</text><rect x="600.5" y="0.5" width="319" height="33" class="on"/><text x="618" y="22.6" class="on">Presencial</text><rect x="600.5" y="40.5" width="319" height="33" class="off"/><text x="618" y="62.6" class="off">Teleformación</text><rect x="600.5" y="80.5" width="319" height="33" class="off"/><text x="618" y="102.6" class="off">Mixta</text>
+<text x="590" y="160" class="dim">La modalidad llega ya decidida</text>
+<text x="0" y="193" class="num">02</text><text x="76" y="190" class="title">El inicio de cada grupo</text><text x="76" y="215" class="dim">Por grupo, antes de que empiece</text><text x="76" y="248">Ocho campos obligatorios, en el orden que fija el esquema.</text><text x="76" y="272">Se repite por cada grupo que tenga el curso.</text><rect x="600.5" y="172.5" width="319" height="33" class="on"/><text x="618" y="194.6" class="on">Presencial</text>
+<text x="0" y="357" class="num">03</text><text x="76" y="354" class="title">El fin de cada grupo</text><text x="76" y="379" class="dim">Por grupo, después de que termine</text><text x="76" y="412">El perfil con el que comunica cada empresa decide qué</text><text x="76" y="436">campos son obligatorios.</text><rect x="600.5" y="324.5" width="319" height="33"/><text x="618" y="346.6">Empresa bonificada</text><rect x="600.5" y="364.5" width="319" height="33"/><text x="618" y="386.6">Grupo de empresas</text><rect x="600.5" y="404.5" width="319" height="33"/><text x="618" y="426.6">Entidad organizadora</text>
+</svg>
+<svg class="chart narrow" viewBox="0 0 342 830" role="img" aria-labelledby="filings-narrow">
+<title id="filings-narrow">Un curso, tres comunicaciones a FUNDAE. La del curso se envía una sola vez y elige una modalidad de las tres. La de inicio de grupo se repite por cada grupo y lleva esa misma modalidad, ya decidida. La de finalización se repite después de cada grupo y pide unos campos u otros según el perfil de la empresa, de los tres que hay.</title>
+<path class="rule" d="M0 280.5H342"/><path class="rule" d="M0 540.5H342"/><path class="wire drawn" pathLength="1" d="M326 170H338V496H331"/><path class="wire" d="M337 491L331 496L337 501"/>
+<text x="0" y="24" class="num">01</text><text x="46" y="22" class="title">El curso en sí</text><text x="46" y="47" class="dim">Una vez, por curso</text><text x="46" y="80">Cinco campos obligatorios, y la</text><text x="46" y="104">única decisión de la que depende el</text><text x="46" y="128">curso: su modalidad, elegida una vez.</text><rect x="46.5" y="153.5" width="279" height="33" class="on"/><text x="60" y="175.6" class="on">Presencial</text><rect x="46.5" y="193.5" width="279" height="33" class="off"/><text x="60" y="215.6" class="off">Teleformación</text><rect x="46.5" y="233.5" width="279" height="33" class="off"/><text x="60" y="255.6" class="off">Mixta</text>
+<text x="46" y="312" class="dim">La modalidad llega ya decidida</text>
+<text x="0" y="350" class="num">02</text><text x="46" y="348" class="title">El inicio de cada grupo</text><text x="46" y="373" class="dim">Por grupo, antes de que empiece</text><text x="46" y="406">Ocho campos obligatorios, en el</text><text x="46" y="430">orden que fija el esquema. Se repite</text><text x="46" y="454">por cada grupo que tenga el curso.</text><rect x="46.5" y="479.5" width="279" height="33" class="on"/><text x="60" y="501.6" class="on">Presencial</text>
+<text x="0" y="584" class="num">03</text><text x="46" y="582" class="title">El fin de cada grupo</text><text x="46" y="607" class="dim">Por grupo, después de que termine</text><text x="46" y="640">El perfil con el que comunica</text><text x="46" y="664">cada empresa decide qué campos</text><text x="46" y="688">son obligatorios.</text><rect x="46.5" y="713.5" width="279" height="33"/><text x="60" y="735.6">Empresa bonificada</text><rect x="46.5" y="753.5" width="279" height="33"/><text x="60" y="775.6">Grupo de empresas</text><rect x="46.5" y="793.5" width="279" height="33"/><text x="60" y="815.6">Entidad organizadora</text>
+</svg>
+        <figcaption>Un curso, tres comunicaciones, cada una contra su propio esquema. Las dos últimas se repiten por cada grupo, con meses de diferencia: un curso con cuatro grupos son nueve comunicaciones.</figcaption>
+      </figure>
+      <div class="text">
+        <p><b>Hay dos maneras de perder el dinero.</b></p>
+        <ul>
+          <li><b>Por plazo.</b> El inicio de un grupo hay que comunicarlo al menos dos días antes, o para FUNDAE esa formación no se ha dado. La finalización tiene otro plazo; después, las cifras ya no se pueden cambiar.</li>
+          <li><b>Por forma.</b> Las tres no son el mismo formulario enviado tres veces. Una modalidad que deja de coincidir, un campo fuera de orden o equivocarse de esquema hacen que FUNDAE rechace el archivo, y nadie se entera hasta que vuelve.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="stops">
+  <div class="row">
+    <div class="head">
+      <h2 id="stops">Hasta dónde llega el producto</h2>
+      <h3><small>Decisión 01</small>Factorial prepara la comunicación. Solo una persona puede decir que se envió.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>FUNDAE no tiene una integración sobre la que construir: una persona lleva el archivo a su web, y allí se acepta o se rechaza. El producto podría haberla dado por hecha al descargar el archivo, pero eso sería afirmar algo que no puede saber. Por eso la confirma RR. HH. con <i>Marcar como comunicado</i>, cuando se ha presentado de verdad.</p>
+        <p>A cambio, el estado solo es tan fiable como el registro de RR. HH., y la interfaz lo dice. Al producto le quedan dos trabajos: tener cada comunicación a la vista y que cada una esté bien.</p>
+      </div>
+      <figure aria-label="El archivo se genera dentro de Factorial; se comunica fuera, y solo la persona que lo hizo puede decirle a Factorial que está hecho" class="diagram">
+<svg class="chart wide" viewBox="0 0 920 712" role="img" aria-labelledby="border-wide">
+<title id="border-wide">El flujo sale de Factorial y vuelve. Dentro de Factorial: los datos ya están guardados, se construye el archivo, valida contra el esquema, el archivo existe. Fuera: una persona lo sube al portal y FUNDAE lo acepta. Después esa persona vuelve y registra la fecha en Factorial.</title>
+<path class="rule dash" d="M460.5 0V606"/><text x="0" y="17" class="zone">Dentro de Factorial</text><text x="520" y="17" class="zone">En el portal de FUNDAE</text>
+<rect x="0.5" y="40.5" width="399" height="53"/><text x="18" y="72.6" class="step">Todos los datos ya están guardados</text><path class="wire" d="M200 94V121"/><path class="wire" d="M195 115L200 121L205 115"/><rect x="0.5" y="122.5" width="399" height="53"/><text x="18" y="154.6" class="step">Factorial construye el archivo</text><path class="wire" d="M200 176V203"/><path class="wire" d="M195 197L200 203L205 197"/><rect x="0.5" y="204.5" width="399" height="53"/><text x="18" y="236.6" class="step">Valida contra el esquema de FUNDAE</text><path class="wire" d="M200 258V285"/><path class="wire" d="M195 279L200 285L205 279"/><rect x="0.5" y="286.5" width="399" height="53" class="on"/><text x="18" y="318.6" class="step on">El archivo existe</text>
+<path class="wire drawn" pathLength="1" d="M400 313H720V375"/><path class="wire" d="M715 369L720 375L725 369"/><text x="476" y="303" class="dim">el archivo sale del producto</text>
+<rect x="520.5" y="376.5" width="399" height="53"/><text x="538" y="408.6" class="step">Una persona lo sube al portal</text><path class="wire" d="M720 430V457"/><path class="wire" d="M715 451L720 457L725 451"/><rect x="520.5" y="458.5" width="399" height="53"/><text x="538" y="490.6" class="step">FUNDAE acepta la comunicación</text>
+<path class="wire drawn" pathLength="1" d="M520 485H200V551"/><path class="wire" d="M195 545L200 551L205 545"/><text x="444" y="475" class="dim" text-anchor="end">solo esa persona sabe que se envió</text>
+<rect x="0.5" y="552.5" width="399" height="53" class="on"/><text x="18" y="584.6" class="step on">Esa persona registra aquí la fecha</text>
+<text x="0" y="672" class="quote">El producto puede comprobar el archivo.</text><text x="0" y="706" class="quote">No puede saber si se envió.</text>
+</svg>
+<svg class="chart narrow" viewBox="0 0 342 738" role="img" aria-labelledby="border-narrow">
+<title id="border-narrow">El flujo sale de Factorial y vuelve. Dentro de Factorial: los datos ya están guardados, se construye el archivo, valida contra el esquema, el archivo existe. Fuera: una persona lo sube al portal y FUNDAE lo acepta. Después esa persona vuelve y registra la fecha en Factorial.</title>
+<text x="0" y="15" class="zone">Dentro de Factorial</text>
+<rect x="0.5" y="32.5" width="303" height="43"/><text x="14" y="59.6" class="step">Todos los datos ya están guardados</text><path class="wire" d="M171 76V97"/><path class="wire" d="M166 91L171 97L176 91"/><rect x="0.5" y="98.5" width="303" height="43"/><text x="14" y="125.6" class="step">Factorial construye el archivo</text><path class="wire" d="M171 142V163"/><path class="wire" d="M166 157L171 163L176 157"/><rect x="0.5" y="164.5" width="303" height="43"/><text x="14" y="191.6" class="step">Valida contra el esquema de FUNDAE</text><path class="wire" d="M171 208V229"/><path class="wire" d="M166 223L171 229L176 223"/><rect x="0.5" y="230.5" width="303" height="43" class="on"/><text x="14" y="257.6" class="step on">El archivo existe</text>
+<path class="wire drawn" pathLength="1" d="M171 274V373"/><path class="wire" d="M166 367L171 373L176 367"/><path class="rule dash" d="M0 326.5H342"/><text x="183" y="296" class="dim">el archivo sale</text><text x="183" y="315" class="dim">del producto</text><text x="183" y="355" class="zone">Portal de FUNDAE</text>
+<rect x="38.5" y="374.5" width="303" height="43"/><text x="52" y="401.6" class="step">Una persona lo sube al portal</text><path class="wire" d="M171 418V439"/><path class="wire" d="M166 433L171 439L176 433"/><rect x="38.5" y="440.5" width="303" height="43"/><text x="52" y="467.6" class="step">FUNDAE acepta la comunicación</text>
+<path class="wire drawn" pathLength="1" d="M171 484V597"/><path class="wire" d="M166 591L171 597L176 591"/><path class="rule dash" d="M0 550.5H342"/><text x="183" y="512" class="dim">solo esa persona</text><text x="183" y="531" class="dim">sabe que se envió</text><text x="0" y="579" class="zone">Dentro de Factorial</text>
+<rect x="0.5" y="598.5" width="303" height="43" class="on"/><text x="14" y="625.6" class="step on">Esa persona registra aquí la fecha</text>
+<text x="0" y="681" class="quote">El producto demuestra que el</text><text x="0" y="707" class="quote">archivo está bien. No puede</text><text x="0" y="733" class="quote">demostrar que se envió.</text>
+</svg>
+        <figcaption>Cuatro pasos que el producto puede dar solo, dos que no puede dar de ninguna manera, y uno del que solo se entera si se lo cuentan.</figcaption>
+      </figure>
+      <figure class="layered" style="--pw:879;--ph:270;--dw:470;--dh:253">
+        <div class="pile">
+          <a class="solid zoom page" href="../../../img/cf-blocked-1758.webp" aria-label="Abrir la pantalla entera a tamaño completo" data-width="879">
+            <img src="../../../img/cf-blocked-1758.webp" width="879" height="270" srcset="../../../img/cf-blocked-1000.webp 1000w, ../../../img/cf-blocked-1758.webp 1758w" sizes="(max-width: 1099px) 92vw, 64vw" alt="La página de un grupo, Edición - abril 2026, sin comunicar: Descargar está desactivado y un aviso dice que el grupo no se puede comunicar todavía porque hay participantes con datos incompletos." loading="lazy">
+          </a>
+          <a class="solid zoom popup" href="../../../img/cf-dialog-940.webp" aria-label="Abrir el diálogo a tamaño completo" data-width="470">
+            <img src="../../../img/cf-dialog-940.webp" width="470" height="253" alt="El diálogo de Marcar como comunicado: Edición - abril 2026 se marcará como comunicada a FUNDAE. Esto solo lo registra en Factorial. Debajo, un campo Fecha de comunicación con 24 nov 2026, y los botones Cancelar y Marcar como comunicado." loading="lazy">
+          </a>
+        </div>
+        <figcaption>Lo dice el propio diálogo: registra la comunicación y no envía nada. Detrás, Descargar sigue desactivado hasta que todos los participantes están completos.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="view">
+  <div class="row">
+    <div class="head">
+      <h2 id="view">Cada comunicación, a la vista</h2>
+      <h3><small>Decisión 02</small>Una página propia, no una pestaña.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>La página del curso ya tenía sus pestañas, y los tres primeros intentos hacían de FUNDAE una más. Los monté en un único prototipo, para que el product manager y una persona de diseño de otro equipo pudieran comparar los tres con los mismos datos.</p>
+        <p>Los tres fallaban por lo mismo: dónde estaban. Bajo las pestañas del curso, las comunicaciones eran una segunda navegación dentro de la primera, y dejaban de leerse como una secuencia. Así que FUNDAE pasó a tener su propia página, sobre un layout que se estaba diseñando para otro módulo. Su entrada está en la cabecera del curso, porque más adentro pasaba desapercibida.</p>
+      </div>
+    </div>
+  </div>
+  <figure class="across" aria-label="Tres intentos de meter FUNDAE bajo las pestañas del curso, cada uno entero">
+    <p class="label">Tres intentos, un prototipo</p>
+    <div class="grid">
+      <figure>
+        <p class="tag">A · Pasos en horizontal</p>
+        <a class="solid zoom" href="../../../img/tvx-a-1575.webp" aria-label="Abrir el intento A a tamaño completo" data-width="788">
+          <img src="../../../img/tvx-a-1575.webp" width="788" height="575" srcset="../../../img/tvx-a-1000.webp 1000w, ../../../img/tvx-a-1575.webp 1575w" sizes="(max-width: 1099px) 92vw, 30vw" alt="Intento A: la página del curso con sus pestañas y, debajo, un selector de grupo y las tres comunicaciones puestas como una barra de pasos a lo ancho." loading="lazy">
+        </a>
+        <figcaption>Los pasos en una barra arriba. Bajo una página que ya abre con una fila de pestañas, el dos y el tres pasaban desapercibidos.</figcaption>
+      </figure>
+      <figure class="key">
+        <p class="tag">B · Pasos en vertical</p>
+        <a class="solid zoom" href="../../../img/tvx-b-1575.webp" aria-label="Abrir el intento B a tamaño completo" data-width="788">
+          <img src="../../../img/tvx-b-1575.webp" width="788" height="575" srcset="../../../img/tvx-b-1000.webp 1000w, ../../../img/tvx-b-1575.webp 1575w" sizes="(max-width: 1099px) 92vw, 30vw" alt="Intento B: la misma página del curso con las tres comunicaciones convertidas en un raíl vertical a la izquierda y la seleccionada ocupando el panel de al lado." loading="lazy">
+        </a>
+        <figcaption>Un raíl a la izquierda. La única pieza que volvió cuando FUNDAE tuvo su propia página, y la que se lanzó.</figcaption>
+      </figure>
+      <figure>
+        <p class="tag">C · Fila compacta</p>
+        <a class="solid zoom" href="../../../img/tvx-c-1575.webp" aria-label="Abrir el intento C a tamaño completo" data-width="788">
+          <img src="../../../img/tvx-c-1575.webp" width="788" height="575" srcset="../../../img/tvx-c-1000.webp 1000w, ../../../img/tvx-c-1575.webp 1575w" sizes="(max-width: 1099px) 92vw, 30vw" alt="Intento C: la misma página del curso con las tres comunicaciones comprimidas en una sola fila fina bajo las pestañas y el formulario del grupo ocupando el resto." loading="lazy">
+        </a>
+        <figcaption>Una fila fina bajo las pestañas. Una persona de diseño de otro equipo la leyó como navegación, no como pasos.</figcaption>
+      </figure>
+    </div>
+  </figure>
+  <div class="row">
+    <div class="body">
+      <figure class="screen" style="--w: 1196;">
+        <a class="solid zoom" href="../../../img/cf-shell-page-2392.webp" aria-label="Abrir la pantalla entera a tamaño completo" data-width="1196">
+          <img src="../../../img/cf-shell-page-2392.webp" width="1196" height="374" srcset="../../../img/cf-shell-page-1196.webp 1196w, ../../../img/cf-shell-page-2392.webp 2392w" sizes="(max-width: 1099px) 92vw, 64vw" alt="El mismo curso sin fila de pestañas: la miga de pan termina en Gestión de FUNDAE, la cabecera cuenta inicios 4 de 4 y finalizaciones 2 de 4, y las tres comunicaciones bajan por la izquierda como pasos." loading="lazy">
+        </a>
+        <figcaption>Tal como se lanzó: antes de abrir un grupo, la página ya ha contado lo que queda por comunicar.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="row">
+    <div class="head">
+      <h3><small>Decisión 03</small>Primero el paso, después los grupos.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>Los tres intentos pedían primero el grupo y después el paso. Pero el curso se comunica una vez y las otras dos comunicaciones se repiten por cada grupo, así que empezar por ahí esconde qué grupos quedan por comunicar. La página pide primero el paso y lista debajo todos los grupos, cada uno marcado como comunicado o no.</p>
+        <p>Filas, porque aguantan muchos grupos y unas tarjetas apiladas no. Abrir uno lleva un nivel más abajo, porque se trabaja dentro de un grupo cada vez.</p>
+      </div>
+      <figure aria-label="El orden de la página, invertido: primero el paso y después cada grupo del curso como una fila" class="diagram">
+<svg class="chart wide" viewBox="0 0 920 282" role="img" aria-labelledby="order-wide">
+<title id="order-wide">Primero el grupo, descartado: eliges un grupo y dentro ves las tres comunicaciones, así que la del curso aparece en todos los grupos y nada te dice qué grupos siguen pendientes. Primero el paso, lanzado: eliges una de las tres comunicaciones y debajo se listan como filas todos los grupos del curso, cada uno con su estado.</title>
+<path class="rule dash" d="M455.5 0V282"/><text x="0" y="17" class="zone off">Primero el grupo · descartado</text>
+<text x="0" y="63" class="off">Grupo 1</text><rect x="86.5" y="40.5" width="103" height="35" class="off"/><text x="138" y="63.6" class="off" text-anchor="middle">Curso</text><rect x="198.5" y="40.5" width="103" height="35" class="off"/><text x="250" y="63.6" class="off" text-anchor="middle">Inicio</text><rect x="310.5" y="40.5" width="103" height="35" class="off"/><text x="362" y="63.6" class="off" text-anchor="middle">Fin</text><text x="0" y="115" class="off">Grupo 2</text><rect x="86.5" y="92.5" width="103" height="35" class="off"/><text x="138" y="115.6" class="off" text-anchor="middle">Curso</text><rect x="198.5" y="92.5" width="103" height="35" class="off"/><text x="250" y="115.6" class="off" text-anchor="middle">Inicio</text><rect x="310.5" y="92.5" width="103" height="35" class="off"/><text x="362" y="115.6" class="off" text-anchor="middle">Fin</text><text x="0" y="167" class="off">Grupo 3</text><rect x="86.5" y="144.5" width="103" height="35" class="off"/><text x="138" y="167.6" class="off" text-anchor="middle">Curso</text><rect x="198.5" y="144.5" width="103" height="35" class="off"/><text x="250" y="167.6" class="off" text-anchor="middle">Inicio</text><rect x="310.5" y="144.5" width="103" height="35" class="off"/><text x="362" y="167.6" class="off" text-anchor="middle">Fin</text>
+<text x="0" y="250" class="off">El curso se comunica una vez y aun así aparece</text><text x="0" y="274" class="off">en todos los grupos, y nada dice cuáles faltan.</text>
+<text x="500" y="17" class="zone">Primero el paso · lanzado</text><rect x="500.5" y="40.5" width="133" height="35"/><text x="567" y="63.6" text-anchor="middle">Curso</text><rect x="643.5" y="40.5" width="133" height="35" class="on"/><text x="710" y="63.6" class="on" text-anchor="middle">Inicio</text><rect x="786.5" y="40.5" width="133" height="35"/><text x="853" y="63.6" text-anchor="middle">Fin</text><path class="wire" d="M710 76V98"/><path class="wire" d="M705 92L710 98L715 92"/>
+<text x="500" y="128">Grupo 1</text><text x="920" y="128" class="strong" text-anchor="end">Sin comunicar</text><path class="rule" d="M500 143.5H920"/><text x="500" y="170">Grupo 2</text><text x="920" y="170" class="strong" text-anchor="end">Sin comunicar</text><path class="rule" d="M500 185.5H920"/><text x="500" y="212">Grupo 3</text><text x="920" y="212" class="dimmer" text-anchor="end">Comunicado</text><path class="rule" d="M500 227.5H920"/>
+<text x="500" y="274">Un paso, y todos los grupos con su estado.</text>
+</svg>
+<svg class="chart narrow" viewBox="0 0 342 520" role="img" aria-labelledby="order-narrow">
+<title id="order-narrow">Primero el grupo, descartado: eliges un grupo y dentro ves las tres comunicaciones, así que la del curso aparece en todos los grupos y nada te dice qué grupos siguen pendientes. Primero el paso, lanzado: eliges una de las tres comunicaciones y debajo se listan como filas todos los grupos del curso, cada uno con su estado.</title>
+<text x="0" y="15" class="zone off">Primero el grupo · descartado</text>
+<text x="0" y="54" class="off">Grupo 1</text><rect x="74.5" y="32.5" width="83" height="33" class="off"/><text x="116" y="54.6" class="off" text-anchor="middle">Curso</text><rect x="166.5" y="32.5" width="83" height="33" class="off"/><text x="208" y="54.6" class="off" text-anchor="middle">Inicio</text><rect x="258.5" y="32.5" width="83" height="33" class="off"/><text x="300" y="54.6" class="off" text-anchor="middle">Fin</text><text x="0" y="98" class="off">Grupo 2</text><rect x="74.5" y="76.5" width="83" height="33" class="off"/><text x="116" y="98.6" class="off" text-anchor="middle">Curso</text><rect x="166.5" y="76.5" width="83" height="33" class="off"/><text x="208" y="98.6" class="off" text-anchor="middle">Inicio</text><rect x="258.5" y="76.5" width="83" height="33" class="off"/><text x="300" y="98.6" class="off" text-anchor="middle">Fin</text><text x="0" y="142" class="off">Grupo 3</text><rect x="74.5" y="120.5" width="83" height="33" class="off"/><text x="116" y="142.6" class="off" text-anchor="middle">Curso</text><rect x="166.5" y="120.5" width="83" height="33" class="off"/><text x="208" y="142.6" class="off" text-anchor="middle">Inicio</text><rect x="258.5" y="120.5" width="83" height="33" class="off"/><text x="300" y="142.6" class="off" text-anchor="middle">Fin</text>
+<text x="0" y="186" class="off">El curso se comunica una vez y aun así aparece</text><text x="0" y="209" class="off">en todos los grupos, y nada dice cuáles faltan.</text>
+<path class="rule dash" d="M0 238.5H342"/><text x="0" y="276" class="zone">Primero el paso · lanzado</text><rect x="0.5" y="294.5" width="107" height="33"/><text x="54" y="316.6" text-anchor="middle">Curso</text><rect x="117.5" y="294.5" width="107" height="33" class="on"/><text x="171" y="316.6" class="on" text-anchor="middle">Inicio</text><rect x="234.5" y="294.5" width="107" height="33"/><text x="288" y="316.6" text-anchor="middle">Fin</text><path class="wire" d="M171 328V349"/><path class="wire" d="M166 343L171 349L176 343"/>
+<text x="0" y="380">Grupo 1</text><text x="342" y="380" class="strong" text-anchor="end">Sin comunicar</text><path class="rule" d="M0 395.5H342"/><text x="0" y="422">Grupo 2</text><text x="342" y="422" class="strong" text-anchor="end">Sin comunicar</text><path class="rule" d="M0 437.5H342"/><text x="0" y="464">Grupo 3</text><text x="342" y="464" class="dimmer" text-anchor="end">Comunicado</text><path class="rule" d="M0 479.5H342"/>
+<text x="0" y="512">Un paso, y todos los grupos con su estado.</text>
+</svg>
+        <figcaption>Primero el grupo, como lo tenían los tres intentos. Primero el paso, como se lanzó.</figcaption>
+      </figure>
+      <figure class="screen" style="--w: 1440;">
+        <a class="solid zoom" href="../../../img/proto-fin-2880.webp" aria-label="Abrir la pantalla entera a tamaño completo" data-width="1440">
+          <img src="../../../img/proto-fin-2880.webp" width="1440" height="430" srcset="../../../img/proto-fin-1440.webp 1440w, ../../../img/proto-fin-2880.webp 2880w" sizes="(max-width: 1099px) 92vw, 64vw" alt="El prototipo de la página de gestión de FUNDAE, en el paso de Finalización: dos grupos del curso, cada fila con su cuenta atrás, quedan 51 y 41 días, y su estado, todavía sin comunicar." loading="lazy">
+        </a>
+        <figcaption>En el prototipo: todos los grupos en una lista, cada uno con su estado.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="right">
+  <div class="row">
+    <div class="head">
+      <h2 id="right">Cada comunicación, correcta</h2>
+      <h3><small>Decisión 04</small>El formulario enseña las reglas de FUNDAE antes de que el archivo pueda fallar.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>En junio, FUNDAE rechazó cuatro de los seis archivos que un cliente había exportado con lo que había antes: faltaba el CIF de la empresa. Ahora la página dice a qué empresa le falta antes de poder descargar el archivo, y debajo de cada campo está la regla que le aplica FUNDAE: el código del curso admite hasta cinco dígitos, el grupo de acción se busca en el catálogo de la propia FUNDAE, los trabajadores se comprueban contra los CIF de las empresas participantes.</p>
+      </div>
+      <figure class="screen" style="--w: 750;">
+        <a class="solid zoom" href="../../../img/cf-action-top-2392.webp" aria-label="Abrir el formulario entero" data-width="1196">
+          <img src="../../../img/cf-action-id-1500.webp" width="750" height="482" alt="El bloque de Identificación de la comunicación del curso: bajo Código FUNDAE, «Hasta 5 dígitos»; bajo Grupo de acción, «Obligatorio. Busca en el catálogo de FUNDAE por código o palabras clave»." loading="lazy">
+        </a>
+        <figcaption>Bajo cada campo, la regla con la que FUNDAE lo va a comprobar.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="row">
+    <div class="head">
+      <h3><small>Decisión 05</small>Los costes repartidos por sociedad, sin opción a saltárselo.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>No todos los cursos son de una sola empresa. Cuando varias sociedades comparten uno, FUNDAE no ve una bonificación: ve una por empresa, cada una con su propio límite, calculado con sus participantes.</p>
+        <p>Tres cifras obligatorias por empresa tenían que leerse como un solo bloque. Cada vez que se les ponía un contenedor alrededor, el marco pesaba más que lo que había dentro.</p>
+        <p>Lo que se lanzó ya estaba resuelto a una pestaña de distancia, en los presupuestos de formación normales: primero el total y después cada empresa con sus tres costes. Allí, repartir los costes es un interruptor. Aquí no lo hay, porque FUNDAE pide los de cada empresa por separado. El importe que recupera cada una, que sí enseñaban las versiones anteriores, se quedó fuera del lanzamiento: el cálculo aún no estaba cerrado.</p>
+      </div>
+    </div>
+  </div>
+  <figure class="across" aria-label="Tres versiones del bloque de costes, y la que se lanzó">
+    <p class="label">Tres versiones descartadas</p>
+    <div class="grid">
+      <figure>
+        <p class="tag">Una cuadrícula</p>
+        <a class="solid zoom" href="../../../img/pass-06-1904.webp" aria-label="Abrir esta versión a tamaño completo" data-width="952">
+          <img src="../../../img/pass-06-1904.webp" width="952" height="348" srcset="../../../img/pass-06-952.webp 952w, ../../../img/pass-06-1904.webp 1904w" sizes="(max-width: 1099px) 92vw, 30vw" alt="Una cuadrícula de campos: una fila por empresa, los tipos de coste escritos una sola vez arriba." loading="lazy">
+        </a>
+        <figcaption>Las empresas en el lateral, los tipos de coste arriba, un campo por celda. Un Excel metido en la página, y lo parecía.</figcaption>
+      </figure>
+      <figure>
+        <p class="tag">Tarjetas en una caja</p>
+        <a class="solid zoom" href="../../../img/pass-08-1904.webp" aria-label="Abrir esta versión a tamaño completo" data-width="952">
+          <img src="../../../img/pass-08-1904.webp" width="952" height="436" srcset="../../../img/pass-08-952.webp 952w, ../../../img/pass-08-1904.webp 1904w" sizes="(max-width: 1099px) 92vw, 30vw" alt="Los tres totales como tarjetas con descripción dentro de una caja contenedora, con las empresas plegadas debajo." loading="lazy">
+        </a>
+        <figcaption>Los totales como tarjetas con marco. Bloques grandes arriba; las cifras que de verdad se piden, todavía por rellenar debajo.</figcaption>
+      </figure>
+      <figure>
+        <p class="tag">Filas que se abren</p>
+        <a class="solid zoom" href="../../../img/pass-10-1904.webp" aria-label="Abrir esta versión a tamaño completo" data-width="952">
+          <img src="../../../img/pass-10-1904.webp" width="952" height="411" srcset="../../../img/pass-10-952.webp 952w, ../../../img/pass-10-1904.webp 1904w" sizes="(max-width: 1099px) 92vw, 30vw" alt="Tres totales arriba, una fila por empresa, y la fila abierta sosteniendo sus tres campos en su sitio." loading="lazy">
+        </a>
+        <figcaption>Tres totales arriba, una fila por empresa. Quedaba la duda de cómo escalaría.</figcaption>
+      </figure>
+    </div>
+  </figure>
+  <div class="row">
+    <div class="body">
+      <figure class="screen key" style="--w: 909;">
+        <p class="tag">Lo que se lanzó: la estructura de los presupuestos de formación</p>
+        <a class="solid zoom" href="../../../img/cf-costs-all-1818.webp" aria-label="Abrir el bloque de costes de FUNDAE a tamaño completo" data-width="909">
+          <img src="../../../img/cf-costs-all-1818.webp" width="909" height="588" srcset="../../../img/cf-costs-all-1000.webp 1000w, ../../../img/cf-costs-all-1818.webp 1818w" sizes="(max-width: 1099px) 92vw, 64vw" alt="Las dos empresas del grupo, cada una con sus tres campos de coste obligatorios —directo, indirecto y salarial—, y cada campo con el rango que admite FUNDAE." loading="lazy">
+        </a>
+        <figcaption>El total y, debajo, cada empresa con sus tres costes obligatorios.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="result">
+  <div class="row">
+    <div class="head">
+      <h2 id="result">Resultado</h2>
+    </div>
+    <div class="body">
+      <figure class="figures three" aria-label="Antes de este proyecto y diecisiete semanas después del lanzamiento, en cifras">
+        <p class="label">Antes de este proyecto <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg><span class="sr"> a </span> Diecisiete semanas después del lanzamiento</p>
+        <div class="grid">
+          <div class="key">
+            <strong class="number"><s class="was">0</s><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg><span class="sr"> a </span>308</strong>
+            <p>comunicaciones marcadas como enviadas en Factorial, donde antes no se registraba ninguna.</p>
+          </div>
+          <div>
+            <strong class="number"><s class="was">0</s><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg><span class="sr"> a </span>237</strong>
+            <p>de ellas, de las dos comunicaciones que el producto no sabía generar.</p>
+          </div>
+          <div>
+            <strong class="number"><s class="was">12</s><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg><span class="sr"> a </span>34</strong>
+            <p>empresas: 12 exportaron un archivo en las mismas semanas de 2025 y 34 han marcado una comunicación en 2026, sin contar la beta.</p>
+          </div>
+        </div>
+        <p class="note">Factorial solo sabe lo que una persona marca; FUNDAE acepta o rechaza cada comunicación en su propia web. En la beta de agosto, una empresa de unos 3.000&nbsp;empleados comunicó allí la finalización de varios grupos con archivos generados en Factorial.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="next" aria-label="Siguiente proyecto">
+  <a class="lead" href="../workforce-culture/"><span class="label">Siguiente proyecto</span><svg class="num" aria-hidden="true"><mask id="inside-02"><rect x="-10%" y="-10%" width="120%" height="120%" fill="#fff"/><text y=".85em">02</text></mask><text y=".85em" mask="url(#inside-02)">02</text></svg><span class="name">Cultura de&nbsp;empresa</span><span class="open">Ver proyecto</span></a>
+  <a class="hero solid lines" href="../workforce-culture/" tabindex="-1" aria-hidden="true">
+    <img src="../../../img/wc-hero-2396.webp" width="2396" height="1194" srcset="../../../img/wc-hero-1198.webp 1198w, ../../../img/wc-hero-2396.webp 2396w" sizes="(max-width: 1099px) 92vw, 64vw" alt="" loading="lazy">
+  </a>
+  <div class="contact" id="contact">
+    <h2 class="sr">Contacto</h2>
+    <a href="https://www.linkedin.com/in/jon-ander-saenz/">LinkedIn</a>
+    <a href="mailto:jasve90@gmail.com">Email</a>
+    <a href="https://jonanderdesign.github.io/Jon-Ander-Saenz-Vega-CV.pdf">CV</a>
+  </div>
+  <p class="copyright">© 2026 Jon Ander · Product designer</p>
+</section>
+</main>
+
+<dialog id="zoom" aria-label="Pantalla a tamaño completo"><button>Cerrar</button><img alt=""></dialog>
+<script src="../../../js/fog.js"></script>
+<script src="../../../js/case.js"></script>
 </body>
 </html>

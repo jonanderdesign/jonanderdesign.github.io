@@ -1,318 +1,418 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workforce Culture · Product design case study · Jon Ander</title>
-<meta name="description" content="Case study: Factorial bought a culture assessment that ran as a product of its own. How it became part of Factorial without any answer becoming traceable to the person who gave it. Launched on 17 November 2026.">
-<meta name="author" content="Jon Ander">
+<meta name="description" content="Case study: Factorial bought a culture survey that ran as a product of its own. How it became part of Factorial without any answer becoming traceable to the person who gave it. Launched on 17 November 2026.">
 <link rel="canonical" href="https://jonanderdesign.github.io/work/workforce-culture/">
 <link rel="alternate" hreflang="en" href="https://jonanderdesign.github.io/work/workforce-culture/">
 <link rel="alternate" hreflang="es" href="https://jonanderdesign.github.io/es/work/workforce-culture/">
 <link rel="alternate" hreflang="x-default" href="https://jonanderdesign.github.io/work/workforce-culture/">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Jon Ander">
 <meta property="og:title" content="Workforce Culture · Product design case study · Jon Ander">
-<meta property="og:description" content="Case study: Factorial bought a culture assessment that ran as a product of its own. How it became part of Factorial without any answer becoming traceable to the person who gave it. Launched on 17 November 2026.">
+<meta property="og:description" content="Case study: Factorial bought a culture survey that ran as a product of its own. How it became part of Factorial without any answer becoming traceable to the person who gave it. Launched on 17 November 2026.">
 <meta property="og:url" content="https://jonanderdesign.github.io/work/workforce-culture/">
-<meta property="og:image" content="https://jonanderdesign.github.io/img/wc/hero-1326.webp?v=carmin">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://jonanderdesign.github.io/img/og-workforce-culture.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#141414">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ctext x='13' y='24' font-family='Arial,sans-serif' font-weight='700' font-size='21' text-anchor='middle' fill='%23eee'%3EJ%3C/text%3E%3Crect x='21' y='19' width='5' height='5' fill='%23ff2bd6'/%3E%3C/svg%3E">
-<script>try{if(sessionStorage.getItem('arriveB')==='1')document.documentElement.dataset.arrived='blocks'}catch(e){}</script>
-<link rel="preload" href="../../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/site.css?v=202611191223">
-<link rel="stylesheet" href="../../css/case.css?v=202611301038">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Workforce Culture", "description": "Case study: Factorial bought a culture assessment that ran as a product of its own. How it became part of Factorial without any answer becoming traceable to the person who gave it. Launched on 17 November 2026.", "inLanguage": "en", "url": "https://jonanderdesign.github.io/work/workforce-culture/", "mainEntityOfPage": "https://jonanderdesign.github.io/work/workforce-culture/", "image": "https://jonanderdesign.github.io/img/wc/hero-1246.webp", "author": {"@type": "Person", "name": "Jon Ander", "jobTitle": "Product designer", "url": "https://jonanderdesign.github.io/", "sameAs": ["https://www.linkedin.com/in/jon-ander-saenz/"], "address": {"@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES"}, "worksFor": {"@type": "Organization", "name": "Factorial"}, "knowsAbout": ["Product design", "B2B software", "HR software", "AI products", "Agentic workflows", "Prototyping in code", "Design systems"]}, "publisher": {"@type": "Person", "name": "Jon Ander", "jobTitle": "Product designer", "url": "https://jonanderdesign.github.io/", "sameAs": ["https://www.linkedin.com/in/jon-ander-saenz/"], "address": {"@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES"}, "worksFor": {"@type": "Organization", "name": "Factorial"}, "knowsAbout": ["Product design", "B2B software", "HR software", "AI products", "Agentic workflows", "Prototyping in code", "Design systems"]}}</script>
-<style>
-:root[data-theme="dark"]{--bg:#141414;--plate:#1c1c1c}
-html[data-theme="dark"],html[data-theme="dark"] body{background:#141414}
-</style>
+<meta name="theme-color" content="#050706">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050706'/%3E%3Ctext x='16' y='24' font-family='Arial,sans-serif' font-weight='700' font-size='22' text-anchor='middle' fill='%23e9efe6'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/case.css">
+<script>{ const c = document.documentElement.classList; c.add('js'); try { if (localStorage.theme === 'light') c.add('light'); if (sessionStorage.landing) c.add('landing'); sessionStorage.removeItem('landing') } catch {} }</script>
 </head>
 <body>
-<div class="page inv case-page">
+<canvas id="fog" aria-hidden="true"></canvas>
+<canvas id="veil" aria-hidden="true"></canvas>
+<svg hidden aria-hidden="true"><symbol id="arrow" viewBox="0 0 34 12"><path d="M0 6h33M27.5.8 33 6l-5.5 5.2"/></symbol></svg>
+
 <header class="top">
-  <div class="center bar">
-    <a class="brand strong" href="../../#top">Jon Ander<span class="dot" aria-hidden="true">.</span></a>
-    <div class="tools" id="sitemenu">
-      <nav class="cluster" style="--c:var(--space-s)" aria-label="Main"><a class="nav-home" href="../../#top">Home</a><a class="nav-work" href="../../#work" data-nav aria-current="true">Work</a><a href="../../about.html" data-nav>About</a><a href="#contact">Contact</a></nav>
-      <div class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><span class="sep" aria-hidden="true">/</span><a href="../../es/work/workforce-culture/" lang="es" hreflang="es" title="Versión en español">ES</a></div>
-      <div class="cluster" style="--c:var(--space-3xs)">
-      <button class="ib" id="themeBtn" type="button"></button>
-      <button class="ib" id="fxBtn" type="button"></button>
-      </div>
-    <button class="menu-btn ib" id="menuBtn" type="button" aria-expanded="false" aria-controls="sitemenu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div>
-  </div>
+  <a href="../../">Jon Ander</a>
+  <nav>
+    <a href="../../#work" aria-current="true">Work</a>
+    <a href="../../#about">About</a>
+    <a href="https://jonanderdesign.github.io/Jon-Ander-Saenz-Vega-CV.pdf">CV</a>
+    <div class="tools"><button id="theme" aria-label="Light theme" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2"/><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z"/></svg></button><button id="motion" aria-label="Pause the effects" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="pause" d="M6 3v12M12 3v12"/><path class="play" d="M5 2.8 15 9 5 15.2z"/></svg></button></div>
+    <div class="lang"><a href="../../es/work/workforce-culture/" lang="es" hreflang="es" aria-label="Español">es</a><span aria-label="English">en</span></div>
+  </nav>
 </header>
+
 <main>
-  <header class="chead cs-wc center stack" style="--s:var(--space-m)">
-    <div class="chead-nav"><a class="label back" href="../../#work"><i aria-hidden="true">←</i> All work</a><span class="label">Case · Factorial</span></div>
-    <h1 class="display ctitle"><span class="gl gx" data-text="Workforce Culture." data-land>Workforce Culture<span class="dot" aria-hidden="true">.</span></span></h1>
-    <p class="statement cstory">Factorial bought a culture assessment that ran as a product of its own. <b>I made it part of Factorial</b>, without any answer becoming traceable to the person who gave it.</p>
-    <figure class="fig hero-art">
-      <a class="zoom heroshot tap" href="../../img/wc/profile-2396.webp" data-zoom="../../img/wc/profile-1198.webp 1x, ../../img/wc/profile-2396.webp 2x" data-w="1198" aria-label="Open the whole screen at full size">
-        <picture>
-          <source media="(max-width:46rem)" srcset="../../img/wc/coverm-700.webp?v=carmin 700w, ../../img/wc/coverm-1400.webp?v=carmin 1400w" sizes="100vw" width="700" height="280">
-          <img src="../../img/wc/hero-1326.webp?v=carmin" srcset="../../img/wc/hero-1326.webp?v=carmin 1326w, ../../img/wc/hero-2652.webp?v=carmin 2652w" sizes="(min-width:64rem) 1326px, 100vw" width="1326" height="506" alt="The culture profile in Organisation, on the Workforce culture tab: the culture type Modular House with its drawing, its three traits, and the survey it comes from, answered by 112 of 119 people." fetchpriority="high">
-        </picture>
-      </a>
-      <figcaption>The culture profile a company reads when a survey closes.</figcaption>
-    </figure>
-    <div class="canvas-foot">
-      <div class="sidebar overview" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-        <p class="side label strong">Overview</p>
-        <div class="main stack" style="--s:var(--space-s)">
-          <dl class="facts">
-            <div><dt>Role</dt><dd>Product designer, also acting as product manager: what ships, in what order, and what we leave out</dd></div>
-            <div><dt>What I did</dt><dd>A working prototype on Factorial’s own components, where each piece lives, filtered results that stay anonymous, and both sides of hiring</dd></div>
-            <div><dt>Company</dt><dd>Factorial, HR software</dd></div>
-            <div><dt>Team</dt><dd>Two engineers and me day to day, with my manager, the product design director</dd></div>
-            <div><dt>When</dt><dd>September to November 2026, <b>launched 17&nbsp;November</b></dd></div>
-          </dl>
-          <p class="nda">Screens on this page use invented data.</p>
-        </div>
-      </div>
-    </div>
-  </header>
-  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-context">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <div class="side stack" style="--s:var(--space-m)">
-        <h2 id="h-context" class="display chap">The problem</h2>
-      </div>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>In September Factorial bought a product that measures a company’s culture with a survey and scores candidates against it. It ran on its own, even sending candidates its own questionnaire outside any hiring process. My job was to make it part of Factorial: the survey employees answer, the profile the company reads, and the fit of someone applying for a job.</p>
-        </div>
-      </div>
-    </div>
-    <div class="conds">
-      <p><b>No answer can be traced to the person who gave it, however the results are filtered.</b> That was the condition still open when the design started, and the one that cost the most.</p>
-    </div>
-  </section>
-  <section class="csec center stack room" style="--s:var(--space-l)" aria-labelledby="h-code">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <div class="side stack" style="--s:var(--space-m)">
-        <h2 id="h-code" class="display chap">How I designed it</h2>
-        <h3 class="sub">Every screen was drawn with the components Factorial’s engineers already ship.</h3>
-      </div>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>I design with Claude Code, in two steps. First a canvas, where versions sit side by side: the results page went through seven, in three rounds. Then the chosen version becomes a clickable prototype in code.</p>
-          <p>I held every screen to what Factorial’s design system already has, charts included, so what I showed could be built as it stood.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full canvas">
-      <a class="zoom tap" href="../../img/wc/canvas-5081.webp" data-zoom="../../img/wc/canvas-2652.webp 1x, ../../img/wc/canvas-5081.webp 2x" data-w="2652" aria-label="Open the canvas at full size"><img src="../../img/wc/canvas-1326.webp" srcset="../../img/wc/canvas-1326.webp 1326w, ../../img/wc/canvas-2652.webp 2652w" sizes="(min-width:64rem) 1326px, calc(100vw - 2rem)" width="1326" height="866" alt="The design canvas: the results page today and in versions A to G across three rounds, and below it three ways to place the assistant’s suggested actions, with B, separate cards, marked as chosen." loading="lazy" decoding="async"></a>
-      <figcaption>The design canvas: seven versions of the results page in three rounds, and three ways to place the actions the AI assistant suggests.</figcaption>
-    </figure>
-  </section>
-  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-where">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <div class="side stack" style="--s:var(--space-m)">
-        <h2 id="h-where" class="display chap">Where it lives</h2>
-        <h3 class="sub">The survey sits with HR’s other surveys, the profile with the people, and each links to the other.</h3>
-      </div>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>Factorial’s main menu holds only what people use every day, and a culture profile is read once or twice, after a survey closes. So the assessment has no entry of its own: each piece went where the people who use it already work.</p>
-          <p>The survey is something HR runs, so it went into Engagement with every other employee survey. The profile describes the company’s people, so it went into Organisation, next to them. It opens on the company’s culture type, here Modular House, explained in full under <i>Read more</i>. Splitting it had a cost, and someone on the Recruitment team hit it three weeks later: a survey in one place, its result in another. I closed it with a card at the end of every finished survey that links to its profile, and a link back on the profile.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx fx-1">
-      <div class="fx-s" style="--w:1199"><a class="zoom tap" href="../../img/wc/profile-open-2398.webp" data-zoom="../../img/wc/profile-open-1199.webp 1x, ../../img/wc/profile-open-2398.webp 2x" data-w="1199"><img src="../../img/wc/profile-open-1199.webp" srcset="../../img/wc/profile-open-1199.webp 1199w, ../../img/wc/profile-open-2398.webp 2398w" sizes="(min-width:64rem) 1032px, calc(100vw - 2rem)" width="1199" height="795" alt="The culture profile in Organisation, on the Workforce culture tab next to People and Teams: the culture type Modular House with Read more open, explaining in two columns how work gets done, leadership and development, shared values, and colleagues and atmosphere; below, the survey it came from, answered by 112 of 119 people, and a View survey button." loading="lazy" decoding="async"></a></div>
-      <figcaption>The profile in Organisation, next to the people, with its culture type opened and a link back to its survey.</figcaption>
-    </figure>
-  </section>
-  <section class="csec center stack room" style="--s:var(--space-l)" aria-labelledby="h-reads">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <div class="side stack" style="--s:var(--space-m)">
-        <h2 id="h-reads" class="display chap">What the company reads</h2>
-        <h3 class="sub">The survey’s results keep the method’s shape, against the spec.</h3>
-      </div>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>The spec, the written plan engineering builds from, asked for the overview every Factorial survey opens with, built around response rates. I kept a mixed one: what the method produces, the culture type and its eight pillars, keeps the method’s shape; who answered keeps Factorial’s. That is the page that shipped.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx fx-1">
-      <div class="fx-s" style="--w:890"><a class="zoom tap" href="../../img/wc/results-1780.webp" data-zoom="../../img/wc/results-890.webp 1x, ../../img/wc/results-1780.webp 2x" data-w="890"><img src="../../img/wc/results-890.webp" srcset="../../img/wc/results-890.webp 890w, ../../img/wc/results-1780.webp 1780w" sizes="(min-width:64rem) 768px, calc(100vw - 2rem)" width="890" height="785" alt="The shipped results page: participation by group, then the eight pillars with each group’s average and their agreement." loading="lazy" decoding="async"></a></div>
-      <figcaption>What shipped: who answered, then the eight pillars.</figcaption>
-    </figure>
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub">Factorial calculates the score; One, its assistant, only writes what it means.</h3>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>The method came with the product: eight pillars, the areas of culture it scores, and eighteen culture types. Under the EU AI Act the results have to be explainable, so the team settled early that Factorial calculates every number and One, Factorial’s AI assistant, only writes what the result means and suggests actions from what people answered.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx fx-1">
-      <div class="fx-s" style="--w:1199"><a class="zoom tap" href="../../img/wc/profile-read-2398.webp" data-zoom="../../img/wc/profile-read-1199.webp 1x, ../../img/wc/profile-read-2398.webp 2x" data-w="1199"><img src="../../img/wc/profile-read-1199.webp" srcset="../../img/wc/profile-read-1199.webp 1199w, ../../img/wc/profile-read-2398.webp 2398w" sizes="(min-width:64rem) 1032px, calc(100vw - 2rem)" width="1199" height="913" alt="The culture profile: four actions suggested by One as cards in two columns, then a line chart of the eight pillars comparing employees and managers." loading="lazy" decoding="async"></a></div>
-      <figcaption>On the profile: One’s suggested actions as separate cards, then the eight pillars, employees against managers.</figcaption>
-    </figure>
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub">Who sees the profile is a permission each company sets.</h3>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>Asking a whole workforce about its culture and never showing them the answer makes no sense, and no fixed default suits every company. So seeing the profile is a permission of its own, in the settings where a company already decides who sees what.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx fx-1">
-      <div class="fx-s" style="--w:1199"><a class="zoom tap" href="../../img/wc/permission-cards-2398.webp" data-zoom="../../img/wc/permission-cards-1199.webp 1x, ../../img/wc/permission-cards-2398.webp 2x" data-w="1199"><img src="../../img/wc/permission-cards-1199.webp" srcset="../../img/wc/permission-cards-1199.webp 1199w, ../../img/wc/permission-cards-2398.webp 2398w" sizes="(min-width:64rem) 1032px, calc(100vw - 2rem)" width="1199" height="410" alt="Settings, Permissions, Default employees, Workforce culture: one permission to see the company culture profile, and a separate one for surveys, for themselves or for the whole company." loading="lazy" decoding="async"></a></div>
-      <figcaption>Who can see the profile, set as a permission.</figcaption>
-    </figure>
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub">The culture types are named after houses. I renamed two and drew all eighteen for Factorial.</h3>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>The method names each of its eighteen culture types after a house, and two of those names read badly. Country House became Stone House, after feedback on how it sounds in Portuguese, and Van became Modular House, so it would not read as living in a van. Then I drew all eighteen from the shapes of Factorial’s brand: its logo and its isotype.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx fx-1">
-      <div class="fx-s" style="--w:890"><a class="zoom" href="../../img/wc/houses-1780.webp" data-zoom="../../img/wc/houses-890.webp 1x, ../../img/wc/houses-1780.webp 2x" data-w="890"><img src="../../img/wc/houses-890.webp" srcset="../../img/wc/houses-890.webp 890w, ../../img/wc/houses-1780.webp 1780w" sizes="(min-width:64rem) 768px, calc(100vw - 2rem)" width="890" height="698" alt="Nine basic shapes and nine colours, and below them six of the culture houses drawn with them: a stone house, a lighthouse, a houseboat, a tree house, a windmill and a greenhouse." loading="lazy" decoding="async"></a></div>
-      <figcaption>The shapes and colours, and six of the eighteen houses, Stone House first.</figcaption>
-    </figure>
-  </section>
-  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-anon">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <div class="side stack" style="--s:var(--space-m)">
-        <h2 id="h-anon" class="display chap">Keeping answers anonymous</h2>
-        <h3 class="sub">However the results are filtered, any two views differ by at least three people.</h3>
-      </div>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>Groups with fewer than three answers were already hidden. With two filters combined, one person’s answers could still be worked out, and an engineer on the team wanted the filters out for that reason. I kept them, and made them work for real in the prototype with one rule: a group with fewer than three answers does not count, and if what is left out adds up to one or two, the next smallest group goes too. Same Overview screen, no new ones. The engineer agreed, and it shipped that way. Comparing teams was left for later, so as not to hold back the first version.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx fx-1">
-      <div class="fx-s" style="--w:890"><a class="zoom tap" href="../../img/wc/small-group-1780.webp" data-zoom="../../img/wc/small-group-890.webp 1x, ../../img/wc/small-group-1780.webp 2x" data-w="890"><img src="../../img/wc/small-group-890.webp" srcset="../../img/wc/small-group-890.webp 890w, ../../img/wc/small-group-1780.webp 1780w" sizes="(min-width:64rem) 768px, calc(100vw - 2rem)" width="890" height="500" alt="The survey results filtered by one team: employees 22 of 22, managers shown as fewer than 3 answers, and a warning that the managers’ answers cannot be shown because it could reveal who answered." loading="lazy" decoding="async"></a></div>
-      <figcaption>What replaces the answers when a group is too small.</figcaption>
-    </figure>
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub">Because the prototype computed real totals, anonymity could be tested, not argued.</h3>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>On 6 October I ran several AI agents over the prototype and set them to review it as what it is: something a salesperson walks a customer through, edge cases included, not a working replica. Among what they found: answers still showing in side panels after the main view had hidden a small group.</p>
-          <p>On 29 October, with a team and an office filtered together, the total said seven answers and the groups on screen added up to six: subtracting one from the other told you the only manager had answered. This is a <i>differencing attack</i>, and it only shows once totals are really computed. I would not leave it in, and it was fixed the same day in the three places it appeared.</p>
-        </div>
-      </div>
-    </div>
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub">Options with too few answers stay in the list, greyed out, with the reason.</h3>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>The first build hid the filter options that could never return anything. I asked for them to stay in the list, disabled, with the reason. An engineer then built that into the filter of Factorial’s design system, and I tested his build at real size before approving it.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx fx-o" style="--w:890;--dl:67.6%;--x:2.5%;--y:9.1%">
-      <div class="fx-st">
-        <div class="fx-s fx-pg"><a class="zoom" href="../../img/wc/filters-page-1780.webp" data-zoom="../../img/wc/filters-page-890.webp 1x, ../../img/wc/filters-page-1780.webp 2x" data-w="890"><img src="../../img/wc/filters-page-890.webp" srcset="../../img/wc/filters-page-890.webp 890w, ../../img/wc/filters-page-1780.webp 1780w" sizes="(min-width:64rem) 768px, calc(100vw - 2rem)" width="890" height="515" alt="The survey results page behind the filter menu." loading="lazy" decoding="async"></a></div>
-        <div class="fx-s fx-dl"><a class="zoom tap" href="../../img/wc/filters-menu-1204.webp" data-zoom="../../img/wc/filters-menu-602.webp 1x, ../../img/wc/filters-menu-1204.webp 2x" data-w="602" aria-label="Open the filter menu at full size"><img src="../../img/wc/filters-menu-602.webp" srcset="../../img/wc/filters-menu-602.webp 602w, ../../img/wc/filters-menu-1204.webp 1204w" sizes="(min-width:64rem) 520px, 100vw" width="602" height="393" alt="The filter menu by team: Administration is greyed out, and a note reads that values with too few responses cannot be selected, to keep answers anonymous." loading="lazy" decoding="async"></a></div>
-      </div>
-      <figcaption>A team with too few answers stays in the list, greyed out, with a note saying why.</figcaption>
-    </figure>
-  </section>
-  <section class="csec center stack room" style="--s:var(--space-l)" aria-labelledby="h-hiring">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <div class="side stack" style="--s:var(--space-m)">
-        <h2 id="h-hiring" class="display chap">In hiring</h2>
-        <h3 class="sub">Once a company has its profile, each candidate can be measured against it.</h3>
-      </div>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>In Factorial the questionnaire became part of the hiring the company already runs, in three steps. This side was designed with the rest but was not part of the 17 November release.</p>
-        </div>
-      </div>
-    </div>
-    <div class="steps">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub">The company adds it as a step of the job.</h3>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>Factorial’s ATS moves candidates through stages, with actions that fire when someone reaches one. The assessment became one of those actions, set inside the job: on the first stage it goes out with the application, on a later one by email. Until the company has its culture profile, the option shows greyed out.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx fx-1">
-      <div class="fx-s" style="--w:1199"><a class="zoom tap" href="../../img/wc/pipeline-2398.webp" data-zoom="../../img/wc/pipeline-1199.webp 1x, ../../img/wc/pipeline-2398.webp 2x" data-w="1199"><span class="markbox"><img src="../../img/wc/pipeline-1199.webp" srcset="../../img/wc/pipeline-1199.webp 1199w, ../../img/wc/pipeline-2398.webp 2398w" sizes="(min-width:64rem) 1032px, calc(100vw - 2rem)" width="1199" height="540" alt="A job’s hiring pipeline in Factorial: the first stage, New, carries the culture assessment, sent to candidates when they enter it; Screening, Interview, Assessment, Offer and Hired follow." loading="lazy" decoding="async"><span class="mark" aria-hidden="true" style="--ml:45.3%;--mt:26.6%;--mw:54.0%;--mh:15.9%"></span></span></a></div>
-      <figcaption>The culture assessment as an action on one stage of the job.</figcaption>
-    </figure>
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub">The candidate answers straight after applying.</h3>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>The screen that used to say thank you now confirms the application and asks for one more step, with a button to continue. The questionnaire carries the company’s logo and none of Factorial’s navigation: the candidate is not a Factorial user.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx pair">
-      <div class="pair-g">
-        <div class="fx-s"><a class="zoom tap" href="../../img/wc/cand-start-1400.webp" data-zoom="../../img/wc/cand-start-700.webp 1x, ../../img/wc/cand-start-1400.webp 2x" data-w="700"><img src="../../img/wc/cand-start-700.webp" srcset="../../img/wc/cand-start-700.webp 700w, ../../img/wc/cand-start-1400.webp 1400w" sizes="(min-width:48rem) 495px, calc(100vw - 2rem)" width="700" height="438" alt="The first screen of the questionnaire: the company’s logo, the title Culture assessment, 24 questions, about 4 minutes and a deadline, on a whole screen without Factorial’s navigation." loading="lazy" decoding="async"></a></div>
-        <span class="pair-a" aria-hidden="true">→</span>
-        <div class="fx-s"><a class="zoom tap" href="../../img/wc/cand-q-1400.webp" data-zoom="../../img/wc/cand-q-700.webp 1x, ../../img/wc/cand-q-1400.webp 2x" data-w="700"><img src="../../img/wc/cand-q-700.webp" srcset="../../img/wc/cand-q-700.webp 700w, ../../img/wc/cand-q-1400.webp 1400w" sizes="(min-width:48rem) 495px, calc(100vw - 2rem)" width="700" height="438" alt="One question of the questionnaire, answered on a scale from 1 to 6 between known and structured tasks and unknown challenges, over the whole screen, without Factorial’s navigation." loading="lazy" decoding="async"></a></div>
-      </div>
-      <figcaption>The questionnaire, with the company’s logo and no Factorial navigation: its first screen, then a question.</figcaption>
-    </figure>
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-      <h3 class="side sub">The recruiter sees the fit in the list, where candidates are compared.</h3>
-      <div class="main stack" style="--s:var(--space-s)">
-        <div class="ctext">
-          <p>In the list, the fit is a column of its own, still next to the AI score the product already gave each applicant; the goal is a single fit score. In each candidate’s panel it comes second, straight after the summary, with the breakdown behind <i>View more</i>.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="fig full fx fx-o" style="--w:1199;--dl:52.8%;--x:44.4%;--y:51%">
-      <div class="fx-st">
-        <div class="fx-s fx-pg"><a class="zoom" href="../../img/wc/list-2398.webp" data-zoom="../../img/wc/list-1199.webp 1x, ../../img/wc/list-2398.webp 2x" data-w="1199"><span class="markbox"><img src="../../img/wc/list-1199.webp" srcset="../../img/wc/list-1199.webp 1199w, ../../img/wc/list-2398.webp 2398w" sizes="(min-width:64rem) 1032px, calc(100vw - 2rem)" width="1199" height="750" alt="The candidate list of a job, with a Cultural fit column showing percentages, not sent, pending and expired states, next to a separate AI score column." loading="lazy" decoding="async"><span class="mark" aria-hidden="true" style="--ml:78.2%;--mt:14.6%;--mw:9.6%;--mh:31.5%"></span></span></a></div>
-        <div class="fx-s fx-dl"><a class="zoom tap" href="../../img/wc/fit-piece-1266.webp" data-zoom="../../img/wc/fit-piece-633.webp 1x, ../../img/wc/fit-piece-1266.webp 2x" data-w="633" aria-label="Open the panel detail at full size"><img src="../../img/wc/fit-piece-633.webp" srcset="../../img/wc/fit-piece-633.webp 633w, ../../img/wc/fit-piece-1266.webp 1266w" sizes="(min-width:64rem) 545px, 100vw" width="633" height="360" alt="From a candidate’s panel: after the summary, Cultural fit, 88% match with your culture, with a View more button." loading="lazy" decoding="async"></a></div>
-      </div>
-      <figcaption>Cultural fit as a column in the candidate list, and in the candidate’s panel.</figcaption>
-    </figure>
-    </div>
-  </section>
-  <section class="csec center stack" style="--s:var(--space-l)" aria-labelledby="h-result">
-    <div class="sidebar" style="--side:16rem;--min:55%;--g:var(--space-s) var(--space-l)">
-    <h2 id="h-result" class="side display chap">Result</h2>
-    <div class="main stack" style="--s:var(--space-s)">
-      <p class="result">The prototype came before the product, and the product followed it.</p>
-      <ul class="wins">
-        <li><b>Sales used it from early October,</b> weeks before the product was built.</li>
-        <li><b>Engineering built from it.</b> The pull request for the integration says “as in the prototype”.</li>
-        <li><b>It shipped on 17 November</b> as an add-on, with the anonymity rule in its filters; the launch announcement presents the filters.</li>
-      </ul>
-      <p class="ctext">Next after the launch: reading the culture by legal entity, by office and by team, switching from one culture to another, and comparing two groups.</p>
-    </div>
-    </div>
-  </section>
-  <section class="csec center stack" style="--s:var(--space-s)" aria-label="Next project">
-    <a class="next stack" href="../../work/subsidy-filings/" style="--s:var(--space-2xs)">
-      <span class="label">Next project</span>
-      <span class="display nt"><span class="gl gx" data-text="Subsidy Filings">Subsidy Filings</span></span>
-      <span class="go">View project <i aria-hidden="true">→</i></span>
-    </a>
-    <a class="label back" href="../../#work"><i aria-hidden="true">←</i> All work</a>
-  </section>
-</main>
-<footer class="contact center stack" id="contact" style="--s:var(--space-m)">
-  <p class="label strong">Contact</p>
-  <div class="cluster" style="--c:var(--space-xs) var(--space-xl)">
-    <a class="big display t6" href="https://www.linkedin.com/in/jon-ander-saenz/" target="_blank" rel="noopener"><span class="gl gx" data-text="LinkedIn">LinkedIn</span> <span>↗</span></a>
-    <a class="big display t6" href="mailto:jasve90@gmail.com"><span class="gl gx" data-text="Email">Email</span> <span>↗</span></a>
-    <a class="big display t6" href="../../Jon-Ander-Saenz-Vega-CV.pdf" target="_blank" rel="noopener"><span class="gl gx" data-text="CV">CV</span> <span>↗</span></a>
+<header class="opening">
+  <p class="crumb"><a href="../../#second"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> All work</a><span>Case · Factorial</span></p>
+  <div class="lead">
+    <svg class="num" aria-hidden="true"><mask id="inside-02"><rect x="-10%" y="-10%" width="120%" height="120%" fill="#fff"/><text y=".85em">02</text></mask><text y=".85em" mask="url(#inside-02)">02</text></svg>
+    <h1 class="name">Workforce Culture</h1>
+    <p class="what">Factorial bought a culture survey that ran as a product of its own. <b>I made it part of Factorial</b>, without any answer becoming traceable to the person who gave it.</p>
   </div>
-  <div class="foot label"><span>© 2026 Jon Ander · Product designer</span></div>
-</footer>
-</div>
-<script src="../../js/site.js?v=202611281653"></script>
+  <figure class="hero">
+    <a class="solid zoom lines" href="../../img/wc-profile-2396.webp" aria-label="Open the whole profile at full size" data-width="1198">
+      <img src="../../img/wc-hero-2396.webp" width="2396" height="1194" srcset="../../img/wc-hero-1198.webp 1198w, ../../img/wc-hero-2396.webp 2396w" sizes="(max-width: 1099px) 92vw, 64vw" alt="The culture profile in Organisation, on the Workforce culture tab: the culture type Modular House with its drawing, its three traits, and the survey it comes from, answered by 112 of 119 people. Below it the summary starts, with the main reading of each part." fetchpriority="high">
+    </a>
+    <figcaption>The culture profile a company reads when a survey closes.</figcaption>
+  </figure>
+  <script>
+  /* coming from Work, the screen still fills the window: here it goes back to its place */
+  if (document.documentElement.classList.contains('landing')) {
+    const a = document.querySelector('.hero .solid'), b = a.getBoundingClientRect();
+    if (innerWidth > 1099) a.firstElementChild.removeAttribute('srcset'); /* the file that Work has already loaded */
+    a.animate([{ transform: `translate(${-b.left}px, ${-b.top}px) scale(${Math.max(innerWidth / b.width, innerHeight / b.height)})` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.5, 0, .1, 1)' })
+      .finished.finally(() => document.documentElement.classList.remove('landing'));
+  }
+  </script>
+  <p class="down" aria-hidden="true">Scroll</p>
+</header>
+
+<section class="part overview">
+  <div class="row">
+    <div class="head">
+      <h2>Overview</h2>
+    </div>
+    <div class="body">
+      <dl class="facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Product designer</dd>
+        </div>
+        <div>
+          <dt>What I did</dt>
+          <dd>A working prototype on Factorial’s own components: where each piece lives, filtered results that stay anonymous, what the AI assistant says about them, and both sides of hiring</dd>
+        </div>
+        <div>
+          <dt>Company</dt>
+          <dd>Factorial, HR software</dd>
+        </div>
+        <div>
+          <dt>Team</dt>
+          <dd>Two engineers and me day to day, with my manager, the product design director</dd>
+        </div>
+        <div>
+          <dt>When</dt>
+          <dd>September to November 2026. <b>Live on 17&nbsp;November</b>, in hiring from 4&nbsp;December</dd>
+        </div>
+        <div>
+          <dt>Result</dt>
+          <dd><b>Shipped as an add-on, built by engineering from the prototype</b>, which Sales had used since October</dd>
+        </div>
+      </dl>
+      <p class="note">For confidentiality, the screens use invented data and some are shown only in part. <span class="tap">Tap one to enlarge it.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="context">
+  <div class="row">
+    <div class="head">
+      <h2 id="context">The problem</h2>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>In September Factorial bought a product that measures a company’s culture with a survey and scores candidates against it. It ran on its own, even sending candidates its own questionnaire outside any hiring process. My job was to make it part of Factorial: the survey employees answer, the profile the company reads, and the fit of someone applying for a job.</p>
+      </div>
+      <div class="text">
+        <p class="point">No answer can be traced to the person who gave it, however the results are filtered.</p>
+        <p>That was still unsolved when the design started, and it took the most work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="code">
+  <div class="row">
+    <div class="head">
+      <h2 id="code">How I designed it</h2>
+      <h3>I start from what the person needs to leave with, and work back to the screen.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>First, what they have to decide and what they need to know to decide it. Then, what Factorial already has: a new screen is almost never new from end to end, so I reuse the structure people know and design what is missing. In the culture survey, the questionnaire and the list of answers are the ones every Factorial survey has; only the results page is new.</p>
+        <p>I design with AI on Factorial’s own design system. I connected its components to the canvas, so I work with the same pieces engineers build with, and I keep the version that best helps the person decide. It becomes a prototype in code, and some of it I also built in the product, through pull requests.</p>
+      </div>
+    </div>
+  </div>
+  <figure class="across">
+    <a class="solid zoom" href="../../img/wc-canvas-5081.webp" aria-label="Open the design canvas at full size" data-width="2540">
+      <img src="../../img/wc-canvas-2652.webp" width="1326" height="866" srcset="../../img/wc-canvas-1326.webp 1326w, ../../img/wc-canvas-2652.webp 2652w" sizes="(max-width: 1099px) 92vw, 90vw" alt="The design canvas: several versions of the results page side by side, and below them three ways to place the assistant’s suggested actions, with B, separate cards, marked as chosen." loading="lazy">
+    </a>
+    <figcaption>The design canvas: versions of the results page side by side, and different ways to show the actions the AI assistant suggests.</figcaption>
+  </figure>
+</section>
+
+<section class="part" aria-labelledby="where">
+  <div class="row">
+    <div class="head">
+      <h2 id="where">Where it lives</h2>
+      <h3>The survey sits with HR’s other surveys, the profile with the people, and each links to the other.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>Factorial’s main menu holds only what people use every day, and a culture profile is read once or twice, after a survey closes. So the assessment has no entry of its own: each piece went where the people who use it already work.</p>
+        <p>The survey is something HR runs, so it went into Engagement with every other employee survey. The profile describes the company’s people, so it went into Organisation, next to them. It opens on the company’s culture type, here Modular House, explained in full under <i>Read more</i>. Splitting it had a cost, and someone on the Recruitment team hit it: a survey in one place, its profile in another. I closed it with a card at the end of every finished survey that links to its profile, and a link back on the profile.</p>
+      </div>
+      <figure class="screen" style="--w: 1199;">
+        <a class="solid zoom" href="../../img/profile-open-2398.webp" aria-label="Open the whole profile at full size" data-width="1199">
+          <img src="../../img/profile-open-2398.webp" width="1199" height="795" srcset="../../img/profile-open-1199.webp 1199w, ../../img/profile-open-2398.webp 2398w" sizes="(max-width: 1099px) 92vw, 64vw" alt="The culture profile in Organisation, on the Workforce culture tab next to People and Teams: the culture type Modular House with Read more open, explaining in two columns how work gets done, leadership and development, shared values, and colleagues and atmosphere; below, the survey it came from, answered by 112 of 119 people, and a View survey button." loading="lazy">
+        </a>
+        <figcaption>The profile in Organisation, next to the people, with its culture type opened and a link back to its survey.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="reads">
+  <div class="row">
+    <div class="head">
+      <h2 id="reads">What the company reads</h2>
+      <h3>The results page combines the method’s scores with Factorial’s participation figures.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>The method came with the product: eight pillars, the areas of culture it scores, and eighteen culture types. The spec, the written plan engineering builds from, asked for the overview every Factorial survey opens with, built around response rates. I combined the two: the culture type and the pillars keep the method’s shape; participation keeps Factorial’s. That is the page that shipped.</p>
+      </div>
+      <figure class="screen" style="--w: 902;">
+        <a class="solid zoom" href="../../img/wc-results-1780.webp" aria-label="Open the results page at full size" data-width="890">
+          <img src="../../img/wc-results-1780.webp" width="890" height="785" srcset="../../img/wc-results-890.webp 890w, ../../img/wc-results-1780.webp 1780w" sizes="(max-width: 1099px) 92vw, 64vw" alt="The shipped results page: participation by group, then the eight pillars with each group’s average and their agreement." loading="lazy">
+        </a>
+        <figcaption>What shipped: participation, then the eight pillars.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="row">
+    <div class="head">
+      <h3>Factorial calculates the score; One, its AI assistant, explains it.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>The results also affect hiring, so every number has to be explainable. The team settled early that Factorial calculates them and One never does. What was left to design was what One says and how far it can go.</p>
+        <p>On the page, One does two things: it sums up what people wrote in the open questions, and it picks four actions from the method’s own list, so it never improvises advice. The actions come right after the page’s summary, with the scores below as the evidence.</p>
+      </div>
+      <figure class="screen" style="--w: 1199;">
+        <a class="solid zoom" href="../../img/wc-profile-read-2398.webp" aria-label="Open this part of the profile at full size" data-width="1199">
+          <img src="../../img/wc-profile-read-2398.webp" width="1199" height="913" srcset="../../img/wc-profile-read-1199.webp 1199w, ../../img/wc-profile-read-2398.webp 2398w" sizes="(max-width: 1099px) 92vw, 64vw" alt="The culture profile: four actions suggested by One as cards in two columns, then a line chart of the eight pillars comparing employees and managers." loading="lazy">
+        </a>
+        <figcaption>On the profile: One’s suggested actions as separate cards, then the eight pillars, employees against managers.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="row">
+    <div class="head">
+      <h3>The assistant should only say what the results can back up.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>Anyone who can see the profile can also ask One about it. For each question, I wrote down what the person should come away with and compared it with what One answered. It described companies with the generic text of their culture type, mentioned gaps between employees and managers without their size, and offered follow-ups the survey couldn’t answer.</p>
+        <p>I worked on the two things behind an answer: One’s skill, the instructions it follows on this subject, and the data it receives. Now it separates what is typical of the type from what this company answered, gives the figure for every gap, says so first when too few people have answered, and only offers questions the results can answer. In this conversation no individual answer reaches it, and small groups arrive already hidden.</p>
+        <p><b>How it was checked.</b> With evals: a fixed set of questions, reworded, in English and Spanish, including the ones One has to refuse. Each was asked many times and checked against the profile’s data, and a change only stayed if the answers stayed correct. The engineer who built the skill reviewed my changes and took them into the product before launch.</p>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="head">
+      <h3>Who sees the profile is a permission each company sets.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>Asking a whole workforce about its culture and never showing them the answer makes no sense, and no fixed default suits every company. So seeing the profile is a permission of its own, in the settings where a company already decides who sees what.</p>
+      </div>
+      <figure class="screen" style="--w: 1199;">
+        <a class="solid zoom" href="../../img/wc-permission-cards-2398.webp" aria-label="Open the permission at full size" data-width="1199">
+          <img src="../../img/wc-permission-cards-2398.webp" width="1199" height="410" srcset="../../img/wc-permission-cards-1199.webp 1199w, ../../img/wc-permission-cards-2398.webp 2398w" sizes="(max-width: 1099px) 92vw, 64vw" alt="Settings, Permissions, Default employees, Workforce culture: one permission to see the company culture profile, and a separate one for surveys, for themselves or for the whole company." loading="lazy">
+        </a>
+        <figcaption>Who can see the profile, set as a permission.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="row">
+    <div class="head">
+      <h3>The culture types are named after houses. I renamed two and drew all eighteen for Factorial.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>The method names each of its eighteen culture types after a house, and two of those names read badly. Country House became Stone House, after feedback on how it sounds in Portuguese, and Van became Modular House, so it would not read as living in a van. Then I drew all eighteen from the shapes of Factorial’s brand: its logo and its symbol.</p>
+      </div>
+      <figure class="screen" style="--w: 902;">
+        <a class="solid zoom" href="../../img/wc-houses-1780.webp" aria-label="Open the houses at full size" data-width="890">
+          <img src="../../img/wc-houses-1780.webp" width="890" height="698" srcset="../../img/wc-houses-890.webp 890w, ../../img/wc-houses-1780.webp 1780w" sizes="(max-width: 1099px) 92vw, 64vw" alt="Nine basic shapes and nine colours, and below them six of the culture houses drawn with them: a stone house, a lighthouse, a houseboat, a tree house, a windmill and a greenhouse." loading="lazy">
+        </a>
+        <figcaption>The shapes and colours, and six of the eighteen houses, Stone House first.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="anon">
+  <div class="row">
+    <div class="head">
+      <h2 id="anon">Keeping answers anonymous</h2>
+      <h3>Groups too small to stay anonymous are hidden, and no total gives them away.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>Groups with fewer than three answers were already hidden. With two filters combined, one person’s answers could still be worked out, and an engineer on the team wanted the filters out for that reason. I kept them, and made them work for real in the prototype with one rule: fewer than three answers never show, and if the answers left out add up to one or two, the next smallest group is left out too, so nobody can be worked out by subtraction. Same results page, no new screens. The engineer agreed, and it shipped that way. Comparing teams was left for later, so as not to hold back the first version.</p>
+      </div>
+      <figure class="screen" style="--w: 902;">
+        <a class="solid zoom" href="../../img/wc-small-group-1780.webp" aria-label="Open the filtered results at full size" data-width="890">
+          <img src="../../img/wc-small-group-1780.webp" width="890" height="500" srcset="../../img/wc-small-group-890.webp 890w, ../../img/wc-small-group-1780.webp 1780w" sizes="(max-width: 1099px) 92vw, 64vw" alt="The survey results filtered by one team: employees 22 of 22, managers shown as fewer than 3 answers, and a warning that the managers’ answers cannot be shown because it could reveal who answered." loading="lazy">
+        </a>
+        <figcaption>What replaces the answers when a group is too small. Employees still show, because no total here includes the managers.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="row">
+    <div class="head">
+      <h3>Because the prototype computed real totals, anonymity could be tested, not argued.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>On 29 October the prototype still leaked: with a team and an office filtered together, the total and the groups on screen did not match, and the difference was the only manager. This is a <i>differencing attack</i>, and the real totals are what made it visible. I would not leave it in, and it was fixed the same day in the three places it appeared.</p>
+      </div>
+      <figure class="figures two" aria-label="What the numbers gave away before the fix, and after it">
+        <p class="label">One team and one office, filtered together</p>
+        <div class="grid">
+          <div>
+            <strong class="number">7 − 6 = 1</strong>
+            <p>Before: the total counted everyone. One subtraction told you that the only manager had answered.</p>
+          </div>
+          <div class="key">
+            <strong class="number">6 − 6 = 0</strong>
+            <p>After: the total counts only the groups on screen. There is nothing left to subtract.</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+  <div class="row">
+    <div class="head">
+      <h3>Options with too few answers stay in the list, greyed out, with the reason.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>The first build hid the filter options that could never return anything. I asked for them to stay in the list, disabled, with the reason. An engineer then built that into the filter of Factorial’s design system, and I tested his build at real size before approving it.</p>
+      </div>
+      <figure class="screen" style="--w: 902;">
+        <div class="pile menu">
+          <a class="solid zoom page" href="../../img/wc-filters-page-1780.webp" aria-label="Open the results page behind the menu at full size" data-width="890">
+            <img src="../../img/wc-filters-page-1780.webp" width="890" height="515" srcset="../../img/wc-filters-page-890.webp 890w, ../../img/wc-filters-page-1780.webp 1780w" sizes="(max-width: 1099px) 92vw, 64vw" alt="The survey results page behind the filter menu." loading="lazy">
+          </a>
+          <a class="solid zoom popup" href="../../img/wc-filters-menu-1204.webp" aria-label="Open the filter menu at full size" data-width="602">
+            <img src="../../img/wc-filters-menu-1204.webp" width="602" height="393" alt="The filter menu by team: Administration is greyed out, and a note reads that values with too few responses cannot be selected, to keep answers anonymous." loading="lazy">
+          </a>
+        </div>
+        <figcaption>A team with too few answers stays in the list, greyed out, with a note saying why.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="hiring">
+  <div class="row">
+    <div class="head">
+      <h2 id="hiring">In hiring</h2>
+      <h3>Once a company has its profile, each candidate can be measured against it.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>In Factorial the questionnaire became part of the hiring the company already runs, in three steps. It was designed with the rest and went live on 4 December.</p>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="head">
+      <h3><small>Step 1</small>The company adds it to one stage of the job.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>Factorial’s ATS moves candidates through stages, with actions that fire when someone reaches one. The assessment became one of those actions: the company chooses the stage. Until it has its culture profile, the option shows greyed out.</p>
+      </div>
+      <figure class="screen" style="--w: 1199;">
+        <a class="solid zoom piece" style="--from: -9.26%; --ratio: 2.795;" href="../../img/wc-pipeline-2398.webp" aria-label="Open the hiring stages at full size" data-width="1199">
+          <img src="../../img/wc-pipeline-2398.webp" width="1199" height="540" srcset="../../img/wc-pipeline-1199.webp 1199w, ../../img/wc-pipeline-2398.webp 2398w" sizes="(max-width: 1099px) 92vw, 64vw" alt="A job’s hiring pipeline in Factorial: the first stage, New, carries the culture assessment, sent to candidates when they enter it; Screening, Interview, Assessment, Offer and Hired follow." loading="lazy">
+          <span class="mark" style="left: 45.3%; top: 7.6%; width: 53.6%; height: 20%;"></span>
+        </a>
+        <figcaption>The culture assessment as an action on one stage of the job.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="row">
+    <div class="head">
+      <h3><small>Step 2</small>The candidate answers at the stage the company chose.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>The questionnaire arrives by email when they reach it. It carries the company’s logo and none of Factorial’s navigation: the candidate is not a Factorial user.</p>
+      </div>
+    </div>
+  </div>
+  <figure class="across">
+    <div class="grid pair">
+      <a class="solid zoom" href="../../img/wc-cand-start-1400.webp" aria-label="Open the first screen of the questionnaire at full size" data-width="700">
+        <img src="../../img/wc-cand-start-1400.webp" width="700" height="438" srcset="../../img/wc-cand-start-700.webp 700w, ../../img/wc-cand-start-1400.webp 1400w" sizes="(max-width: 1099px) 92vw, 44vw" alt="The first screen of the questionnaire: the company’s logo, the title Culture assessment, 24 questions, about 4 minutes and a deadline, on a whole screen without Factorial’s navigation." loading="lazy">
+      </a>
+      <a class="solid zoom" href="../../img/wc-cand-q-1400.webp" aria-label="Open a question of the questionnaire at full size" data-width="700">
+        <img src="../../img/wc-cand-q-1400.webp" width="700" height="438" srcset="../../img/wc-cand-q-700.webp 700w, ../../img/wc-cand-q-1400.webp 1400w" sizes="(max-width: 1099px) 92vw, 44vw" alt="One question of the questionnaire, answered on a scale from 1 to 6 between known and structured tasks and unknown challenges, over the whole screen, without Factorial’s navigation." loading="lazy">
+      </a>
+    </div>
+    <figcaption>The questionnaire, with the company’s logo and no Factorial navigation: its first screen, then a question.</figcaption>
+  </figure>
+  <div class="row">
+    <div class="head">
+      <h3><small>Step 3</small>The recruiter sees the fit in the list, where candidates are compared.</h3>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>In the list, the fit is a column of its own, still next to the AI score the product already gave each applicant; the goal is a single fit score. In each candidate’s panel it comes second, straight after the summary, with the breakdown behind <i>View more</i>.</p>
+      </div>
+      <figure class="screen" style="--w: 1199;">
+        <a class="solid zoom" href="../../img/wc-list-2398.webp" aria-label="Open the candidate list at full size" data-width="1199">
+          <img src="../../img/wc-list-2398.webp" width="1199" height="750" srcset="../../img/wc-list-1199.webp 1199w, ../../img/wc-list-2398.webp 2398w" sizes="(max-width: 1099px) 92vw, 64vw" alt="The candidate list of a job, with a Cultural fit column showing percentages, not sent, pending and expired states, next to a separate AI score column." loading="lazy">
+          <span class="mark" style="left: 78.2%; top: 14.6%; width: 9.6%; height: 84.6%;"></span>
+        </a>
+        <a class="solid zoom piece" style="--w: 633; --from: -27.8%; --ratio: 4.396;" href="../../img/wc-fit-piece-1266.webp" aria-label="Open the candidate’s panel at full size" data-width="633">
+          <img src="../../img/wc-fit-piece-1266.webp" width="633" height="360" srcset="../../img/wc-fit-piece-760.webp 760w, ../../img/wc-fit-piece-1266.webp 1266w" sizes="(max-width: 1099px) 92vw, 64vw" alt="From a candidate’s panel: after the summary, Cultural fit, 88% match with your culture, with a View more button." loading="lazy">
+        </a>
+        <figcaption>Cultural fit as a column in the candidate list, and in the candidate’s panel.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="result">
+  <div class="row">
+    <div class="head">
+      <h2 id="result">Result</h2>
+    </div>
+    <div class="body">
+      <p class="point">It has been live since 17&nbsp;November, and part of hiring since 4&nbsp;December: too early to measure its effect.</p>
+      <ul class="wins">
+        <li><b>It shipped with the anonymity rule</b> in its filters, as an add-on.</li>
+        <li><b>Engineering built it from the prototype,</b> with the same components.</li>
+        <li><b>Sales used the prototype from early October,</b> weeks before the product was built.</li>
+        <li><b>I also took on the roadmap sketch</b> for what came next; there was no product manager at the time.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="next" aria-label="Next project">
+  <a class="lead" href="../subsidy-filings/"><span class="label">Next project</span><svg class="num" aria-hidden="true"><mask id="inside-01"><rect x="-10%" y="-10%" width="120%" height="120%" fill="#fff"/><text y=".85em">01</text></mask><text y=".85em" mask="url(#inside-01)">01</text></svg><span class="name">Subsidy Filings</span><span class="open">View project</span></a>
+  <a class="hero solid lines" href="../subsidy-filings/" tabindex="-1" aria-hidden="true">
+    <img src="../../img/cf-hero-2392.webp" width="2392" height="1192" srcset="../../img/cf-hero-1196.webp 1196w, ../../img/cf-hero-2392.webp 2392w" sizes="(max-width: 1099px) 92vw, 64vw" alt="" loading="lazy">
+  </a>
+  <div class="contact" id="contact">
+    <h2 class="sr">Contact</h2>
+    <a href="https://www.linkedin.com/in/jon-ander-saenz/">LinkedIn</a>
+    <a href="mailto:jasve90@gmail.com">Email</a>
+    <a href="https://jonanderdesign.github.io/Jon-Ander-Saenz-Vega-CV.pdf">CV</a>
+  </div>
+  <p class="copyright">© 2026 Jon Ander · Product designer</p>
+</section>
+</main>
+
+<dialog id="zoom" aria-label="Screen at full size"><button>Close</button><img alt=""></dialog>
+<script src="../../js/fog.js"></script>
+<script src="../../js/case.js"></script>
 </body>
 </html>
