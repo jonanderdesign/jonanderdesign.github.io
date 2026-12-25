@@ -1,0 +1,84 @@
+/* Shared by every page: type, colour, the grid and the menu */
+@font-face { font-family: Hanken; font-weight: 300; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/hanken-grotesk@5/files/hanken-grotesk-latin-300-normal.woff2) }
+@font-face { font-family: Hanken; font-weight: 400; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/hanken-grotesk@5/files/hanken-grotesk-latin-400-normal.woff2) }
+@font-face { font-family: Hanken; font-weight: 700; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/hanken-grotesk@5/files/hanken-grotesk-latin-700-normal.woff2) }
+
+/* Drawn on 1440 x 810: --x and --y are one px of that drawing, --u is the smaller one, --b sizes the project block, --r is the size of what is read.
+   Compact (phones, upright tablets, very low windows) is drawn on 390 wide: --m is one px of that. The same query lives in home.js */
+:root {
+  --ink: #e9efe6; --paper: #0a0e0c; --ground: #050706; --soft: color-mix(in srgb, var(--ink) 80%, transparent);
+  --x: calc(100vw / 1440); --y: calc(100vh / 810); --u: min(var(--x), var(--y)); --b: min(var(--x), calc(1.4 * var(--y))); --r: max(var(--u), .93px);
+  --side: calc(80 * var(--x)); --bar: calc(56 * var(--y));
+}
+.light { --ink: #0a0e0c; --paper: #f3f6f5; --ground: #9ca5a7; --soft: color-mix(in srgb, var(--ink) 84%, transparent) }
+@media (orientation: portrait), (max-width: 1099px), (max-height: 559px) {
+  :root { --m: clamp(.9px, calc(100vw / 390), 1.3px); --u: var(--m); --r: var(--m); --side: calc(24 * var(--m)); --bar: calc(14 * var(--m)) }
+}
+@media (orientation: landscape) and (max-width: 1099px), (orientation: landscape) and (max-height: 559px) {
+  :root { --m: clamp(.95px, calc(100vh / 390), 1.15px); --side: calc(80 * var(--x)); --bar: calc(42 * var(--y)) }
+}
+
+* { margin: 0; box-sizing: border-box }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; scrollbar-width: none }
+html::-webkit-scrollbar { display: none }
+body { color: var(--ink); font: 400 calc(14 * var(--r))/1.42 Hanken, system-ui, sans-serif; overflow-x: clip }
+a, button { color: inherit; text-decoration: none; background: none; border: 0; font: inherit; padding: 0; cursor: pointer }
+ul, ol { list-style: none; padding: 0 }
+img { display: block; width: 100%; height: auto }
+[hidden] { display: none }
+:focus-visible { outline: 1px solid currentColor; outline-offset: .35em }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+#fog { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block }
+@supports (height: 1lvh) { #fog { height: 100lvh } }
+html:not(.js) #fog { display: none }
+
+/* a project: its number and its name, the same in Work and in its case */
+.num { font-weight: 300; font-size: calc(34 * var(--b)); line-height: 1; margin: calc(-5 * var(--b)) 0 calc(8 * var(--b)) calc(1 * var(--b)) }
+.name { font-weight: 700; font-size: calc(62 * var(--b)); line-height: .94; letter-spacing: -.045em; width: min-content; margin-left: calc(-3 * var(--b)) }
+/* the names are longer in Spanish */
+:lang(es) .name { font-size: calc(46 * var(--b)); line-height: 1 }
+
+/* the menu */
+.top { position: fixed; z-index: 5; left: var(--side); right: var(--side); top: var(--bar); height: calc(28 * var(--u)); display: flex; align-items: center; font-size: calc(14 * var(--r)); line-height: 1.42 }
+.top > a { font-weight: 700; font-size: calc(15 * var(--r)) }
+.top nav { position: absolute; left: calc(552 * var(--x)); right: 0; display: flex; justify-content: space-between; align-items: center }
+.top a, .tools button { position: relative; white-space: nowrap }
+.top a:hover, .top [aria-current] { text-decoration: underline; text-underline-offset: .58em }
+/* the target is bigger than the word */
+.top a::after, .tools button::after { content: ''; position: absolute; inset: calc(-18 * var(--u)) calc(-20 * var(--u)) }
+.tools { display: flex; gap: calc(20 * var(--u)); align-items: center }
+.tools button::after { inset-inline: calc(-10 * var(--u)) }
+.lang { display: flex; gap: calc(12 * var(--u)); align-items: center }
+.lang span { display: grid; place-items: center; width: calc(27 * var(--r)); aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--paper) }
+.lang a::after { inset: calc(-18 * var(--u)) calc(-10 * var(--u)) calc(-18 * var(--u)) calc(-20 * var(--u)) }
+html:not(.js) #motion { display: none } /* nothing moves there */
+.tools svg { display: block; width: calc(18 * var(--r)) }
+#theme circle, #motion path { fill: none; stroke: currentColor; stroke-width: 1.4 }
+#theme path { fill: currentColor }
+#motion .pause { stroke-width: 1.9 }
+/* two bars while it moves; a triangle when it is paused */
+:root:not(.paused) #motion .play, .paused #motion .pause { stroke: none }
+@media (orientation: portrait), (max-width: 1099px), (max-height: 559px) {
+  .top nav { position: static; margin-left: auto; gap: calc(17 * var(--m)) }
+  .lang { gap: calc(8 * var(--m)) }
+  .tools { gap: calc(15 * var(--m)) }
+  .top a::after, .tools button::after { inset: calc(-12 * var(--m)) calc(-7.5 * var(--m)) }
+  .lang a::after { inset: calc(-12 * var(--m)) calc(-6 * var(--m)) }
+  .num { font-size: calc(26 * var(--m)); margin: 0 0 calc(8 * var(--m)) calc(1 * var(--m)) }
+  .name { font-size: calc(52 * var(--m)) }
+  :lang(es) .name { font-size: calc(38 * var(--m)) }
+}
+/* held upright there is just enough room for all of it in one line */
+@media (orientation: portrait) {
+  .top nav { gap: calc(10 * var(--m)) }
+  .tools { gap: calc(10 * var(--m)) }
+  .lang { gap: calc(5 * var(--m)) }
+  .tools button::after { inset-inline: calc(-5 * var(--m)) }
+}
+@media (orientation: portrait) and (max-width: 350px) { .top { --r: .82px } .top nav { gap: 6px } }
+@media (orientation: landscape) and (max-width: 1099px), (orientation: landscape) and (max-height: 559px) {
+  .name { font-size: calc(40 * var(--m)) }
+  :lang(es) .name { font-size: calc(34 * var(--m)) }
+  .top { --r: max(min(var(--x), 100vh / 810), .86px) }
+  .top nav { position: absolute; margin: 0; gap: 0 } /* spread out, as on the desktop */
+}

@@ -1,157 +1,122 @@
-@media (min-width:48rem){.top nav a{min-inline-size:0;justify-content:normal}}
-.intro .label,.work-head .label,.contact>.label,.foot{font-size:.75rem}
-.intro{padding-block:var(--space-l-2xl) var(--space-l)}
-@media (min-width:48rem){.intro{min-block-size:calc(100svh - var(--hdr,4.5rem) - var(--space-l-2xl) - var(--space-l));justify-content:center}}
-@media (min-width:48rem) and (max-height:56rem){.intro{padding-block-start:var(--space-l);min-block-size:calc(100svh - var(--hdr,4.5rem) - var(--space-l) - var(--space-l))}
-.intro{--photo:clamp(5rem,2rem + 6vw,7.5rem)}}
-.names{margin:0;font-weight:inherit;max-inline-size:100%}
-.names .line{display:block}
-.names .display{font-weight:700;letter-spacing:-.02em;line-height:.86}
-.names .sign{text-align:right;margin-block-start:var(--space-2xs)}
-.names .sign .display{font-size:var(--step-4)}
-.bottom{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-m-l)}
-.bottom .band{flex:1 1 30rem;align-items:flex-start}
-.band .statement{font-size:var(--step-1);line-height:1.38;letter-spacing:-.005em;max-inline-size:38ch}
-.cue{display:inline-flex;align-items:center;gap:var(--space-xs);text-decoration:none;color:var(--fg);margin-inline-start:auto}
-.cue .cue-t{display:flex;flex-direction:column;align-items:flex-end;line-height:1.5;font-size:.75rem}
-.cue .cue-t b{font-weight:600}
-.cue .arr{display:grid;place-items:center;inline-size:var(--space-xl);block-size:var(--space-xl);border:1px solid var(--control);border-radius:50%;font-size:var(--step-1)}
-.cue .arr i{font-style:normal;display:block;animation:cueDown 2.4s cubic-bezier(.45,0,.2,1) infinite}
-@keyframes cueDown{0%,55%,100%{transform:translateY(0);opacity:1}70%{transform:translateY(.45em);opacity:0}71%{transform:translateY(-.45em);opacity:0}85%{transform:translateY(0);opacity:1}}
-.cue:hover .arr{background:var(--surface)}
-.cue:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-.rm .cue .arr i{animation:none}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-html.lock{overflow:hidden;scroll-behavior:auto}
-@media (max-width:47.99rem){.band{display:block}
-.band>.side{float:left;margin:0 var(--space-s) var(--space-2xs) 0;shape-outside:circle(50%)}
-.band>.main{display:block}
-.band::after{content:"";display:block;clear:both}
-.band .photo{inline-size:4.5rem}
-.cue{display:none}}
-.contact{padding-block:var(--space-l-2xl) var(--space-l)}
-.contact .big{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:.25em;row-gap:var(--space-2xs);min-block-size:2.75rem}
-.contact .big .arr{font-stretch:100%}
-.addr{flex-basis:100%;font-size:.75rem;line-height:1.3;color:var(--muted);text-transform:none;letter-spacing:.01em}
-.contact .big:hover .addr,.contact .big:focus-visible .addr{color:var(--fg)}
-.foot{display:flex;justify-content:center;text-align:center;flex-wrap:wrap;gap:var(--space-xs);padding-block:var(--space-l) var(--space-m)}
-.pmeta{font-size:.8125rem;color:var(--muted);margin-block-start:var(--space-2xs)}
-.pstory,.statement{text-wrap:pretty}
-.pstory{text-wrap:balance;max-inline-size:52ch;margin-block-start:var(--space-3xs)}
-.go{font-size:var(--step-0)}
-.work{padding-block:var(--space-l-2xl) var(--space-l)}
-#work{scroll-margin-top:calc(var(--hdr,4.5rem) + var(--space-s) - var(--space-l-2xl))}
-#contact{scroll-margin-top:calc(var(--hdr,4.5rem) + var(--space-s) - var(--space-l-2xl))}
-@media (max-width:47.99rem){#work,#contact{scroll-margin-top:calc(var(--space-s) - var(--space-l-2xl))}}
-.work-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-s);flex-wrap:wrap}
-.proj{text-decoration:none;color:inherit;position:relative}
-.proj:hover{text-decoration:none}
-.proj:focus-visible{outline:2px solid var(--fg);outline-offset:var(--space-2xs)}
-.case{inset:var(--hdr,4.5rem) 0 0 0}
-html.lock .top{position:sticky;top:0}
-.case-page{min-block-size:auto}
-#cmain{overflow-x:clip}
-.names .line .display{line-height:.84}
-.names .sign{margin-block-start:var(--space-xs)}
-.names .sign .display{font-size:var(--step-3)}
-.band .statement{font-size:var(--step-0);line-height:1.5;max-inline-size:40ch}
-.contact .cluster{display:grid;gap:var(--space-s)}
-.contact .big{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.2em;font-size:var(--step-8);line-height:.9}
-.contact .big .addr{margin-inline-start:auto;font-size:.75rem;line-height:1.3;align-self:baseline}
-@media (max-width:47.99rem){.contact .big{font-size:var(--step-6)}
-.contact .big .addr{margin-inline-start:0;flex-basis:100%;padding-block-end:var(--space-s)}}
-.cutx .base{clip-path:inset(-.3em -.3em 49% -.3em);transform:translateX(-.025em);text-shadow:-.022em 0 var(--sig-m),.022em 0 var(--sig-c)}
-.cutx .ct{position:absolute;left:0;top:0;right:0;white-space:inherit;pointer-events:none;clip-path:inset(54% -.3em -.3em -.3em);transform:translateX(.035em);text-shadow:-.022em 0 var(--sig-m),.022em 0 var(--sig-c)}
-.ct{display:none}
-.cutx .ct{display:block}
-.ct::after{content:attr(data-t);content:attr(data-t) / ""}
-.cutx.busy .base{clip-path:none;transform:none;text-shadow:none}
-.cutx.busy .ct{opacity:0}
-.names .line .display{font-stretch:62%;line-height:.84}
-.names .sign{text-align:left;margin-block-start:var(--space-s)}
-.names .sign .display{font-size:var(--step-4)}
-@media (min-width:48rem){.intro{display:grid;grid-template-columns:minmax(0,1fr) 24rem;grid-template-areas:"names aside" "names cue";column-gap:var(--space-l-2xl);row-gap:var(--space-m);align-content:center}
-.intro .names{grid-area:names;align-self:center}
-.intro .bottom{display:contents}
-.intro .band{grid-area:aside;display:block;align-self:start}
-.intro .band>.side{margin-block-end:var(--space-s)}
-.intro .band .statement{font-size:var(--step-0);line-height:1.5}
-.intro .cue{grid-area:cue;align-self:end;justify-self:start;margin:0}}
-@media (max-width:47.99rem){.band>.side{float:none;margin:0 0 var(--space-s)}}
-.proj{-webkit-tap-highlight-color:transparent}
-.cutx .base{clip-path:none;transform:none;text-shadow:none}
-.cutx .ct{display:none}
-.work-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-s)}
-.work-head .wk{margin:0;font-stretch:62%;font-weight:700;text-transform:uppercase;line-height:.84;letter-spacing:-.01em}
-#work{padding-top:96px}
-@media (max-width:47.99rem){#work{padding-top:48px}
-.top{position:sticky;top:0;z-index:20}}
-.work-head .wk{font-size:2rem;font-weight:700;letter-spacing:0;line-height:1}
-#work{padding-top:72px}
-:root{--d24:24px;--d48:48px;--d96:96px;--d192:192px}
-@media (max-width:47.99rem){:root{--d48:32px;--d96:64px;--d192:112px}}
-#work{padding-top:var(--d96)}
-.work-head{margin-bottom:var(--d48)}
-.contact{padding-top:var(--d96);margin-top:0}
-.contact .big.display{font-size:var(--step-6)}
-.cutx .base{clip-path:none;transform:none;text-shadow:none}
-.cutx .ct{display:none}
-.kb{ display:flex; flex-direction:column; gap:var(--space-2xl, 4.5rem) }
-.kx.kb a.kbr{ position:relative; isolation:isolate; display:block; overflow:hidden; text-decoration:none; background:var(--tone); color:#fff; padding:var(--space-l) var(--space-l) 0; border-radius:16px }
-.kx.kb a.kbr:focus-visible{ outline:3px solid var(--fg); outline-offset:4px }
-.kb .pmeta,.kb .pstory,.kb .kbresult{ margin:0 }
-.kb .kbhead{ display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-s) }
-.kx.kb .kxt{ margin:0; line-height:.88; font-size:min(clamp(2.6rem, 1rem + 6vw, 7.5rem), 13vh); min-inline-size:0; color:#fff }
-.kx.kb .kxa{ font-size:var(--step-3); color:#fff; transition:transform .4s cubic-bezier(.2,.8,.2,1) }
-.kb a.open .kxa{ transform:rotate(-45deg) }
-.kb .pmeta{ margin-block:var(--space-s) var(--space-2xs) }
-.kx.kb .pmeta,.kx.kb .pmeta *,.kx.kb dt{ color:rgb(255 255 255/.82) }
-.kb .pstory{ max-inline-size:72ch; font-size:var(--step-0) }
-.kb .kbresult{ margin-block-start:var(--space-s); font-family:var(--mono); font-size:.8125rem; line-height:1.5; padding-block-start:var(--space-2xs); border-block-start:1px solid rgb(255 255 255/.35); max-inline-size:90ch }
-.kx.kb .pstory,.kx.kb .pstory b,.kx.kb .kbresult,.kx.kb .kbresult b,.kx.kb dd,.kx.kb .kbview,.kx.kb .kbview b{ color:#fff }
-.kb .kbmore{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .55s cubic-bezier(.65,0,.35,1) }
-.kb a.open .kbmore{ grid-template-rows:1fr }
-.kb .kbclip{ min-block-size:0; overflow:hidden }
-.kb .kbinfo{ padding-block-start:var(--space-s) }
-.kb dl{ margin:0; display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); gap:var(--space-m) }
-.kb dt{ font-family:var(--mono); font-size:.75rem; margin-block-end:.25rem }
-.kb dd{ margin:0; font-size:1rem; line-height:1.4 }
-.kb .kbview{ display:inline-block; margin-block-start:var(--space-s) }
-.kb dl>div,.kb .kbview{ opacity:0; transform:translateY(12px); transition:opacity .15s linear, transform 0s .15s }
-.kb a.open dl>div,.kb a.open .kbview{ opacity:1; transform:none; transition:opacity .35s .15s, transform .5s .15s cubic-bezier(.2,.8,.2,1) }
-.kb .kbstrip{ display:block; position:relative; margin-inline:max(-7.55%, -87px) -7.55%; max-inline-size:1326px }
-.kb .kbshot{ display:block }
-.kb .kbshot img{ display:block; inline-size:100%; block-size:auto }
-.kb .kxscan{ position:absolute; inset:0; pointer-events:none; opacity:0; background:repeating-linear-gradient(180deg, var(--tone) 0 2px, transparent 2px 4px) }
-.kb a.kbhit .kbshot{ animation:kb-w .32s steps(1,end) both }
-.kb a.kbhit .kxscan{ animation:kb-s .32s steps(1,end) both }
-@keyframes kb-w{
-  0%{ opacity:1; transform:translateX(-1.2%) }
-  25%{ transform:translateX(1.6%) }
-  50%{ transform:translateX(-.5%) }
-  75%{ transform:translateX(.4%) }
-  100%{ opacity:1; transform:none } }
-@keyframes kb-s{ 0%{ opacity:.5 } 25%{ opacity:.3 } 50%{ opacity:.15 } 75%,100%{ opacity:0 } }
-.kx.kb a.kbpre .kbshot{ opacity:0 }
-.vtx{ position:fixed; inset:var(--hdr, 4.5rem) 0 0 0; z-index:85; pointer-events:none; overflow:hidden; --fg:#fff; --blend:screen }
-.vtx[hidden]{ display:none }
-.vtx>i{ position:absolute; inset-inline:0; background:var(--tone) }
-.vtx>i.j{ box-shadow:inset 3px 0 0 var(--sig-m,#ff2bd6), inset -3px 0 0 var(--sig-c,#00e5ff) }
-.vtx>b{ position:absolute; display:none; background:repeating-linear-gradient(180deg, var(--tone) 0 var(--w,0px), transparent var(--w,0px) 4px) }
-.vtx .vtxt,.vtx .vtxt .gl,.vtx .vtxt .base{ color:#fff }
-html.vtx-on .top{ z-index:90 }
-@media (max-width:62rem), (hover:none){.kb{ gap:var(--space-l) }
-.kx.kb a.kbr{ padding-inline:var(--space-s) }
-.kx.kb .kxt{ font-size:clamp(2.2rem, 1rem + 7vw, 4rem) }
-.kb .kbmore{ grid-template-rows:1fr; transition:none }
-.kb dl{ grid-template-columns:minmax(0,1fr); gap:var(--space-2xs) }
-.kb dl>div,.kb .kbview{ opacity:1; transform:none; transition:none }
-.kb .kbinfo{ padding-block-end:var(--space-s) }
-.kx.kb a.kbr{ display:flex; flex-direction:column }
-.kb .kbstrip{ flex:none }
-.kb .kbresult{ margin-block-start:var(--space-xs) }}
-.rm .kb *{ transition:none !important; animation:none !important }
-.rm .kx.kb a.kbpre .kbshot{ opacity:1 }
-@media (prefers-reduced-motion: reduce){.kb *{ transition:none !important; animation:none !important }
-.kx.kb a.kbpre .kbshot{ opacity:1 }}
+/* The home. With .js the page is a stage: each part is laid out here, where it is read, and home.js draws it in that same place.
+   Without it (no script or no WebGL) it is a plain document: the first block */
+html:not(.js) .top { position: relative; left: 0; right: 0; top: 0; margin: 28px 6vw 0 } /* the menu goes with the page: it never covers it */
+html:not(.js) main { padding: 9vh 6vw 10vh; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12vh }
+html:not(.js) :is(#stage, #track, .down, .next) { display: none }
+html:not(.js) h1.sr { position: static; width: auto; height: auto; clip-path: none; font-size: max(9vmin, 30px); line-height: 1.2 }
+html:not(.js) .social { display: flex; gap: 1em; margin-top: 2em }
+html:not(.js) .social svg { width: 1.4em }
+html:not(.js) .project { display: block; margin-bottom: 10vh }
+html:not(.js) :is(.name, .title) { font-size: max(7vmin, 28px); line-height: 1.1 }
+html:not(.js) main p { max-width: 60ch; margin-top: 1em }
+html:not(.js) .portrait { width: auto; max-width: min(400px, 100%); margin-top: 2em }
+html:not(.js) .jobs { margin: 2em 0 }
+html:not(.js) .jobs li { display: grid; grid-template-columns: 6em minmax(0, 18em) auto; margin-top: .5em }
+html:not(.js) .contact a { margin-right: 1.5em; text-decoration: underline }
+
+.social svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 1.3 }
+.open { text-decoration: underline; text-underline-offset: .3em }
+.more { display: block; margin-top: calc(10 * var(--r)) }
+.nowrap { white-space: nowrap }
+
+/* the stage */
+#stage { position: fixed; top: 0; width: 1px; height: 100vh; visibility: hidden }
+@supports (height: 1svh) { #stage { height: 100svh } }
+.js :is(.intro, .down, .social, .next, .project, .title, .bio, .jobs, .portrait) { position: fixed; z-index: 2 }
+/* the picture shows it; the page stays on top, transparent, to be clicked, selected and read aloud */
+.live :is(main, .top) *, .live .top { color: transparent; text-decoration-color: transparent !important }
+.live :is(svg, main img) { opacity: 0 }
+.live .lang span { background: none }
+.live :focus-visible { outline-color: var(--ink) }
+.live ::selection { background: color-mix(in srgb, var(--ink) 30%, transparent) }
+.live :is(.intro, .down, .social, .next, .project, .title, .bio, .jobs, .portrait, .contact):not(.on), .live .contact:not(.on) a { pointer-events: none }
+/* until the picture is ready, only the cover: the rest is laid out in the same place */
+.js:not(.live) :is(.project, .next, .title, .bio, .jobs, .portrait, .contact) { visibility: hidden }
+
+/* cover */
+.js .intro { left: var(--side); top: calc(676 * var(--y)); width: max(calc(410 * var(--u)), 27.2em) }
+.js .down { left: 50%; transform: translateX(-50%); top: calc(676 * var(--y)); cursor: pointer }
+.js .down::after { content: ''; position: absolute; inset: -14px -20px }
+.js .social { left: var(--side); top: calc(768 * var(--y)); display: flex; gap: calc(20 * var(--u)) }
+.js .social a { position: relative; width: calc(18 * var(--r)) }
+.js .social a::after { content: ''; position: absolute; inset: calc(-12 * var(--u)) calc(-10 * var(--u)) }
+
+/* Work: one block. What is read and the screen, side by side, start and end on the same lines */
+.js .project { display: flex; flex-direction: column; align-items: flex-start; left: var(--side); top: calc(192 * var(--y)); width: calc(1159 * var(--b)); height: calc(398 * var(--b)); --t: max(var(--b), .8px) }
+.js .what { margin-top: auto; width: calc(320 * var(--b)); font-size: calc(15 * var(--t)); line-height: 1.4; text-wrap: pretty }
+.js .proof { margin-top: calc(14 * var(--b)); width: calc(320 * var(--b)); font-size: calc(18 * var(--t)); line-height: 1.32; text-wrap: balance }
+.js .open { margin-top: calc(14 * var(--b)); margin-bottom: calc(-2 * var(--b)); font-size: calc(14 * var(--t)); line-height: 1.45 }
+picture { display: contents }
+.shot { object-fit: cover }
+.js .shot { position: absolute; left: calc(360 * var(--b)); top: 0; width: calc(799 * var(--b)); height: calc(398.1 * var(--b)) }
+
+/* About: what is read on the left, in one piece; the photo on the right ends where the screens end */
+.js .title { left: calc(var(--side) - 3 * var(--b)); top: calc(192 * var(--y) - 9 * var(--b)); font-size: calc(62 * var(--b)); font-weight: 700; line-height: 1; letter-spacing: -.045em }
+.js .bio { left: var(--side); width: calc(500 * var(--u)); top: calc(192 * var(--y) + 305 * var(--u)); transform: translateY(-100%); font-size: max(calc(17 * var(--u)), 13.5px); line-height: 1.45; text-wrap: pretty }
+.js .jobs { left: var(--side); width: calc(500 * var(--u)); top: calc(192 * var(--y) + 361 * var(--u)) }
+.js .jobs ol { display: grid; gap: calc(13 * var(--u)) }
+.js .jobs li { display: grid; grid-template-columns: calc(112 * var(--u)) 1fr auto; align-items: baseline; line-height: 1 }
+.js .jobs span:last-child { text-align: right } /* Safari can leave the column wider than the date */
+.js .jobs b { font-weight: 400; font-size: calc(17 * var(--r)) }
+.js .jobs li:first-child b { font-weight: 700 }
+.portrait { object-fit: cover }
+.js .portrait { left: calc(var(--side) + 1160 * var(--b) - 398 * var(--u)); top: calc(192 * var(--y)); width: calc(398 * var(--u)); height: calc(498 * var(--u)) }
+.js .contact a { position: fixed; z-index: 2; font-size: 0 }
+
+/* Compact. The same path and the same rule: one column to read and, standing at the edge, what comes next.
+   A section that does not fit in the window moves up inside its own stop */
+@media (orientation: portrait), (max-width: 1099px), (max-height: 559px) {
+  :root { --column: min(calc(100vw - 2 * var(--side) - 52 * var(--m)), calc(400 * var(--m))); --page: 100vh }
+  @supports (height: 1svh) { :root { --page: 100svh } }
+  .js .intro { top: calc(var(--page) - 176 * var(--m)); width: min(calc(100vw - 2 * var(--side)), calc(440 * var(--m))); font-size: calc(16 * var(--m)); line-height: 1.42 }
+  .js .down { top: calc(var(--page) - 58 * var(--m)) }
+  .js .social { top: calc(var(--page) - 57 * var(--m)) }
+  .js .social a { width: calc(20 * var(--m)) }
+
+  .js .project { --b: var(--m); --t: var(--m); left: 0; top: 0; width: 100vw; height: auto; min-height: var(--page); justify-content: center; padding: calc(72 * var(--m)) var(--side) calc(56 * var(--m)) }
+  .js .what { width: var(--column); margin-top: calc(18 * var(--m)); font-size: calc(15 * var(--m)) }
+  .js .proof { width: var(--column); margin-top: calc(12 * var(--m)); text-wrap: pretty }
+  .js .open { margin: calc(12 * var(--m)) 0 calc(24 * var(--m)); font-size: calc(16 * var(--m)) }
+  .js .shot { position: static; width: 100%; height: auto; aspect-ratio: 2.007 }
+
+  .js .about { position: fixed; z-index: 2; left: 0; top: 0; width: 100vw; padding: calc(72 * var(--m)) var(--side) calc(56 * var(--m)); display: grid; grid-template-columns: var(--column); row-gap: calc(22 * var(--m)); pointer-events: none }
+  .js .about > :is(.title, .bio, .jobs, .portrait) { position: static; width: auto; height: auto; transform: none }
+  .js .about > .on, .js .about .on a { pointer-events: auto }
+  .js .title { font-size: calc(52 * var(--m)); margin-left: calc(-2 * var(--m)) }
+  .js .about > .portrait { order: 1; width: 100%; aspect-ratio: .8; max-width: calc(300 * var(--m)) }
+  .js .bio { order: 2; font-size: calc(16 * var(--m)) }
+  .js .jobs { order: 3 }
+  .js .jobs ol { gap: calc(16 * var(--m)) }
+  .js .jobs li { grid-template: 'where when' 'what what' / 1fr auto; row-gap: calc(5 * var(--m)); line-height: 1.2 }
+  .js .jobs span:last-child { grid-area: when }
+  .js .title, .js .bio, .js .jobs { z-index: auto }
+}
+/* a phone held upright: one column as wide as the window. What comes next lies under the screen, and the contact, at the end */
+@media (orientation: portrait) {
+  :root { --column: min(calc(100vw - 2 * var(--side)), calc(440 * var(--m))) }
+  .js .project { padding-bottom: calc(22 * var(--m)) }
+  .js .shot { margin-bottom: calc(68 * var(--m)) }
+  .js .about > .portrait { max-width: calc(360 * var(--m)) }
+  .js .about > .contact { order: 4; display: flex; gap: calc(30 * var(--m)); margin-top: calc(22 * var(--m)) }
+  .js .contact a { position: static; font-size: calc(26 * var(--m)); font-weight: 300; letter-spacing: -.012em; text-decoration: underline 1px }
+}
+/* a phone on its side: the desktop block, at a size that can be read */
+@media (orientation: landscape) and (max-width: 1099px), (orientation: landscape) and (max-height: 559px) {
+  /* the cover keeps the composition of the desktop: a short name, air, and a small paragraph down at the foot */
+  :root { --k: min(var(--x), var(--y)); --foot: min(calc(676 / 810 * var(--page)), calc(var(--page) - 100px)) }
+  .js .intro { top: var(--foot); width: min(max(calc(410 * var(--k)), 27.6em), calc(50vw - var(--side) - 34px)); font-size: max(calc(14 * var(--k)), 10.5px) }
+  .js .down { top: var(--foot); font-size: max(calc(14 * var(--k)), 10.5px) }
+  .js .social { top: min(calc(768 / 810 * var(--page)), calc(var(--page) - 32px)); gap: max(calc(20 * var(--k)), 14px) }
+  .js .social a { width: max(calc(18 * var(--k)), 15px) }
+  .js .project { display: grid; grid-template: repeat(5, auto) / calc(316 * var(--m)) minmax(0, calc((100vh - 96px) * 2.007)); column-gap: calc(28 * var(--m)); align-content: center; padding: calc(50 * var(--m)) calc(var(--side) + 50 * var(--m)) calc(28 * var(--m)) var(--side) }
+  .js .project > * { grid-column: 1 }
+  .js .what { width: auto; margin-top: calc(12 * var(--m)); font-size: calc(14 * var(--m)) }
+  .js .proof { width: auto; margin-top: calc(10 * var(--m)); font-size: calc(15 * var(--m)) }
+  .js .open { margin: calc(10 * var(--m)) 0 0; align-self: start }
+  .js .project .shot { grid-area: 1 / 2 / 6 / 3; align-self: start }
+  .js .about { grid-template: 'title photo' auto 'bio photo' auto 'jobs photo' 1fr / minmax(0, 420px) calc(230 * var(--m)); column-gap: calc(36 * var(--m)); row-gap: calc(14 * var(--m)); padding: calc(56 * var(--m)) calc(var(--side) + 50 * var(--m)) calc(28 * var(--m)) var(--side) }
+  .js .title { grid-area: title; font-size: calc(40 * var(--m)) }
+  .js .bio { grid-area: bio; font-size: calc(15 * var(--m)) }
+  .js .jobs { grid-area: jobs }
+  .js .portrait { grid-area: photo; align-self: start }
+}

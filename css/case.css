@@ -1,330 +1,274 @@
-:where(.case-page:has(.cs-fundae,.cs-wc)) .phead{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .pmeta{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;font-size:12.5px;color:var(--p-muted)}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .canvas{position:relative;margin-inline:calc(50% - 50vw);overflow:clip;display:grid;align-content:center;gap:var(--space-xl);padding-block:var(--space-l) var(--space-2xl)}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .canvas .ctitle{margin:0;font-size:var(--step-5)}
-@media (min-width:90rem){:where(.case-page:has(.cs-fundae,.cs-wc)) .canvas .ctitle{font-size:var(--step-6)}}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .lead{font-size:var(--step-2);line-height:1.2;letter-spacing:-.02em;max-inline-size:26ch;text-wrap:balance;color:var(--muted)}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .lead b{color:var(--fg);font-weight:600}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .canvas>.canvas-foot{inline-size:min(var(--page),100% - var(--gutter)*2)}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .canvas-foot .sidebar>.main{container-type:inline-size}
-@media (min-width:64rem){:where(.case-page:has(.cs-fundae,.cs-wc)) .canvas{min-block-size:92svh;padding-block:var(--space-xl) var(--space-2xl)}}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .fig.full{inline-size:100%}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .fig.wide{inline-size:min(100%,54rem)}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .fig.narrow{inline-size:min(100%,30rem)}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .fig.right{margin-inline-start:auto}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .fig.left{margin-inline-end:auto}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .say{font-size:var(--step-4); max-inline-size:14ch; margin-block:var(--space-m)}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .say span{color:var(--accent)}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .fig .cap{text-wrap:pretty}
-@supports (animation-timeline: view()){@media (prefers-reduced-motion: no-preference){html:not(.rm) :where(.case-page:has(.cs-fundae,.cs-wc)) .csec .steps .plate{animation:open-up linear both; animation-timeline:view(); animation-range:entry 0% entry 100%; transform-origin:center bottom}}}
-:where(:root:has(.cs-fundae,.cs-wc)) .zoombox:not(.pan) .zoomscroll{max-inline-size:100vw; max-block-size:100dvh; overflow:auto; overscroll-behavior:contain; padding:4.5rem var(--space-s) var(--space-s); display:grid; justify-items:center; align-content:safe center}
-:where(:root:has(.cs-fundae,.cs-wc)) .zoombox:not(.pan) img{max-block-size:none}
-:where(.case-page:has(.cs-fundae,.cs-wc)) .top nav a[aria-current]{background:var(--fg); color:var(--bg)}
-:where(.case-page:has(.cs-fundae,.cs-wc)) figure:has(a.zoom) > figcaption::after{content:none}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .csec{display:grid; grid-template-columns:16rem minmax(0,1fr); column-gap:var(--space-l); row-gap:var(--s,var(--space-l)); align-items:start}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > *{grid-column:2}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .sidebar{display:contents}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .sidebar > .side{grid-column:1}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .sidebar > .main{grid-column:2}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sub{margin:0; font-size:var(--step-1); font-weight:600; letter-spacing:-.01em; line-height:1.15; color:var(--fg); text-wrap:pretty}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sub em{display:block; font-style:normal; font-family:var(--mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-block-end:var(--space-2xs)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dec{border-block-start:0; padding-block:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .say{font-size:var(--step-4)}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .side.stack > .chap{line-height:.84}}
-@keyframes rule-fill-y{from{ transform:scaleY(0) } to{ transform:none }}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .plate{animation:open-up linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; transform-origin:center bottom}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .hero-art .heroshot{display:block; inline-size:100%; border-radius:10px; overflow:hidden; box-shadow:0 18px 50px -24px rgba(0,0,0,.45)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .hero-art .heroshot picture{display:block}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .hero-art .heroshot img{display:block; inline-size:100%; height:auto}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .hero-art .heroshot{animation:settle linear both; animation-timeline:view(); animation-range:exit 0% exit 60%; transform-origin:center top}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .sub em{animation:step-in linear both; animation-timeline:view(); animation-range:entry 0% entry 50%}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .canvas-foot{margin-block-start:var(--space-xl)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .canvas-foot::before{content:""; display:block; block-size:1px; background:var(--line); margin-block-end:var(--space-l); transform-origin:left center}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .canvas-foot::before{animation:rule-fill linear both; animation-timeline:view(); animation-range:entry 0% entry 80%; transform:scaleX(0)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .canvas-foot .overview .facts{border-block-start:0; padding-block-start:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:var(--space-xl); margin-block-start:var(--space-m); inline-size:100%}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp{position:relative; min-inline-size:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp + .sp{padding-inline-start:var(--space-xl)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp + .sp::before{content:""; position:absolute; inset-block:0; inset-inline-start:0; inline-size:1px; background:var(--line); transform-origin:center top}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split ul{list-style:none; margin:0; padding:0; display:grid; gap:var(--space-m)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split li{display:grid; gap:var(--space-3xs)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split b{font-size:var(--step-0); font-weight:600}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split span{font-size:var(--step--1); color:var(--muted); line-height:1.45}
-@media (max-width:48rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .split{grid-template-columns:minmax(0,1fr); row-gap:var(--space-l)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp + .sp{padding-inline-start:0; padding-block-start:var(--space-l)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp + .sp::before{inset:0 0 auto 0; inline-size:auto; block-size:1px}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp + .sp::before{animation-name:rule-fill; transform:scaleX(0); transform-origin:left center}}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp + .sp::before{animation:rule-fill-y linear both; animation-timeline:view(); animation-range:entry 5% entry 65%; transform:scaleY(0)}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .split li{animation:step-in linear both; animation-timeline:view(); animation-range:entry 10% entry 80%}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .chead + .csec::before{grid-column:1 / -1}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .hero-art{display:block}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .hero-art figcaption{max-inline-size:58ch; padding-block-start:var(--space-2xs)}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) img{max-inline-size:100%; block-size:auto}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .csec{min-inline-size:0}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .csec .main{min-inline-size:0}}
-@keyframes sweep{from{ clip-path:inset(0 100% 0 0) } to{ clip-path:inset(0 0 0 0) }}
-@keyframes draw{to{ stroke-dashoffset:0 }}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm-plate,.case-page:where(:has(.cs-fundae,.cs-wc)) .chain-plate{display:block; place-items:stretch}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm{display:block; inline-size:100%; block-size:auto; overflow:visible}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .n{fill:none; stroke:var(--line); stroke-width:1}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .n.on{stroke:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .t{fill:var(--fg); font-size:15px; font-weight:500; letter-spacing:-.005em}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .t.ta{fill:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .t.off{fill:var(--muted)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .t.big{font-size:19px; font-weight:600}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .t.s{font-size:12.5px; font-weight:500}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .k{fill:var(--muted); font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .k.ka{fill:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .c{stroke:color-mix(in srgb, var(--fg) 40%, transparent); stroke-width:1}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm marker path{fill:color-mix(in srgb, var(--fg) 40%, transparent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm marker path.afill{fill:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .x{fill:none; stroke:var(--accent); stroke-width:1.5}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .div{stroke:color-mix(in srgb, var(--fg) 26%, transparent); stroke-width:1; stroke-dasharray:3 5}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .mask{fill:var(--plate)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .box{fill:none; stroke:color-mix(in srgb, var(--fg) 30%, transparent); stroke-width:1; stroke-dasharray:2 4}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .st{stroke:var(--accent); stroke-width:1.5}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .rail{stroke:color-mix(in srgb, var(--fg) 30%, transparent); stroke-width:1}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .dot{fill:var(--plate); stroke:color-mix(in srgb, var(--fg) 45%, transparent); stroke-width:1}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .dot.on{fill:var(--accent); stroke:var(--accent)}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .x{stroke-dasharray:150; stroke-dashoffset:150; animation:draw linear both; animation-timeline:view(); animation-range:entry 25% cover 22%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .st{stroke-dasharray:300; stroke-dashoffset:300; animation:draw linear both; animation-timeline:view(); animation-range:entry 30% cover 24%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .rail{stroke-dasharray:880; stroke-dashoffset:880; animation:draw linear both; animation-timeline:view(); animation-range:entry 10% cover 28%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .chain .x{stroke-dasharray:90; stroke-dashoffset:90}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .dot{animation:step-in linear both; animation-timeline:view()}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .dot:nth-of-type(1){animation-range:entry 14% cover 10%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .dot:nth-of-type(2){animation-range:entry 18% cover 14%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .dot:nth-of-type(3){animation-range:entry 22% cover 18%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .dot:nth-of-type(4){animation-range:entry 26% cover 22%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .dot:nth-of-type(5){animation-range:entry 30% cover 26%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .dgm .dot:nth-of-type(6){animation-range:entry 34% cover 30%}
-@media (max-width:56rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm-plate,.case-page:where(:has(.cs-fundae,.cs-wc)) .chain-plate{overflow-x:auto; overscroll-behavior-inline:contain; padding:var(--space-m)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm{min-inline-size:720px}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .planp{inline-size:100%; border:1px solid var(--line); border-radius:8px; background:color-mix(in oklab, var(--fg) 4%, var(--plate)); padding:var(--space-m); display:grid; gap:var(--space-s) var(--space-l); grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); grid-template-areas:"hd hd" "plan checks"; font-size:.8125rem; line-height:1.45}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .planp .pk{grid-area:hd; margin:0; font-family:var(--mono); font-size:.6875rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .planp .pk span{color:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .planp .plan-sec{grid-area:plan; columns:2; column-gap:var(--space-l)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .planp .plan-sec li{break-inside:avoid; margin-block-end:.2rem; color:var(--fg)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .planp .checks{grid-area:checks; border-block-start:0; border-inline-start:1px solid var(--line); padding:0 0 0 var(--space-m); gap:var(--space-2xs)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .planp .checks li{color:var(--muted)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .planp .checks i{color:var(--accent)}
-@media (max-width:62rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .planp{grid-template-columns:minmax(0,1fr); grid-template-areas:"hd" "plan" "checks"}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .planp .checks{border-inline-start:0; border-block-start:1px solid var(--line); padding:var(--space-s) 0 0}}
-@media (max-width:40rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .planp .plan-sec{columns:1}}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .planp{animation:step-in linear both; animation-timeline:view(); animation-range:entry 20% cover 18%}
-@media (max-width:63.999rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm-plate,.case-page:where(:has(.cs-fundae,.cs-wc)) .chain-plate{overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:thin; position:relative}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm-plate .dgm,.case-page:where(:has(.cs-fundae,.cs-wc)) .chain-plate .dgm{inline-size:680px; max-inline-size:none}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .chain-plate{display:grid; gap:var(--space-m)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm-fig > .plate::after,.case-page:where(:has(.cs-fundae,.cs-wc)) .chain-fig > .plate::after{content:var(--t-scroll,"scroll \2192"); position:sticky; inset-inline-start:0; display:block; inline-size:max-content; margin-block-start:.6rem; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fn{display:block; font-weight:850; letter-spacing:-.04em; line-height:.78; font-variant-numeric:lining-nums tabular-nums; color:var(--fg)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fn.lead{font-size:var(--step-6); color:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .catch{display:grid; gap:var(--space-s)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .catch .cstep{display:grid; gap:var(--space-2xs); min-inline-size:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .catch .ck{margin:0; font-family:var(--mono); font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .catch .carrow{justify-self:center; line-height:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .catch .carrow svg{display:block; inline-size:13px; block-size:26px}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .catch .afill2{fill:var(--accent)}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .catch .carrow svg{animation:step-in linear both; animation-timeline:view(); animation-range:entry 24% entry 64%}
-@keyframes st-off{to{ stroke:var(--line) }}
-@keyframes st-on{to{ stroke:var(--accent) }}
-@keyframes tx-off{to{ fill:var(--muted) }}
-@keyframes tx-on{to{ fill:var(--accent) }}
-@keyframes dot-off{to{ fill:color-mix(in srgb, var(--fg) 0%, transparent); stroke:color-mix(in srgb, var(--fg) 45%, transparent) }}
-@keyframes dot-on{to{ fill:var(--accent); stroke:var(--accent) }}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch{display:block; inline-size:100%; block-size:auto; min-inline-size:0; --sc-off:color-mix(in oklab, var(--muted) 78%, transparent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch text{font-family:inherit; fill:var(--fg)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-num{font-family:var(--mono); font-size:30px; font-weight:600; letter-spacing:-.04em; fill:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-h{font-size:22px; font-weight:650; letter-spacing:-.015em}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-scope{font-family:var(--mono); font-size:11px; letter-spacing:.14em; fill:var(--muted)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-body{font-size:16px; fill:var(--fg)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-hair{stroke:var(--line); stroke-width:1}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-chip-b{fill:none; stroke:var(--line); stroke-width:1}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-chip-t{font-family:var(--mono); font-size:12.5px; fill:var(--fg)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-pill-on-b{fill:none; stroke:var(--accent); stroke-width:1.5}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-pill-on-d{fill:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-pill-on-t{font-family:var(--mono); font-size:12.5px; fill:var(--fg)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-pill-off-b{fill:none; stroke:var(--line); stroke-width:1; stroke-dasharray:3 3}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-pill-off-d{fill:none; stroke:var(--sc-off); stroke-width:1}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-pill-off-t{font-family:var(--mono); font-size:12.5px; fill:var(--sc-off)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-wire{fill:none; stroke:var(--accent); stroke-width:1.5}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-wire-cap{fill:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-wirelab{font-family:var(--mono); font-size:11px; letter-spacing:.08em; fill:var(--accent)}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .sch .s-wire{stroke-dasharray:420; stroke-dashoffset:420; animation:draw linear both; animation-timeline:view(); animation-range:entry 24% entry 72%}
-@media (max-width:63.999rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .sch-plate .sch{inline-size:780px; max-inline-size:none}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch-fig > .plate::after{content:var(--t-scroll,"scroll \2192"); position:sticky; inset-inline-start:0; display:block; inline-size:max-content; margin-block-start:.6rem; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .next{grid-column:1 / -1}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig{margin:var(--space-l) 0; inline-size:100%; display:grid; gap:var(--space-s)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-k{margin:0; font-family:var(--mono); font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-g{display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-m)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-c{display:grid; gap:var(--space-2xs); align-content:start; padding-block-start:var(--space-s); border-block-start:1px solid var(--line)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig .nfig-n{font-size:var(--step-4)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig.two .nfig-n{font-size:var(--step-5)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-c.q .nfig-n,.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-n.q{color:var(--muted)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-c.on .nfig-n{color:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-t{margin:0; color:var(--muted); font-size:var(--step-0); line-height:1.45; max-inline-size:28ch ;text-wrap:pretty}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-e{margin:0; color:var(--muted); font-size:var(--step--1); line-height:1.5; max-inline-size:62ch}
-@media (min-width:46rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-g{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border-block-start:1px solid var(--line)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig.three .nfig-g{grid-template-columns:repeat(3,minmax(0,1fr))}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-c{border-block-start:0; padding-inline-end:var(--space-l)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-c + .nfig-c{border-inline-start:1px solid var(--line); padding-inline-start:var(--space-l)}}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .nfig .nfig-n{animation:num-in linear both; animation-timeline:view(); animation-range:entry 0% entry 80%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-t{animation:step-in linear both; animation-timeline:view(); animation-range:entry 5% entry 85%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-c:nth-child(2) .nfig-n{animation-range:entry 8% entry 88%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-c:nth-child(3) .nfig-n{animation-range:entry 16% entry 96%}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .vres{background:var(--plate); border:1px solid var(--line); border-radius:var(--win-r); padding:var(--space-m); display:grid; gap:var(--space-s); min-inline-size:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .vres .vrk{margin:0; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .vres ul{list-style:none; margin:0; padding:0; display:grid; gap:var(--space-s)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .vres li{display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:var(--space-m); row-gap:var(--space-3xs); align-items:baseline; padding-block-start:var(--space-s); border-block-start:1px solid var(--line)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .vres b{font-size:var(--step-0); font-weight:600; color:var(--fg)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .vres i{font-style:normal; justify-self:end; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .vres li.no i{color:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .vres span{grid-column:1 / -1; color:var(--muted); font-size:var(--step--1); line-height:1.5; max-inline-size:66ch; text-wrap:pretty}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .vres li{animation:step-in linear both; animation-timeline:view(); animation-range:entry 6% entry 58%}
-html:not(.rm) .case-page:where(:has(.cs-fundae,.cs-wc)) .vres li:nth-child(2){animation-range:entry 12% entry 64%}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp > p:not(.spl){margin:0 0 var(--space-s); font-size:var(--step-0); line-height:1.55; max-inline-size:44ch; text-wrap:pretty; color:var(--muted)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp > p:not(.spl):last-child{margin-block-end:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp.say > p:first-child{font-size:var(--step-1); line-height:1.3; color:var(--fg); max-inline-size:20ch}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp.say > p:first-child b{font-weight:600}
-@media (max-width:63.999rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp.say,.case-page:where(:has(.cs-fundae,.cs-wc)) .split .sp.say > p:first-child{max-inline-size:none}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .field{inline-size:100vw; margin-inline:calc(50% - 50vw); max-inline-size:none; background:var(--plate); padding-block:var(--space-xl); display:grid; justify-items:center}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .field{grid-column:1 / -1}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .field-in{inline-size:min(var(--fw,82.875rem), 100% - 3rem); min-inline-size:0; display:grid; row-gap:var(--space-l)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fld-k{font-family:var(--mono); font-size:var(--step--1); letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin:0}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .ofield .nfig{margin:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .ofield .nfig-g{gap:var(--space-l)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .ofield .nfig .nfig-n{font-size:var(--step-6)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .ofield .nfig-t{max-inline-size:30ch}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .field{position:relative; z-index:2}
-@container (min-width:36rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .overview .facts{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:63.999rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .sch-plate{overflow-x:visible; overscroll-behavior-x:auto}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch-plate .sch:not(.sch-nar){display:none}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch-plate .sch-nar{display:block; inline-size:100%; min-inline-size:0; max-inline-size:none; block-size:auto}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .sch-fig > .plate::after{content:none}}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .sch-nar{display:none}}
-@media (max-width:63.999rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm-fig > .plate,.case-page:where(:has(.cs-fundae,.cs-wc)) .chain-fig > .plate{-webkit-mask-image:linear-gradient(to right, #000 calc(100% - 48px), rgb(0 0 0 / .3) 100%); mask-image:linear-gradient(to right, #000 calc(100% - 48px), rgb(0 0 0 / .3) 100%)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .dgm-fig > .plate::after,.case-page:where(:has(.cs-fundae,.cs-wc)) .chain-fig > .plate::after{content:var(--t-more,"\2192  the drawing continues"); inline-size:100%; max-inline-size:100%; text-align:end; padding-inline-end:3rem; color:var(--accent)}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .catch .doc{padding-inline:var(--space-m)}
-@media (max-width:48rem){.case-page:where(:has(.cs-fundae,.cs-wc)) a.zoom.tap::after{content:var(--t-tap,"\2197  tap to read it"); display:block; inline-size:100%; text-align:end; margin-block-start:.45rem; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fld-k,.case-page:where(:has(.cs-fundae,.cs-wc)) .sub em{color:var(--fg)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .ofield .nfig-n.q{color:var(--fg)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig.pairs .nfig-n{display:flex; align-items:baseline; gap:.12em; white-space:nowrap}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig.pairs .was{text-decoration:none; font-size:.42em; color:var(--muted); font-weight:inherit}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig.pairs .nfig-n .ar{font-size:.32em; color:var(--muted); margin-inline:.15em .25em; font-family:var(--mono)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig.pairs .fld-k .ar{color:var(--muted); margin-inline:.4em}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .lang .sep{color:var(--muted)}
-:root[data-theme="light"] :where(.case-page:has(.cs-fundae,.cs-wc)){--accent:#b3237f}
-:root[data-theme="light"] .case-page:where(:has(.cs-fundae,.cs-wc)) .sch{--sc-off:var(--muted)}
-:root[data-theme="light"] .case-page:where(:has(.cs-fundae,.cs-wc)) .field{--muted:#454545}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .ofield .field-in{padding-inline-start:calc(16rem + var(--space-l))}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx{display:grid; gap:var(--space-xs); margin:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx .fx-s a.zoom{display:block; border-radius:10px}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx .fx-s img{display:block; inline-size:100%; block-size:auto; border-radius:10px; box-shadow:0 0 0 1px rgb(255 255 255/.10), 0 2px 4px rgb(0 0 0/.35), 0 36px 64px -32px rgb(0 0 0/.9)}
-:root[data-theme=light] .case-page:where(:has(.cs-fundae,.cs-wc)) .fx .fx-s img{box-shadow:0 0 0 1px rgb(0 0 0/.10), 0 2px 4px rgb(0 0 0/.06), 0 36px 64px -32px rgb(0 0 0/.35)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-1 .fx-s{inline-size:min(100%, calc(var(--w) * .863px))}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-st{position:relative; inline-size:min(100%, calc(var(--pw) * .863px + var(--dw) * .863px * .42)); aspect-ratio:calc(var(--pw) + var(--dw) * .42) / calc(var(--ph) + var(--dh) * .62)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-pg{position:absolute; inset-block-start:0; inset-inline-start:0; inline-size:calc(var(--pw) / (var(--pw) + var(--dw) * .42) * 100%)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-pg::after{content:""; position:absolute; inset:0; border-radius:10px; pointer-events:none; background:rgb(10 10 10/.38)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-pg{isolation:isolate}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-dl{position:absolute; inset-block-end:0; inset-inline-end:0; inline-size:calc(var(--dw) / (var(--pw) + var(--dw) * .42) * 100%)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-dl img{box-shadow:0 0 0 1px rgb(255 255 255/.12), 0 24px 60px -12px rgb(0 0 0/.85)}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .fx-3{grid-column:1 / -1}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-3 .fx-g{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-l) var(--space-m); align-items:start}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-i{display:grid; gap:var(--space-xs); margin:0; align-content:start}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-i figcaption{margin:0}
-@media (max-width:48rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-3 .fx-g{grid-template-columns:minmax(0,1fr)}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-k,.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-ik,.case-page:where(:has(.cs-fundae,.cs-wc)) .fld-k,.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-k,.case-page:where(:has(.cs-fundae,.cs-wc)) .sub em,.case-page:where(:has(.cs-fundae,.cs-wc)) .chead > .label{font-family:var(--mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; line-height:1.4; color:var(--fg); margin:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-i.on .fx-ik{color:var(--accent)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx figcaption,.case-page:where(:has(.cs-fundae,.cs-wc)) .fig figcaption,.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-t,.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-e,.case-page:where(:has(.cs-fundae,.cs-wc)) .nda{font-size:1rem; line-height:1.5; color:var(--muted); max-inline-size:60ch; text-wrap:pretty}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig-t{color:var(--fg)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig .nfig-n{font-size:var(--step-6)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .say{font-size:var(--step-2); line-height:1.2; letter-spacing:-.01em; text-transform:none; font-weight:400; font-stretch:100%; max-inline-size:28ch; margin-block:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .say span{color:var(--fg); font-weight:700}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .blist{margin:0; padding-inline-start:1.1em; display:grid; gap:var(--space-2xs)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .blist li{padding-inline-start:.2em}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .blist li::marker{color:var(--muted)}
-@media (max-width:48rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-st{inline-size:100%; aspect-ratio:auto; display:grid}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-pg,.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-dl{position:relative; inset:auto; inline-size:100%}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-m .fx-dl{inline-size:88%; justify-self:end; margin-block-start:-2rem}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .fx-3{inline-size:100vw; margin-inline:calc(50% - 50vw); max-inline-size:none; margin-block:var(--space-m); padding-block:var(--space-xl); padding-inline:max(.5625rem, calc(50vw - 43.75rem)); background:linear-gradient(180deg, var(--plate) 0%, color-mix(in srgb, var(--accent) 9%, var(--plate)) 50%, var(--plate) 100%); gap:var(--space-m); position:relative; z-index:2}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .fx-3{grid-column:1 / -1}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .fx-3 .fx-g{column-gap:var(--space-s)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .fx:not(.fx-3){margin-block:var(--space-xl)}
-:root[data-theme="light"] .case-page:where(:has(.cs-fundae,.cs-wc)) .csec > .fx-3{--muted:#454545}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-3 > .fx-out{margin-block-start:var(--space-m); padding-block-start:var(--space-l); border-block-start:1px solid var(--line)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-3 > .fx-out .fx-s{inline-size:min(100%, calc(var(--w) * .863px))}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-3 > .fx-out{--edge:calc((100% - min(var(--page), 100vw - var(--gutter) * 2)) / 2); margin-inline:calc(var(--edge) + 16rem + var(--space-l)) var(--edge)}}
-@media (min-width:80rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-3 > .fx-out{grid-template-columns:minmax(0,784px) minmax(11rem,1fr); column-gap:var(--space-l)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-3 > .fx-out > .fx-ik{grid-column:1 / -1}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .fx-3 > .fx-out > figcaption{align-self:end; max-inline-size:32ch}}
-html[lang="es"] :where(.case-page:has(.cs-fundae,.cs-wc)){--t-scroll:"desliza \2192";--t-more:"\2192  el dibujo sigue";--t-tap:"\2197  toca para leerlo"}
-@media (min-width:64rem){html[lang="es"] .case-page:where(:has(.cs-fundae,.cs-wc)) .side.stack > .chap{font-size:2.7rem}}
-@media (max-width:40rem){html[lang="es"] .case-page:where(:has(.cs-fundae,.cs-wc)) .ctitle{font-size:calc((100vw - 3rem) / 5.9)}}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig.pairs .nfig-c{container-type:inline-size}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .nfig.pairs .nfig-n{font-size:min(var(--step-6), 31cqi)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .ticket dt,.case-page:where(:has(.cs-fundae,.cs-wc)) .ticket dd{font-size:inherit; font-weight:inherit; line-height:inherit}
-.case-page:where(:has(.cs-wc)) .conds{display:grid; gap:var(--space-m) var(--space-l); grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
-.case-page:where(:has(.cs-wc)) .conds p{margin:0; padding-block-start:var(--space-s); border-block-start:1px solid var(--line); line-height:1.55; max-inline-size:48ch}
-.case-page:where(:has(.cs-wc)) .conds b{display:block; margin-block-end:var(--space-2xs)}
-.case-page:where(:has(.cs-wc)) .canvas{margin-inline:0; display:grid; gap:var(--space-xs)}
-.case-page:where(:has(.cs-wc)) .canvas a.zoom{display:block; border-radius:10px}
-.case-page:where(:has(.cs-wc)) .canvas img{display:block; inline-size:100%; block-size:auto; border-radius:10px}
-.case-page:where(:has(.cs-wc)) .steps{display:flex; flex-direction:column; gap:var(--space-l)}
-@media (min-width:64rem){.case-page:where(:has(.cs-wc)) .csec > .canvas,.case-page:where(:has(.cs-wc)) .csec > .steps{grid-column:1 / -1}
-.case-page:where(:has(.cs-wc)) .steps{display:grid; grid-template-columns:calc(16rem - var(--space-m) - 1px) minmax(0,1fr); column-gap:var(--space-l); padding-inline-start:var(--space-m)}
-.case-page:where(:has(.cs-wc)) .steps > .sidebar{display:contents}
-.case-page:where(:has(.cs-wc)) .steps > .sidebar > .side{grid-column:1}
-.case-page:where(:has(.cs-wc)) .steps > .sidebar > .main,.case-page:where(:has(.cs-wc)) .steps > .fig{grid-column:2; min-inline-size:0}}
-.case-page:where(:has(.cs-wc)) .steps{counter-reset:paso}
-.case-page:where(:has(.cs-wc)) .steps > .sidebar > .side{counter-increment:paso}
-.case-page:where(:has(.cs-wc)) .steps > .sidebar > .side::before{content:counter(paso); content:counter(paso) / ""; display:inline-grid; place-items:center; inline-size:1.75rem; block-size:1.75rem; margin-inline-end:var(--space-2xs); border-radius:50%; border:2px solid var(--accent); background:var(--plate); color:var(--fg); font:500 var(--step--1)/1 var(--mono); vertical-align:middle}
-@media (min-width:64rem){.case-page:where(:has(.cs-wc)) .steps{position:relative}
-.case-page:where(:has(.cs-wc)) .steps::before{content:""; position:absolute; inset-inline-start:0; inset-block:.75rem 0; border-inline-start:1px solid var(--line)}
-.case-page:where(:has(.cs-wc)) .steps > .sidebar > .side{position:relative}
-.case-page:where(:has(.cs-wc)) .steps > .sidebar > .side::before{position:absolute; inset-inline-start:calc(-1 * var(--space-m)); inset-block-start:.15em; translate:-50% 0; margin:0}}
-.case-page:where(:has(.cs-wc)) .pair-g{display:grid; gap:var(--space-s); align-items:center; justify-items:center}
-.case-page:where(:has(.cs-wc)) .pair-g > .fx-s{inline-size:100%}
-.case-page:where(:has(.cs-wc)) .pair-a{color:var(--muted); font-family:var(--mono); transform:rotate(90deg)}
-@media (min-width:48rem){.case-page:where(:has(.cs-wc)) .pair-g{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
-.case-page:where(:has(.cs-wc)) .pair-a{transform:none}}
-.case-page:where(:has(.cs-wc)) .fx-o .fx-st{position:relative; inline-size:min(100%, calc(var(--w) * .863px))}
-.case-page:where(:has(.cs-wc)) .fx-o .fx-pg{position:relative; isolation:isolate}
-.case-page:where(:has(.cs-wc)) .fx-o .fx-pg::after{content:""; position:absolute; inset:0; border-radius:10px; pointer-events:none; background:rgb(10 10 10/.38)}
-.case-page:where(:has(.cs-wc)) .fx-o .fx-dl{position:absolute; z-index:1; inset-inline-start:var(--x); inset-block-start:var(--y); inline-size:var(--dl)}
-.case-page:where(:has(.cs-wc)) .fx-o .fx-dl img{box-shadow:0 0 0 1px rgb(128 128 128/.3), 0 24px 60px -12px rgb(0 0 0/.7)}
-@media (max-width:48rem){.case-page:where(:has(.cs-wc)) .fx-o .fx-dl{position:relative; inset:auto; inline-size:88%; margin-inline-start:min(var(--x), 12%); margin-block-start:-2rem}}
-.case-page:where(:has(.cs-wc)) .fx-o .fx-pg:has(.mark)::after{display:none}
-.case-page:where(:has(.cs-wc)) .fx-o .fx-pg .markbox{overflow:hidden; border-radius:10px}
-.case-page:where(:has(.cs-wc)) .fx-o .fx-pg .mark{box-shadow:0 0 0 4px rgb(255 43 214/.22), 0 0 0 100vmax rgb(10 10 10/.38)}
-.case-page:where(:has(.cs-wc)) .wins{list-style:none; margin:var(--space-l) 0; padding:0; display:grid; gap:var(--space-l); grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr))}
-.case-page:where(:has(.cs-wc)) .wins li{padding-block-start:var(--space-s); border-block-start:2px solid var(--accent); line-height:1.5}
-.case-page:where(:has(.cs-wc)) .wins b{display:block; font-size:var(--step-1); margin-block-end:var(--space-3xs)}
-@media (min-width:64rem){.case-page:where(:has(.cs-wc)) .wins{grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-m)}}
-.case-page:where(:has(.cs-wc)) .csec[aria-label="Next project"]::before,.case-page:where(:has(.cs-wc)) .csec[aria-label="Siguiente proyecto"]::before{content:none}
-html[lang="en"] .case-page:where(:has(.cs-wc)) .ctitle{font-size:min(var(--step-8), calc((100vw - 2rem) / 4.45))}
-@media (min-width:64rem){html[lang="en"] .case-page:where(:has(.cs-wc)) .side.stack > .chap{font-size:min(var(--step-4), 3.55rem)}}
-:where(:root:has(.cs-wc)) .zoombox:not(.pan) img[srcset*="img/wc/canvas-"]{max-inline-size:none}
-:where(:root:has(.cs-wc)) .zoombox:not(.pan) .zoomscroll:has(img[srcset*="img/wc/canvas-"]){inline-size:100vw; justify-content:safe center; justify-items:safe center}
-@supports (animation-timeline: view()){@media (prefers-reduced-motion: no-preference){html:not(.rm) .case-page:where(:has(.cs-wc)) .fx .fx-s{animation:open-up linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; transform-origin:center bottom}
-html:not(.rm) .case-page:where(:has(.cs-wc)) .fx.fx-o .fx-pg{animation:none}
-html:not(.rm) .case-page:where(:has(.cs-wc)) .fx.fx-o .fx-dl{animation:step-in linear both; animation-timeline:view(); animation-range:entry 20% cover 18%}}}
-.case-page:where(:has(.cs-wc,.cs-tpr)) .room{position:relative; z-index:2; isolation:isolate; padding-block:var(--space-xl)}
-.case-page:where(:has(.cs-wc,.cs-tpr)) .room::after{content:""; position:absolute; z-index:-1; inset-block:0; inset-inline:calc(50% - 50vw); background:linear-gradient(180deg, var(--plate) 0%, color-mix(in srgb, var(--accent) 9%, var(--plate)) 50%, var(--plate) 100%)}
-:root[data-theme="light"] .case-page:where(:has(.cs-wc,.cs-tpr)) .room{--muted:#454545}
-.case-page:where(:has(.cs-wc,.cs-tpr)) .csec figure.fig.fig{margin-block:var(--space-m) var(--space-xl)}
-.case-page:where(:has(.cs-wc,.cs-tpr)) .markbox{display:block; position:relative}
-.case-page:where(:has(.cs-wc,.cs-tpr)) .markbox img{display:block}
-.case-page:where(:has(.cs-wc,.cs-tpr)) .fx-s .mark{position:absolute; z-index:1; inset-inline-start:calc(var(--ml) - 9px); inset-block-start:calc(var(--mt) - 9px); inline-size:calc(var(--mw) + 18px); block-size:calc(var(--mh) + 18px); box-sizing:border-box; border:3px solid #ff2bd6; border-radius:14px; box-shadow:0 0 0 4px rgb(255 43 214/.22); pointer-events:none}
-.case-page:where(:has(.cs-wc,.cs-tpr)) .fx-s .mark{max-inline-size:calc(100% - var(--ml) + 9px)}
-@media (min-width:40.01rem){html[lang="es"] .case-page:where(:has(.cs-fundae)) h1.display.ctitle{font-size:min(calc(var(--step-8) * .76), calc((100vw - 4rem) / 10.4))}}
-.case-page:where(:has(.cs-fundae)) a.zoom.tap::after{color:var(--muted)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .statement.cstory{font-size:var(--step-1); line-height:1.35; max-inline-size:52ch}
-.case-page:where(:has(.cs-fundae)) .csec > .fx-3{padding-inline:max(.5625rem, calc((100vw - min(var(--page), 100vw - var(--gutter) * 2)) / 2))}
-@media (min-width:64rem){.case-page:where(:has(.cs-fundae)) .csec > .sidebar > .side.chap{z-index:3}}
-.case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out{grid-template-columns:minmax(0,784px)}
-.case-page:where(:has(.cs-fundae)) .fx-3 > .fx-out > figcaption{max-inline-size:60ch; align-self:start; margin-block-start:var(--space-2xs)}
-.case-page:where(:has(.cs-fundae)) .csec > :last-child,.case-page:where(:has(.cs-fundae)) .csec > .sidebar:last-child > .main > :last-child,.case-page:where(:has(.cs-fundae)) .csec .main:last-child > figure.fig.fig:last-child,.case-page:where(:has(.cs-fundae)) .csec > figure.fig.fig:last-child{margin-block-end:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav{display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--space-s)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav > .label{font-family:var(--mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; line-height:1.4; color:var(--fg); margin:0}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav > span.label::before{content:"·"; content:"·" / ""; margin-inline-end:var(--space-s)}
-@media (max-width:30rem){.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav{justify-content:space-between; column-gap:var(--space-xs)}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav > .label{letter-spacing:.02em}
-.case-page:where(:has(.cs-fundae,.cs-wc)) .chead-nav > span.label::before{content:none}}
+/* A case, read downwards: the type, the menu and the grid of the home over its fog, a bit quieter where you read.
+   --t is one px of what is read; it follows the width of the window and stops where it would get small */
+:root { --t: max(var(--x), .93px); --bt: max(var(--b), .93px); --column: calc(320 * var(--x)); --gutter: calc(40 * var(--x)) }
+body { font-size: calc(18 * var(--t)); line-height: 1.58 }
+main { position: relative; z-index: 2; overflow-x: clip } /* a glitch near the edge does not widen the page */
+/* coming from Work, the screen starts over everything and goes back to its place */
+.landing main { z-index: 6 }
+.landing .hero { z-index: 1 }
+.landing .hero .solid { transform-origin: 0 0 }
+b { font-weight: 700 }
+.arrow { display: inline-block; width: 1.45em; height: .52em; fill: none; stroke: currentColor; stroke-width: 1.5; vertical-align: .06em; overflow: visible }
+
+/* a strip of the same fog, over the page: what scrolls up fades out before it reaches the menu */
+#veil { position: fixed; z-index: 4; inset: 0 0 auto; width: 100vw; height: calc(150 * var(--y)); pointer-events: none; -webkit-mask-image: linear-gradient(#000 66%, transparent); mask-image: linear-gradient(#000 66%, transparent) }
+html:not(.js) #veil { background: var(--ground) }
+/* in high contrast, the reader's own colours and no fog behind the text */
+@media (forced-colors: active) {
+  #fog, #veil { display: none }
+  .top::before { content: ''; position: fixed; z-index: -1; inset: 0 0 auto; height: calc(100 * var(--y)); background: Canvas }
+}
+
+/* the first and the last screen: the same places and sizes as in Work */
+.opening, .next { position: relative; height: calc(810 * var(--y)); min-height: calc(700 * var(--b)) }
+.lead { position: absolute; left: var(--side); top: calc(192 * var(--y)); width: calc(320 * var(--b)); height: calc(398 * var(--b)); display: flex; flex-direction: column; align-items: flex-start }
+/* only the outer edge of the line is seen: the mask takes out the inside of the figures, as the home does */
+svg.num { display: block; flex: none; width: 1.6em; height: 1em; overflow: visible; fill: none; stroke: var(--ink); stroke-width: .0765em; stroke-linejoin: round }
+.num mask text { fill: #000; stroke: none }
+.what { margin-top: auto; margin-bottom: calc(-6 * var(--b)); font-size: calc(19 * var(--b)); line-height: 1.42; text-wrap: pretty }
+.open { margin-top: auto; margin-bottom: calc(-2 * var(--b)); font-size: calc(14 * max(var(--b), .86px)); line-height: 1.45; text-decoration: underline; text-underline-offset: .3em }
+.hero { position: absolute; left: calc(var(--side) + 360 * var(--b)); top: calc(192 * var(--y)); width: calc(799 * var(--b)) }
+.hero figcaption { position: absolute; left: calc(-360 * var(--b)); top: max(calc(484 * var(--y)), calc(428 * var(--b))); width: calc(320 * var(--b)); margin: 0 }
+.crumb { position: absolute; left: var(--side); top: calc(134 * var(--y)); display: flex; gap: calc(24 * var(--b)); font-size: calc(14 * var(--bt)); line-height: 1.42 }
+.crumb a { position: relative }
+.crumb a:hover { text-decoration: underline; text-underline-offset: .35em }
+.crumb a::after { content: ''; position: absolute; inset: -1em }
+.crumb .arrow { transform: scaleX(-1); margin-right: .35em }
+.crumb span { color: var(--soft) }
+.down { position: absolute; right: var(--side); top: calc(676 * var(--y)); font-size: calc(14 * var(--r)); line-height: 1.42; transition: opacity .3s }
+.down::after { content: ''; position: absolute; left: 50%; top: calc(30 * var(--u)); width: 1px; height: calc(104 * var(--y)); background: currentColor }
+.reading .down { opacity: 0 }
+
+/* what is read: titles on the left, and they stay while their part goes by */
+.part { padding: calc(150 * var(--x)) var(--side) 0 }
+.overview { padding-top: calc(70 * var(--x)) }
+.row { display: grid; grid-template-columns: var(--column) minmax(0, 1fr); column-gap: var(--gutter) }
+:is(.row, .across) + .row { margin-top: calc(110 * var(--x)) }
+.row > .body:first-child { grid-column: 2 }
+.head { position: sticky; top: calc(150 * var(--y)); align-self: start }
+h2 { font-weight: 700; font-size: calc(42 * var(--t)); line-height: .98; letter-spacing: -.04em; margin-left: -.04em; padding-bottom: .1em; text-wrap: balance }
+h3 { font-weight: 700; font-size: calc(21 * var(--t)); line-height: 1.24; letter-spacing: -.012em; text-wrap: pretty }
+:lang(es) h2 { font-size: calc(36 * var(--t)) }
+h2 + h3 { margin-top: calc(30 * var(--t)) }
+h3 small { display: block; font-weight: 400; font-size: calc(14 * var(--t)); letter-spacing: 0; color: var(--soft); margin-bottom: .45em }
+.body > * + * { margin-top: calc(64 * var(--x)) }
+.text { max-width: calc(640 * var(--t)); text-wrap: pretty }
+.text > * + *, .text li + li { margin-top: 1.05em }
+/* the sentence that weighs the most in its part */
+.point { font-weight: 300; font-size: calc(34 * var(--t)); line-height: 1.22; letter-spacing: -.022em; max-width: calc(760 * var(--t)); text-wrap: balance }
+.wins { display: grid; grid-template-columns: 1fr 1fr; gap: calc(36 * var(--t)) var(--gutter); line-height: 1.5 }
+.wins li { max-width: calc(400 * var(--t)); text-wrap: pretty }
+figcaption { font-size: calc(15 * var(--t)); line-height: 1.5; color: var(--soft); max-width: calc(560 * var(--t)); margin-top: calc(18 * var(--t)); text-wrap: pretty }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: calc(30 * var(--t)) var(--gutter); padding-top: .35em }
+.facts dt { font-size: calc(14 * var(--t)); color: var(--soft) }
+.facts dd { margin: 0; line-height: 1.45; max-width: calc(400 * var(--t)); text-wrap: pretty }
+.body .note { font-size: calc(14 * var(--t)); color: var(--soft); margin-top: calc(40 * var(--t)) }
+
+/* figures */
+.label { font-size: calc(14 * var(--t)); line-height: 1.42; color: var(--soft) }
+.figures .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter) }
+.three .grid { grid-template-columns: repeat(3, 1fr) }
+.number { display: block; font-weight: 300; font-size: calc(104 * var(--t)); line-height: 1; letter-spacing: -.055em; margin: calc(14 * var(--t)) 0 calc(12 * var(--t)) -.04em; white-space: nowrap }
+.three .number { font-size: calc(88 * var(--t)) }
+.key > .number { font-weight: 700; letter-spacing: -.06em }
+.was { font-weight: 300; font-size: .36em; letter-spacing: 0; text-decoration: none; margin-left: .1em }
+.number .arrow { width: .36em; height: .13em; margin: 0 .14em 0 .12em; vertical-align: .1em; stroke-width: 1 }
+.label .arrow { margin: 0 .2em }
+.grid p:not(.tag) { max-width: calc(270 * var(--t)); line-height: 1.45; text-wrap: pretty }
+.figures .note { font-size: calc(15 * var(--t)) }
+
+/* screens: whole, no frame, no round corners. What has to be compared goes side by side, across the page */
+.solid { display: block; position: relative }
+.zoom { cursor: zoom-in }
+.tap { display: none }
+@media (hover: none) {
+  .tap { display: inline }
+  .zoom + figcaption::after, .pile + figcaption::after { content: ' Tap it to enlarge.'; color: var(--ink) }
+  :lang(es) .zoom + figcaption::after, :lang(es) .pile + figcaption::after { content: ' Tócala para ampliarla.' }
+}
+.screen .solid { width: min(100%, calc(var(--w) * 1.02 * var(--x))) }
+.screen .solid + .solid { margin-top: calc(32 * var(--x)) }
+/* only the part the text talks about; it opens whole */
+.piece { aspect-ratio: var(--ratio); overflow: hidden }
+.piece img { margin-top: var(--from) }
+.across { margin-top: calc(84 * var(--x)) }
+.across .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(32 * var(--x)); margin-top: calc(26 * var(--t)) }
+.across .pair { grid-template-columns: 1fr 1fr; margin-top: 0 }
+/* what is compared lines up: name, screen and caption, each in its row */
+@media (min-width: 1100px) and (min-height: 560px) and (orientation: landscape) { .across .grid > figure { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; align-items: start } }
+.tag { font-size: calc(17 * var(--t)); line-height: 1.4; padding: .22em 0; margin-bottom: calc(12 * var(--t)) }
+.key > .tag { width: max-content; max-width: 100%; padding-inline: .62em; background: var(--ink); color: var(--paper); font-weight: 700 }
+/* a dialog over its page, as in the product */
+.pile { position: relative; aspect-ratio: calc(var(--pw) + var(--dw) * .42) / calc(var(--ph) + var(--dh) * .62) }
+.page, .popup { position: absolute }
+.page { left: 0; top: 0; width: calc(var(--pw) / (var(--pw) + var(--dw) * .42) * 100%) }
+.page::after { content: ''; position: absolute; inset: 0; background: rgb(10 12 11 / .42); pointer-events: none }
+.popup { right: 0; bottom: 0; width: calc(var(--dw) / (var(--pw) + var(--dw) * .42) * 100%); box-shadow: 0 calc(18 * var(--x)) calc(50 * var(--x)) rgb(5 7 6 / .5) }
+/* a menu over its page, under the button that opens it */
+.menu { width: min(100%, calc(var(--w) * 1.02 * var(--x))); aspect-ratio: auto }
+.menu .page { position: relative; width: 100% }
+.menu .popup { left: 2.5%; top: 9.1%; right: auto; bottom: auto; width: 67.6%; box-shadow: none; filter: drop-shadow(0 calc(14 * var(--x)) calc(22 * var(--x)) rgb(5 7 6 / .5)) }
+.menu .popup img { clip-path: inset(.55% .35% .5% .35% round 3.1% / 4.8%) }
+/* the part of a screen that the text talks about */
+.mark { position: absolute; box-sizing: content-box; margin: -5px; padding: 3px; border: 2px solid #0a0e0c; pointer-events: none }
+
+/* diagrams, one rule in all of them. Filled: chosen, or what counts. Thin outline: the rest. Faded: discarded */
+.chart { display: block; width: 100%; height: auto; overflow: visible; font-size: 16.5px; letter-spacing: 0 }
+.chart + figcaption, .chart + .chart + figcaption { margin-top: calc(30 * var(--t)) }
+.narrow { display: none }
+.chart text { fill: var(--ink) }
+.chart .num { font-size: 32px; letter-spacing: -.04em; -webkit-text-stroke: 0 }
+.chart .title { font-size: 21px; font-weight: 700; letter-spacing: -.012em }
+.chart .zone { font-size: 17px; font-weight: 700 }
+.chart .step { font-size: 18px }
+.chart .dim { font-size: 14.5px; fill: var(--soft) }
+.chart .strong { font-weight: 700 }
+.chart .dimmer { fill: var(--soft) }
+.chart .quote { font-size: 26px; font-weight: 300; letter-spacing: -.015em }
+.chart text.off { fill: color-mix(in srgb, var(--ink) 68%, transparent) }
+.light .chart text.off { fill: var(--soft) }
+.chart text.on { fill: var(--paper); font-weight: 700 }
+.chart rect { fill: none; stroke: var(--ink); stroke-opacity: .5 }
+.chart rect.off { stroke-opacity: .26 }
+.chart rect.on { fill: var(--ink); stroke: none }
+.wire { fill: none; stroke: var(--ink); stroke-width: 1.25 }
+.rule { fill: none; stroke: var(--ink); stroke-opacity: .28 }
+.dash { stroke-width: 1.25; stroke-dasharray: 3 5; stroke-opacity: .55 }
+
+/* the end: the next project, as in Work, and the contact lying at the foot, in line with its screen */
+.next { --foot: calc(738 * var(--y)); margin-top: calc(170 * var(--x)) }
+.next .label { position: absolute; top: calc(-58 * var(--b)); font-size: calc(14 * var(--bt)) }
+.contact { position: absolute; left: calc(var(--side) + 360 * var(--b)); bottom: calc(100% - var(--foot)); display: flex; gap: calc(40 * var(--b)); font-weight: 300; font-size: calc(26 * var(--b)); line-height: 1 }
+.contact a { text-decoration: underline 1px; text-underline-offset: .2em }
+.copyright { position: absolute; left: var(--side); bottom: calc(100% - var(--foot)); font-size: calc(14 * var(--bt)); line-height: 1; color: var(--soft) }
+
+/* a screen at full size */
+#zoom { border: 0; padding: 0; background: none; max-width: none; max-height: none; width: 100vw; height: 100vh; overflow: auto; cursor: zoom-out }
+#zoom[open] { display: grid; place-items: center }
+html:has(#zoom[open]) { overflow: hidden }
+#zoom::backdrop { background: color-mix(in srgb, var(--ground) 94%, transparent) }
+#zoom img { width: min(94vw, var(--w, 1196px)); margin: 4vh 0 }
+#zoom.pan img { width: var(--w) }
+#zoom button { position: fixed; z-index: 1; right: 3vw; top: 2vh; padding: .5em .7em; background: var(--ink); color: var(--paper); font-size: calc(14 * var(--t)) }
+
+/* the glitch of the name of the case: cut in strips, with the colour showing through the cut */
+.opening .name { position: relative }
+.cracked { color: transparent }
+.strip { position: absolute; inset: 0; color: var(--ink); pointer-events: none; text-shadow: var(--gap) 0 #c8ff2e, calc(var(--gap) * -1) 0 #ff3d80 }
+/* and the glitch of the theme: the whole page jumps, in strips of what it was and what it will be */
+.burst :is(main, .top) { text-shadow: var(--gap, 0px) 0 #c8ff2e, calc(var(--gap, 0px) * -1) 0 #ff3d80 }
+::view-transition { background: var(--ground) }
+::view-transition-group(root) { animation: none }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: .49s steps(1) both }
+::view-transition-old(root) { z-index: 2; animation-name: before }
+::view-transition-new(root) { animation-name: after }
+@keyframes before {
+  0% { transform: translateX(-1.5%); clip-path: none }
+  14% { transform: translateX(3%); clip-path: polygon(0 0, 100% 0, 100% 31%, 0 31%, 0 52%, 100% 52%, 100% 100%, 0 100%) }
+  29% { transform: translateX(-6%); clip-path: polygon(0 12%, 100% 12%, 100% 44%, 0 44%, 0 71%, 100% 71%, 100% 83%, 0 83%) }
+  43% { transform: translateX(9%); clip-path: polygon(0 58%, 100% 58%, 100% 77%, 0 77%) }
+  57% { transform: translateX(-3%); clip-path: polygon(0 22%, 100% 22%, 100% 29%, 0 29%) }
+  71%, 100% { clip-path: inset(50%) }
+}
+@keyframes after {
+  0%, 86%, 100% { transform: none }
+  14% { transform: translateX(-4%) }
+  29% { transform: translateX(2.5%) }
+  43% { transform: translateX(-1.2%) }
+  57% { transform: translateX(1.6%) }
+  71% { transform: translateX(-.4%) }
+}
+/* the main line of each diagram is drawn as you reach it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drawn { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 25% entry 100% }
+    @keyframes draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+  }
+}
+.paused .drawn { animation: none; stroke-dasharray: none }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none }
+  * { transition: none !important }
+}
+
+/* Compact: one column. Same order, same words */
+@media (orientation: portrait), (max-width: 1099px), (max-height: 559px) {
+  :root { --t: min(var(--m), 1.12px); --b: var(--m); --bt: var(--m); --gutter: calc(28 * var(--m)) }
+  body { font-size: calc(17 * var(--t)); line-height: 1.55 }
+  #veil { height: calc(66 * var(--m)) }
+
+  .opening { height: auto; min-height: 0; padding: calc(72 * var(--m)) var(--side) 0 }
+  .crumb { position: static; font-size: calc(14 * var(--m)) }
+  .lead { position: static; width: auto; height: auto; margin-top: calc(34 * var(--m)) }
+  .what { max-width: calc(440 * var(--m)); margin: calc(18 * var(--m)) 0 calc(28 * var(--m)); font-size: calc(18 * var(--m)) }
+  .hero { position: static; width: 100% }
+  /* the lines fall in this gap, and not on the words */
+  .hero figcaption { position: static; width: auto; margin-top: calc(74 * var(--m)) }
+  .down { display: none }
+
+  .part { padding-top: calc(104 * var(--t)) }
+  .overview { padding-top: calc(56 * var(--t)) }
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: calc(24 * var(--t)) }
+  :is(.row, .across) + .row { margin-top: calc(76 * var(--t)) }
+  .row > .body:first-child { grid-column: 1 }
+  .head { position: static }
+  h2 { font-size: calc(38 * var(--t)) }
+  :lang(es) h2 { font-size: calc(32 * var(--t)) }
+  h2 + h3 { margin-top: calc(24 * var(--t)) }
+  .body > * + * { margin-top: calc(48 * var(--t)) }
+  .facts { grid-template-columns: 1fr; gap: calc(18 * var(--t)) }
+  .facts div { display: grid; grid-template-columns: calc(92 * var(--t)) 1fr; align-items: baseline }
+  .facts dd { font-size: calc(16 * var(--t)) }
+
+  .figures .grid, .three .grid { grid-template-columns: 1fr; gap: calc(30 * var(--t)) }
+  .number, .three .number { font-size: calc(76 * var(--t)); margin-bottom: calc(8 * var(--t)) }
+  .grid p:not(.tag) { max-width: calc(320 * var(--t)) }
+
+  .screen .solid { width: 100% }
+  .screen .solid + .solid { margin-top: calc(20 * var(--t)) }
+  .point { font-size: calc(27 * var(--t)) }
+  .wins { grid-template-columns: 1fr; gap: calc(26 * var(--t)) }
+  .across { margin-top: calc(56 * var(--t)) }
+  .across :is(.grid, .pair) { grid-template-columns: 1fr; gap: calc(44 * var(--t)); margin-top: calc(18 * var(--t)) }
+  .pile { display: grid; aspect-ratio: auto }
+  .page, .popup { position: relative; grid-area: 1 / 1; width: 100% }
+  .page { align-self: start }
+  .popup { width: 72%; margin: 19% 0 0 28% }
+  .menu { width: 100% }
+  .menu .popup { inset: auto; width: 84%; margin: 5% 0 0 2.5% }
+  .mark { margin: -3px; padding: 1px }
+
+  /* the end: the contact lies under the next project */
+  .next { height: auto; min-height: 0; margin-top: calc(120 * var(--m)); padding: 0 var(--side) calc(28 * var(--m)) }
+  .next .lead { margin: 0; padding-bottom: calc(28 * var(--m)) }
+  .next .label { position: static; margin-bottom: calc(28 * var(--m)) }
+  .next .open { margin-top: calc(18 * var(--m)); font-size: calc(16 * var(--m)) }
+  .contact { position: static; gap: calc(30 * var(--m)); margin-top: calc(84 * var(--m)); font-size: calc(26 * var(--m)); line-height: 1.1 }
+  .copyright { position: static; margin-top: calc(34 * var(--m)); font-size: calc(14 * var(--m)); line-height: 1.42 }
+
+  /* a screen is wider than a phone: it opens at a size that can be read, and you move over it */
+  #zoom img { width: max(94vw, calc(var(--w) * .72)); margin: 9vh 3vw }
+}
+@media (min-width: 701px) and (max-width: 1099px) { .chart .dim { font-size: 16.5px } }
+@media (max-width: 700px) {
+  .wide { display: none }
+  .narrow { display: block; max-width: 420px; font-size: 16px }
+  .narrow .quote { font-size: 20px }
+  .narrow .step { font-size: 16px }
+}
+/* a phone on its side: what is read and the screen, side by side, as in Work */
+@media (orientation: landscape) and (max-width: 1099px), (orientation: landscape) and (max-height: 559px) {
+  .opening { display: grid; grid-template: 'crumb crumb' auto 'lead hero' auto / calc(280 * var(--m)) minmax(0, 1fr); column-gap: calc(28 * var(--m)); padding-top: calc(54 * var(--m)) }
+  .opening .crumb { grid-area: crumb }
+  .opening .lead { grid-area: lead; margin-top: calc(16 * var(--m)) }
+  .opening .what { margin: calc(12 * var(--m)) 0 0; font-size: calc(16 * var(--m)) }
+  .opening .hero { grid-area: hero; margin-top: calc(16 * var(--m)) }
+  /* the end is laid out as the start, and all of it is seen at once: the screen takes the height that is left */
+  .next { display: grid; grid-template: 'lead hero' auto 'copy contact' auto / minmax(calc(260 * var(--m)), 1fr) auto; column-gap: calc(28 * var(--m)); padding-bottom: calc(20 * var(--m)) }
+  .next .lead { grid-area: lead; padding: 0 }
+  .next .hero { grid-area: hero; width: min(100vw - 2 * var(--side) - 288 * var(--m), (100vh - 170 * var(--m)) * 2.007) }
+  .next .label { margin-bottom: calc(14 * var(--m)); line-height: 1 }
+  .next .open { margin: auto 0 calc(-3 * var(--m)); padding-top: calc(10 * var(--m)) }
+  .contact { grid-area: contact; align-self: baseline; margin-top: calc(56 * var(--m)); font-size: calc(22 * var(--m)); line-height: 1 }
+  .copyright { grid-area: copy; align-self: baseline; margin: 0; line-height: 1 }
+}
